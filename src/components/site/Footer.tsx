@@ -96,7 +96,7 @@ export function Footer() {
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   const message = quoteContextForPath(pathname)?.whatsappMessage ?? t.whatsapp;
   const languagePath = alternatePath(pathname, t.language.lang);
-  const languageHref = hasLanguagePair(pathname) ? languagePath : `${languagePath}?langFallback=1`;
+  const languageSearch = hasLanguagePair(pathname) ? {} : { langFallback: "1" };
   return (
     <footer className="site-footer border-t border-border-strong bg-graphite pb-[calc(3.5rem+env(safe-area-inset-bottom))] text-graphite-foreground lg:pb-0">
       <div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
@@ -145,14 +145,15 @@ export function Footer() {
                     </li>
                   ))}
                   <li>
-                    <a
-                      href={languageHref}
+                    <Link
+                      to={languagePath}
+                      search={languageSearch}
                       hrefLang={t.language.lang}
                       lang={t.language.lang}
                       className="hover:underline"
                     >
                       {t.language.label}
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>

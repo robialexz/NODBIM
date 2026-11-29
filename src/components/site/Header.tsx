@@ -173,9 +173,10 @@ function LanguageSwitcher({
           const title = isFallback ? t.closestPage : label;
 
           return (
-            <a
+            <Link
               key={target}
-              href={isFallback ? `${href}?langFallback=1` : href}
+              to={href}
+              search={isFallback ? { langFallback: "1" } : {}}
               aria-current={isCurrent ? "page" : undefined}
               aria-label={isFallback ? `${label} — ${t.closestPage}` : label}
               title={title}
@@ -186,7 +187,7 @@ function LanguageSwitcher({
               }`}
             >
               {target.toUpperCase()}
-            </a>
+            </Link>
           );
         })}
       </nav>
