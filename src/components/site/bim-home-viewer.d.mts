@@ -1,1 +1,1 @@
-export function mountBimViewer(root: HTMLElement): (() => void) | undefined;
+export function mountBimViewer(root: HTMLElement, locale?: "ro" | "en"): (() => void) | undefined;

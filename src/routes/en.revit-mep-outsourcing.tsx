@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BimHomeScene } from "@/components/site/BimHomeScene";
 import { RevitPilot } from "@/components/site/RevitPilot";
 import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { Header } from "@/components/site/Header";
@@ -18,15 +19,12 @@ import {
 import { hreflangLinks } from "@/lib/i18n";
 import { trackConversion } from "@/lib/analytics";
 import { offerSchema, rateLabelEn } from "@/lib/pricing";
-import hero3d from "@/assets/hero-3d.webp";
-import hero3d640 from "@/assets/hero-3d-640.webp";
-import hero3d960 from "@/assets/hero-3d-960.webp";
 import projSheet from "@/assets/proj-sheet.webp";
 
 const path = "/en/revit-mep-outsourcing";
 const url = canonicalUrl(path);
 const title = "Revit MEP Outsourcing for Engineering Teams · NOD BIM";
-const { h1, description, facts, useCases, process, standards, responsibility, faq } = enOutsourcing;
+const { description, facts, useCases, process, standards, responsibility, faq } = enOutsourcing;
 
 export const Route = createFileRoute("/en/revit-mep-outsourcing")({
   head: () => ({
@@ -46,7 +44,6 @@ export const Route = createFileRoute("/en/revit-mep-outsourcing")({
     links: [
       { rel: "canonical", href: url },
       ...hreflangLinks(path),
-      { rel: "preload", as: "image", href: hero3d },
     ],
     scripts: [
       {
@@ -82,15 +79,14 @@ function RevitMepOutsourcing() {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="continut">
+        <BimHomeScene locale="en" />
         <section className="blueprint-hero border-b border-border-strong">
           <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-12 lg:items-center">
             <div className="blueprint-hero__copy lg:col-span-7">
               <p className="tech-label text-[#a9c4f5]">
                 Revit MEP outsourcing · BIM production support
               </p>
-              <h1 className="display-xl mt-5 max-w-4xl text-[2.4rem] text-graphite-foreground sm:text-[3.4rem] lg:text-[4.2rem]">
-                {h1}
-              </h1>
+              <h2 className="mt-5 text-3xl font-semibold">Production support for MEP teams</h2>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 md:text-lg">
                 Extra Revit MEP production capacity for MEP consultancies, engineering offices and
                 design-build teams. You keep the engineering design; I model it and produce the
@@ -141,23 +137,7 @@ function RevitMepOutsourcing() {
             </div>
 
             <div className="lg:col-span-5">
-              <figure className="hero-visual">
-                <img
-                  src={hero3d}
-                  srcSet={`${hero3d640} 640w, ${hero3d960} 960w, ${hero3d} 1200w`}
-                  sizes="(min-width: 1200px) 446px, (min-width: 1024px) calc(42vw - 60px), calc(100vw - 40px)"
-                  alt="Illustrative Revit MEP model view with ductwork, pipework and equipment"
-                  width={1200}
-                  height={860}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <figcaption>
-                  <span className="tech-label text-primary">Revit MEP model view</span>
-                  <span className="text-sm">Illustration · not a client deliverable</span>
-                </figcaption>
-              </figure>
+
               <dl className="sheet-frame mt-4 divide-y divide-border p-5 text-foreground md:p-6">
                 {facts.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-5 gap-4 py-3 first:pt-0 last:pb-0">

@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Bilingual homepage BIM — 29 November 2026
+
+The English landing route now shares the HVAC scene with Romanian, with localized controls and an English quote link. Verify both routes and the calculator after deployment. See [the bilingual release report](../reports/2026-11-29-homepage-bim-en.md).
+
 ## Homepage BIM integration — 29 November 2026
 
 Integrated the Romanian scroll-driven HVAC model into the existing homepage. Keep quote and service entry points accessible in server-rendered HTML. Verify the Cloudflare deployment and the mobile quote flow before closing the release. See [the dated report](../reports/2026-11-29-homepage-bim.md).

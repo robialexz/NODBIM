@@ -1,5 +1,5 @@
 // Canvas renderer and IFC export from the NODBIM HVAC demonstration.
-export function mountBimViewer(root) {
+export function mountBimViewer(root, locale = "ro") {
   const listeners = new AbortController();
   function listen(target, type, handler, options) {
     target.addEventListener(type, handler, { ...options, signal: listeners.signal });
@@ -1513,40 +1513,77 @@ export function mountBimViewer(root) {
     const rendered = typeof drawBim === "function" && !!canvas.getContext("2d");
     const wide = matchMedia("(min-width: 801px)");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const labels = ["Arhitectură", "Ventilație", "Hidronică", "Model complet"];
+    const labels =
+      locale === "en"
+        ? ["Architecture", "Ventilation", "Hydronics", "Coordinated model"]
+        : ["Arhitectură", "Ventilație", "Hidronică", "Model complet"];
     const progressByStage = [0.07, 0.65, 0.84, 1];
-    const properties = {
-      architecture: {
-        id: "ARH-01",
-        name: "Referință arhitecturală",
-        minimum: 0,
-        fields: { Tip: "Planșeu, stâlpi și grinzi", Rol: "Referință de gabarit" },
-      },
-      supply: {
-        id: "V-01",
-        name: "Tubulatură de introducere",
-        minimum: 1,
-        fields: { Sistem: "Introducere aer", Secțiuni: "880 × 600 / 1120 × 720 mm" },
-      },
-      return: {
-        id: "V-02",
-        name: "Tubulatură de retur",
-        minimum: 1,
-        fields: { Sistem: "Retur aer", Secțiuni: "730 × 500 / 960 × 640 mm" },
-      },
-      hydronic: {
-        id: "H-01",
-        name: "Conducte tur–retur",
-        minimum: 2,
-        fields: { Sistem: "Circuit de apă", "Ø exterior izolație": "174 mm" },
-      },
-      ahu: {
-        id: "CTA-01",
-        name: "Centrală de tratare a aerului",
-        minimum: 1,
-        fields: { Configurație: "4 module", Gabarit: "3370 × 1510 × 1405 mm" },
-      },
-    };
+    const properties =
+      locale === "en"
+        ? {
+            architecture: {
+              id: "ARH-01",
+              name: "Architectural reference",
+              minimum: 0,
+              fields: { Type: "Slab, columns and beams", Role: "Clearance reference" },
+            },
+            supply: {
+              id: "V-01",
+              name: "Supply ductwork",
+              minimum: 1,
+              fields: { System: "Supply air", Sections: "880 × 600 / 1120 × 720 mm" },
+            },
+            return: {
+              id: "V-02",
+              name: "Return ductwork",
+              minimum: 1,
+              fields: { System: "Return air", Sections: "730 × 500 / 960 × 640 mm" },
+            },
+            hydronic: {
+              id: "H-01",
+              name: "Flow and return pipework",
+              minimum: 2,
+              fields: { System: "Water circuit", "Insulation outside diameter": "174 mm" },
+            },
+            ahu: {
+              id: "CTA-01",
+              name: "Air handling unit",
+              minimum: 1,
+              fields: { Configuration: "4 modules", Envelope: "3370 × 1510 × 1405 mm" },
+            },
+          }
+        : {
+            architecture: {
+              id: "ARH-01",
+              name: "Referință arhitecturală",
+              minimum: 0,
+              fields: { Tip: "Planșeu, stâlpi și grinzi", Rol: "Referință de gabarit" },
+            },
+            supply: {
+              id: "V-01",
+              name: "Tubulatură de introducere",
+              minimum: 1,
+              fields: { Sistem: "Introducere aer", Secțiuni: "880 × 600 / 1120 × 720 mm" },
+            },
+            return: {
+              id: "V-02",
+              name: "Tubulatură de retur",
+              minimum: 1,
+              fields: { Sistem: "Retur aer", Secțiuni: "730 × 500 / 960 × 640 mm" },
+            },
+            hydronic: {
+              id: "H-01",
+              name: "Conducte tur–retur",
+              minimum: 2,
+              fields: { Sistem: "Circuit de apă", "Ø exterior izolație": "174 mm" },
+            },
+            ahu: {
+              id: "CTA-01",
+              name: "Centrală de tratare a aerului",
+              minimum: 1,
+              fields: { Configurație: "4 module", Gabarit: "3370 × 1510 × 1405 mm" },
+            },
+          };
     const propertyHint = root.querySelector("#property-hint");
     const propertySet = root.querySelector("#property-set");
     const propertyId = root.querySelector("#property-id");

@@ -1,0 +1,301 @@
+<div class="wrap main-frame">
+  <div class="viewer-layout">
+    <section class="hero" id="prezentare" aria-labelledby="titlu">
+      <p class="eyebrow">Revit MEP modelling studio</p>
+      <h1 id="titlu">Revit MEP modelling <span>from model to drawing.</span></h1>
+      <p>
+        BIM modelling and MEP drawings for engineering teams. We work from your design and deliver
+        RVT, DWG or PDF files to suit the project.
+      </p>
+      <div class="actions">
+        <a class="button-link" href="/en/revit-mep-outsourcing#estimate"
+          >Request a quote <span aria-hidden="true">↗</span></a
+        >
+        <a class="text-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+          >View the HVAC sample <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <a class="explore" href="#arhitectura"
+        ><span aria-hidden="true">↓</span> Explore the modelling stages</a
+      >
+    </section>
+    <figure
+      class="viewer"
+      id="model"
+      aria-labelledby="viewer-title"
+      aria-describedby="model-description"
+    >
+      <div class="viewer-frame">
+        <div class="viewer-header">
+          <div class="viewer-title" id="viewer-title">
+            <span class="view-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" /></svg
+            ></span>
+            HVAC plant room
+          </div>
+          <span class="viewer-subtitle" id="viewer-stage">Complete model</span>
+        </div>
+        <div class="canvas-zone">
+          <canvas
+            id="bim-canvas"
+            tabindex="0"
+            aria-label="3D HVAC model. Use the left and right arrow keys to rotate, plus and minus to zoom, and 0 to reset the view."
+          ></canvas>
+          <p class="canvas-message" id="canvas-unavailable" hidden>
+            The 3D view is unavailable. <a href="#predare">View the HVAC drawing.</a>
+          </p>
+          <noscript
+            ><p class="canvas-message">
+              The interactive view requires JavaScript.
+              <a href="#predare">View the HVAC drawing.</a>
+            </p></noscript
+          >
+          <span class="axis-label" aria-hidden="true">Axonometric view</span>
+          <div class="pins" id="canvas-pins"></div>
+          <div class="tools" role="group" aria-label="View controls">
+            <button
+              class="tool"
+              data-control="left"
+              type="button"
+              aria-label="Rotate left"
+              title="Rotate left"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 11a8 8 0 1 1 1.8 6.1M4 4v7h7" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="right"
+              type="button"
+              aria-label="Rotate right"
+              title="Rotate right"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 11a8 8 0 1 0-1.8 6.1M20 4v7h-7" />
+              </svg>
+            </button>
+            <span class="tool-separator" aria-hidden="true"></span>
+            <button
+              class="tool"
+              data-control="minus"
+              type="button"
+              aria-label="Zoom out"
+              title="Zoom out"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="plus"
+              type="button"
+              aria-label="Zoom in"
+              title="Zoom in"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-7-7v14" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="reset"
+              type="button"
+              aria-label="Reset view"
+              title="Reset view"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="layer-bar" role="group" aria-label="Inspect a system or model element">
+          <button class="layer" type="button" data-layer="architecture" aria-pressed="false">
+            <span class="swatch"></span>Architecture
+          </button>
+          <button class="layer" type="button" data-layer="supply" aria-pressed="false">
+            <span class="swatch"></span>Supply air
+          </button>
+          <button class="layer" type="button" data-layer="return" aria-pressed="false">
+            <span class="swatch"></span>Return air
+          </button>
+          <button class="layer" type="button" data-layer="hydronic" aria-pressed="false">
+            <span class="swatch"></span>Water flow and return
+          </button>
+          <button class="layer" type="button" data-layer="ahu" aria-pressed="false">
+            <span class="swatch"></span>AHU
+          </button>
+        </div>
+        <div class="inspector" id="inspector" aria-live="polite">
+          <p class="property-hint" id="property-hint">
+            Select an element in the model or legend to see its properties.
+          </p>
+          <div class="property-set" id="property-set" hidden>
+            <div>
+              <span class="property-id" id="property-id"></span
+              ><strong class="property-name" id="property-name"></strong>
+            </div>
+            <dl class="property-data" id="property-data"></dl>
+          </div>
+        </div>
+      </div>
+      <nav class="stage-nav" aria-label="Modelling stages">
+        <button type="button" data-stage="0"><span>01</span> Architecture</button>
+        <button type="button" data-stage="1"><span>02</span> Ventilation</button>
+        <button type="button" data-stage="2"><span>03</span> Hydronics</button>
+        <button type="button" data-stage="3" aria-current="step">
+          <span>04</span> Complete model
+        </button>
+      </nav>
+      <figcaption class="model-description" id="model-description">
+        Demonstration model. Drag to rotate or use the on-screen controls.
+      </figcaption>
+    </figure>
+    <div class="construction" aria-label="From architecture to the complete model">
+      <section class="beat" id="arhitectura" data-beat="0">
+        <div class="beat-inner">
+          <span class="beat-index">01 / ARCHITECTURE</span>
+          <h2>Available space.</h2>
+          <p>
+            The slab, columns and beams define the space for services. We route services below the
+            beams and leave room to access the equipment.
+          </p>
+          <ul class="beat-details">
+            <li>Slab, columns and beams</li>
+            <li>Clear space below the beams</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="0">
+            Show in model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="ventilatie" data-beat="1">
+        <div class="beat-inner">
+          <span class="beat-index">02 / VENTILATION</span>
+          <h2>Air routes.</h2>
+          <p>
+            Follow supply and return air from the air handling unit to the terminals. Sections show
+            the space occupied by ducts and the location of connections.
+          </p>
+          <ul class="beat-details">
+            <li>Supply ductwork in ochre</li>
+            <li>Return ductwork in blue-grey</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="1">
+            Show in model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="hidronica" data-beat="2">
+        <div class="beat-inner">
+          <span class="beat-index">03 / HYDRONICS</span>
+          <h2>Flow and return.</h2>
+          <p>
+            The flow and return pipes and the connections to the air handling unit coil appear in
+            the same model as the ductwork.
+          </p>
+          <ul class="beat-details">
+            <li>Pipework in teal</li>
+            <li>Valves, connections and equipment</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="2">
+            Show in model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="coordonare" data-beat="3">
+        <div class="beat-inner">
+          <span class="beat-index">04 / COMPLETE MODEL</span>
+          <h2>Services in one model.</h2>
+          <p>
+            With routes and equipment together, use sections to check crossings between disciplines,
+            elevations and installation space.
+          </p>
+          <a class="text-link" href="#predare"
+            >See the deliverables <span aria-hidden="true">↓</span></a
+          >
+          <button class="text-link beat-jump" type="button" data-open-stage="3">
+            Show in model ↑
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="delivery" id="predare" aria-labelledby="titlu-predare">
+    <div>
+      <p class="eyebrow">HVAC drawing sample</p>
+      <h2 id="titlu-predare">Project drawings.</h2>
+      <p>
+        See how routes, connections and elevations are documented in a sample plant room.
+        Deliverables can include the RVT model and drawings in DWG or PDF.
+      </p>
+      <div class="actions">
+        <a class="button-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+          >Open the PDF sample <span aria-hidden="true">↗</span></a
+        ><button disabled class="text-link" type="button" id="download-ifc">
+          Download the IFC model <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+    <figure>
+      <a href="/resurse/nodbim-hvac-plant-room-sample.pdf" aria-label="Open the HVAC drawing PDF">
+        <img
+          src="__BIM_SAMPLE__"
+          width="960"
+          height="679"
+          alt="Preview of the NODBIM HVAC plant room sample drawing"
+          loading="lazy"
+        />
+      </a>
+      <figcaption>NODBIM sample · HVAC plant room</figcaption>
+    </figure>
+  </section>
+</div>
