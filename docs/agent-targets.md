@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Mobile navigation — 29 November 2026
+
+Primary quote action, hamburger and floating WhatsApp passed local checks on both homepages. See [mobile release notes](../reports/2026-11-29-mobile-navigation.md). Verify production on mobile after deploy.
+
 ## Site trust review — 29 November 2026
 
 Contact, portfolio evidence, quote terms, training format, IFC and cookie controls: release candidate passed build and 157 tests. RO controls and download verified in Chrome after the Cloudflare deploy. Dedicated EN homepage passed the build and 158 tests. Verify the live EN entry and switches after deployment. See [the review checkpoint](../reports/2026-11-29-site-trust-review.md).

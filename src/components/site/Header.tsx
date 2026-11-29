@@ -1,14 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Phone } from "lucide-react";
-import {
-  alternatePath,
-  enHomePath,
-  enRootPath,
-  hasLanguagePair,
-  localeForPath,
-  type Locale,
-} from "@/lib/i18n";
+import { Menu, Phone, X } from "lucide-react";
+import { enHomePath, enRootPath, localeForPath } from "@/lib/i18n";
 import { site } from "@/lib/site-config";
 import { PhoneLink } from "@/components/site/PhoneLink";
 
@@ -96,9 +89,6 @@ const copy = {
     menu: "Meniu",
     mainNav: "Navigație principală",
     mobileNav: "Navigație mobilă",
-    language: "Limbă",
-    closestPage: "Deschide cea mai apropiată pagină disponibilă în această limbă.",
-    fallbackNotice: "Pagină în română · cea mai apropiată disponibilă.",
   },
   en: {
     home: enRootPath,
@@ -118,9 +108,6 @@ const copy = {
     menu: "Menu",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
-    language: "Language",
-    closestPage: "Opens the closest page available in this language.",
-    fallbackNotice: "English page · closest available match.",
   },
 };
 
@@ -144,67 +131,8 @@ function NavLink({ href, label, onClick }: { href: string; label: string; onClic
   );
 }
 
-function LanguageSwitcher({
-  pathname,
-  searchStr,
-  locale,
-  className,
-}: {
-  pathname: string;
-  searchStr: string;
-  locale: Locale;
-  className: string;
-}) {
-  const t = copy[locale];
-  const hasTranslation = hasLanguagePair(pathname);
-  const showFallbackNotice = new URLSearchParams(searchStr).get("langFallback") === "1";
-  const languages: { locale: Locale; label: string }[] = [
-    { locale: "ro", label: "Română" },
-    { locale: "en", label: "English" },
-  ];
-
-  return (
-    <div className={`flex flex-col gap-1 ${className}`}>
-      <nav aria-label={t.language} className="inline-flex items-center gap-1">
-        {languages.map(({ locale: target, label }) => {
-          const isCurrent = target === locale;
-          const isFallback = !isCurrent && !hasTranslation;
-          const href = alternatePath(pathname, target);
-          const title = isFallback ? t.closestPage : label;
-
-          return (
-            <Link
-              key={target}
-              to={href}
-              search={isFallback ? { langFallback: "1" } : {}}
-              aria-current={isCurrent ? "page" : undefined}
-              aria-label={isFallback ? `${label} — ${t.closestPage}` : label}
-              title={title}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center border px-2 text-sm font-semibold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                isCurrent
-                  ? "border-primary text-primary"
-                  : "border-border text-foreground hover:border-primary hover:text-primary"
-              }`}
-            >
-              {target.toUpperCase()}
-            </Link>
-          );
-        })}
-      </nav>
-      {showFallbackNotice && (
-        <p
-          role="status"
-          className="max-w-xs text-right text-[0.7rem] leading-tight text-muted-foreground"
-        >
-          {t.fallbackNotice}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export function Header({ ctaHref }: { ctaHref?: string }) {
-  const { pathname, hash, searchStr } = useRouterState({ select: (st) => st.location });
+  const { pathname, hash } = useRouterState({ select: (st) => st.location });
   const locale = localeForPath(pathname);
   const t = copy[locale];
   const defaultCta =
@@ -268,10 +196,10 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
         {t.skip}
       </a>
       <header className="site-header sticky top-0 z-50 border-b border-border">
-        <div className="site-header__inner mx-auto flex max-w-[1200px] items-center gap-4 px-5 py-3 md:px-8">
+        <div className="site-header__inner mx-auto flex max-w-[1200px] items-center gap-2 px-3 py-3 sm:gap-4 sm:px-5 md:px-8">
           <a
             href={t.home}
-            className="site-header__brand flex items-center gap-2.5 whitespace-nowrap font-display text-xl font-semibold tracking-tight"
+            className="site-header__brand flex items-center gap-1.5 whitespace-nowrap font-display text-base sm:gap-2.5 sm:text-xl font-semibold tracking-tight"
           >
             <img src="/favicon.svg" alt="" width={30} height={30} className="h-[30px] w-[30px]" />
             {site.businessName}
@@ -414,45 +342,42 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
               source="header"
               className="whitespace-nowrap font-mono text-sm font-medium text-muted-foreground hover:text-primary"
             />
-            <LanguageSwitcher
-              pathname={pathname}
-              searchStr={searchStr}
-              locale={locale}
-              className="items-center"
-            />
             <a href={cta} className="btn btn-primary">
               {t.cta}
             </a>
           </div>
 
-          <div className="ml-auto flex items-center gap-2 xl:hidden">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2 xl:hidden">
+            <a
+              href={cta}
+              onClick={closeAll}
+              className="btn btn-primary px-2.5! text-sm! whitespace-nowrap sm:px-4!"
+            >
+              {t.cta}
+            </a>
             <PhoneLink
               source="header_mobile"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap border border-foreground px-3 text-sm font-medium"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap text-sm font-medium hover:text-primary sm:px-3"
             >
               <Phone size={16} aria-hidden="true" />
-              {t.call}
+              <span className="sr-only sm:not-sr-only">{t.call}</span>
             </PhoneLink>
             <button
               ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
+              aria-label={t.menu}
               aria-expanded={menuOpen}
               aria-controls="meniu-mobil"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border border-foreground px-3 text-sm font-medium"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border hover:border-primary hover:text-primary"
             >
-              {t.menu}
+              {menuOpen ? (
+                <X size={22} aria-hidden="true" />
+              ) : (
+                <Menu size={22} aria-hidden="true" />
+              )}
             </button>
           </div>
-        </div>
-
-        <div className="flex justify-end px-5 pb-1 xl:hidden">
-          <LanguageSwitcher
-            pathname={pathname}
-            searchStr={searchStr}
-            locale={locale}
-            className="items-end"
-          />
         </div>
 
         <nav
@@ -506,9 +431,6 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
               </li>
             ))}
           </ul>
-          <a href={cta} onClick={closeAll} className="btn btn-primary mt-4 w-full">
-            {t.cta}
-          </a>
         </nav>
       </header>
     </>
