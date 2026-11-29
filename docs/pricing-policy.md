@@ -1,11 +1,11 @@
 # NODBIM pricing policy
 
-Owner decision: 22 November 2026, explicit correction in the current conversation.
+Owner decisions: EN rates confirmed 22 November 2026; Romanian complete MEP drawing sheet starting rate updated 30 November 2026.
 
 | Market and service | Approved starting price | Unit and limit |
 | --- | --- | --- |
 | International / EN — Revit MEP, AutoCAD redrawing and drawing corrections | From 200 EUR | Per drawing sheet; no approved maximum. Final scope and price in the written quote. |
-| Romania / RO — Revit MEP complete installation sheet | From 200 EUR | Per complete MEP drawing sheet. |
+| Romania / RO — Revit MEP complete installation sheet | From 400 RON | Per complete MEP drawing sheet. |
 | Romania / RO — redrawing a plan or PDF into DWG | 350–800 RON | Per redrawn plan, according to complexity/source quality. |
 | Romania / RO — drawing correction | From 250 RON | Per corrected sheet. |
 

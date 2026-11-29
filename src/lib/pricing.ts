@@ -67,7 +67,7 @@ const marketRates: Record<PricingLocale, Record<JobType, MarketRate>> = {
   ro: {
     redesenare: { min: 350, max: 800, currency: "RON" },
     corectare: { min: 250, max: null, currency: "RON" },
-    instalatii: { min: 200, max: null, currency: "EUR" },
+    instalatii: { min: 400, max: null, currency: "RON" },
   },
   en: {
     redesenare: { min: 200, max: null, currency: "EUR" },

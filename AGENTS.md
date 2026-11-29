@@ -39,4 +39,4 @@
 ## International pricing — owner decision, 22 November 2026
 
 - International/English drawing services start at **200 EUR per drawing sheet**. This applies to EN Revit MEP and AutoCAD drawing/redrawing/correction offers, including calculators, visible rates, English articles and structured offers. Do not reuse the Romanian CAD rates on EN pages or convert RON amounts into EUR.
-- Keep Romanian-market rates separate. Existing RO prices remain in their approved currencies. Read `docs/pricing-policy.md` before changing either market. No invented maximum, discount or tax treatment.
+- Keep Romanian-market rates separate. From 30 November 2026, Romanian complete Revit MEP installation sheets start at **400 RON per complete sheet**. Romanian CAD rates follow the separate approved policy. Read `docs/pricing-policy.md` before changing either market. No invented maximum, discount or tax treatment.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { RevitPilot } from "@/components/site/RevitPilot";
+import { estimateLabel } from "@/lib/pricing";
 import { canonicalUrl } from "@/lib/site-config";
 import { hreflangLinks } from "@/lib/i18n";
 import hero3d from "@/assets/hero-3d.webp";
@@ -112,7 +113,7 @@ export const Route = createFileRoute("/revit-mep")({
           "Planurile de arhitectură (DWG sau PDF), tema tehnică și, dacă există, modelul RVT sau planșele începute. Util este și numărul de planșe și termenul dorit.",
         ],
         [
-          "Ce înseamnă tariful de la 200 EUR pe planșă?",
+          `Ce înseamnă tariful ${estimateLabel("instalatii", 1)} pe planșă?`,
           "Este tariful de pornire pentru o planșă completă de instalații. De exemplu, o planșă de ventilare pentru un nivel poate include trasee, echipamente, cote și legendă, realizate după soluția tehnică transmisă. Oferta confirmă separat volumul de modelare, numărul de vederi și revizii și livrabilele RVT, DWG sau PDF.",
         ],
         [

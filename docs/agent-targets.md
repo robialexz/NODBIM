@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Romanian complete MEP sheet rate — 30 November 2026
+
+RO from 400 RON per complete installation sheet. EN from 200 EUR per sheet. Build, lint, types, Knip and 164 tests passed; SSR confirmed RO and EN rate separation, including the price guide and structured offer. Verify live after deployment.
+
 ## Top 10 organic RO for 3D Revit modelling — 30 November 2026
 
 Track Google Romania query and page positions, impressions in 3 of 4 weeks, and clicks for 3D Revit and MEP modelling and separately for the exact query “proiectare 3D”. The daily Operations and Growth task runs at 08:00 EET. See [release and acquisition baseline](../reports/2026-11-30-modelare-3d-revit.md).

@@ -18,7 +18,7 @@ import {
   phoneDisplay,
 } from "@/lib/site-config";
 import { process, faq } from "@/lib/home-content";
-import { offerSchema, rateLabel } from "@/lib/pricing";
+import { estimateLabel, offerSchema, rateLabel } from "@/lib/pricing";
 import { trackConversion } from "@/lib/analytics";
 import { hreflangLinks } from "@/lib/i18n";
 
@@ -30,8 +30,7 @@ import realVentilation from "@/assets/real-anonymized-02.jpg";
 import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 
 const title = "Modelare Revit MEP pentru birouri și contractori HVAC · NOD BIM";
-const description =
-  "Suport extern pentru vârfuri de lucru: modele și planșe Revit MEP pe standardul echipei. Livrare RVT, DWG și PDF. Planșe complete de la 200 EUR.";
+const description = `Suport extern pentru vârfuri de lucru: modele și planșe Revit MEP pe standardul echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
 const url = canonicalUrl("/");
 const orgId = `${url}#org`;
 
@@ -336,8 +335,8 @@ function Home() {
             <p className="tech-label text-primary">Tarif transparent</p>
             <h2 className={`${h2} mt-3`}>Află cam cât costă înainte să suni</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              Alege numărul de planșe complete de instalații pentru un total orientativ în EUR.
-              Tarifele pentru redesenare și corecturi CAD în România sunt afișate în RON.
+              Alege numărul de planșe complete de instalații pentru un total orientativ. Tarifele
+              pentru redesenare și corecturi CAD în România sunt afișate în RON.
             </p>
             <div className="mt-8 md:mt-12">
               <PriceEstimator defaultType="instalatii" jobTypes={["instalatii"]} />

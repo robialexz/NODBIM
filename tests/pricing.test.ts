@@ -28,19 +28,19 @@ test("tarifele din specificație", () => {
     unit: "planșă corectată",
   });
   expect(jobRates.instalatii).toMatchObject({
-    min: 200,
+    min: 400,
     max: null,
-    currency: "EUR",
+    currency: "RON",
     unit: "planșă completă",
   });
-  expect(packagePrice).toEqual({ sheets: 5, min: 1000, currency: "EUR" });
+  expect(packagePrice).toEqual({ sheets: 5, min: 2000, currency: "RON" });
 });
 
 describe("estimate", () => {
   test("interval și preț de pornire", () => {
     expect(estimate("redesenare", 1)).toEqual({ sheets: 1, min: 350, max: 800 });
     expect(estimate("redesenare", 3)).toEqual({ sheets: 3, min: 1050, max: 2400 });
-    expect(estimate("instalatii", 5)).toEqual({ sheets: 5, min: 1000, max: null });
+    expect(estimate("instalatii", 5)).toEqual({ sheets: 5, min: 2000, max: null });
   });
   test("numărul de planșe e adus în 1–20, întreg", () => {
     for (const [input, want] of [
@@ -60,7 +60,7 @@ test("estimateLabel", () => {
   expect(estimateLabel("redesenare", 1)).toBe("350 – 800 RON");
   expect(estimateLabel("redesenare", 20)).toBe("7.000 – 16.000 RON");
   expect(estimateLabel("corectare", 1)).toBe("de la 250 RON");
-  expect(estimateLabel("instalatii", 1)).toBe("de la 200 EUR");
+  expect(estimateLabel("instalatii", 1)).toBe("de la 400 RON");
 });
 
 test("English estimate labels use English grouping and approved currencies", () => {
@@ -102,7 +102,7 @@ test("sheetsLabel și formatLei", () => {
     "20 de planșe",
     "20 de planșe",
   ]);
-  expect(formatLei(packagePrice.min)).toBe("1.000");
+  expect(formatLei(packagePrice.min)).toBe("2.000");
 });
 
 test("quantityValueLabel uses the selected service unit", () => {
@@ -163,16 +163,16 @@ test("rateLabel: interval, preț de pornire și separator", () => {
   expect(rateLabel("redesenare")).toBe("350–800 RON / plan redesenat");
   expect(rateLabel("redesenare", " pe ")).toBe("350–800 RON pe plan redesenat");
   expect(rateLabel("corectare", "/")).toBe("de la 250 RON/planșă corectată");
-  expect(rateLabel("instalatii")).toBe("de la 200 EUR / planșă completă");
+  expect(rateLabel("instalatii")).toBe("de la 400 RON / planșă completă");
 });
 
-test("planșele complete păstrează pragul în euro în estimator și schema Google", () => {
-  expect(estimateLabel("instalatii", 5)).toBe("de la 1.000 EUR");
+test("planșele complete folosesc pragul românesc în lei în estimator și schema Google", () => {
+  expect(estimateLabel("instalatii", 5)).toBe("de la 2.000 RON");
   expect(offerSchema("instalatii")).toMatchObject({
-    priceCurrency: "EUR",
+    priceCurrency: "RON",
     priceSpecification: {
-      priceCurrency: "EUR",
-      minPrice: 200,
+      priceCurrency: "RON",
+      minPrice: 400,
       unitText: "planșă completă",
     },
   });

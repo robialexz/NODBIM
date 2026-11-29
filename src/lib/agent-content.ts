@@ -164,7 +164,7 @@ function homeMarkdown(): string {
   return [
     `# ${site.businessName}`,
     ``,
-    `> Modelare Revit MEP și planșe de instalații pentru birouri de proiectare și contractori HVAC, pe baza soluției aprobate și a standardelor echipei. Livrare RVT, DWG și PDF. Planșe complete de la 200 EUR; oferta finală se comunică în scris.`,
+    `> Modelare Revit MEP și planșe de instalații pentru birouri de proiectare și contractori HVAC, pe baza soluției aprobate și a standardelor echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}; oferta finală se comunică în scris.`,
     ``,
     `## Servicii`,
     ``,

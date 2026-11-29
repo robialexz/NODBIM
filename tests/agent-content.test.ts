@@ -298,7 +298,8 @@ test("ghidurile de preț nu contrazic tariful planșelor complete", () => {
     "cat-costa-modelarea-bim-pe-tip-de-cladire",
   ]) {
     const body = articleMarkdown(slug);
-    expect(body).toContain("de la 200 EUR");
+    expect(body).toContain("de la 400 RON");
+    expect(body).not.toContain("de la 200 EUR");
     expect(body).not.toContain("de la 300 lei");
     expect(body).not.toContain("800 – 1.500 lei");
   }
