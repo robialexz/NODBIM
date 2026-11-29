@@ -217,6 +217,8 @@ export function redirectInternationalHomepage(
   }
 
   url.pathname = "/en";
+  // Some returning browsers still cache the former permanent redirect from bare /en.
+  if (!url.search) url.searchParams.set("lang", "en");
   return url.toString();
 }
 

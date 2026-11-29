@@ -161,6 +161,7 @@ describe("redirect de limbă după țara Cloudflare", () => {
 
   test("păstrează pagina română pentru RO și locații necunoscute", () => {
     const request = new Request("https://nodbim.com/", { headers: browserHeaders });
+    expect(redirectInternationalHomepage(request, "DE")).toBe("https://nodbim.com/en?lang=en");
     expect(redirectInternationalHomepage(request, "RO")).toBeUndefined();
     expect(redirectInternationalHomepage(request, undefined)).toBeUndefined();
     expect(redirectInternationalHomepage(request, "XX")).toBeUndefined();
