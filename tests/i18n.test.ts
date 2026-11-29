@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   alternatePath,
   enHomePath,
+  enRootPath,
   hasLanguagePair,
   hreflangLinks,
   localeForPath,
@@ -18,6 +19,10 @@ describe("limba paginii", () => {
   });
 
   test("comutatorul duce la pagina echivalentă sau la cea mai apropiată pagină disponibilă", () => {
+    expect(alternatePath("/", "en")).toBe(enRootPath);
+    expect(alternatePath(enRootPath, "ro")).toBe("/");
+    expect(hasLanguagePair("/")).toBe(true);
+    expect(hasLanguagePair(enRootPath)).toBe(true);
     expect(alternatePath("/revit-mep", "en")).toBe("/en/revit-mep-outsourcing");
     expect(alternatePath("/en/revit-mep-outsourcing/", "ro")).toBe("/revit-mep");
     expect(alternatePath("/hvac", "en")).toBe("/en/revit-mep-outsourcing");
@@ -64,15 +69,17 @@ describe("limba paginii", () => {
     }
   });
 
-  test("/en redirecționează către intrarea EN", () => {
-    expect(redirectPathUrl("https://nodbim.com/en")).toBe(`https://nodbim.com${enHomePath}`);
-    expect(redirectPathUrl("https://nodbim.com/en/?a=1")).toBe(
-      `https://nodbim.com${enHomePath}?a=1`,
-    );
+  test("/en este homepage englez; vechile pagini EN își păstrează URL-urile", () => {
+    expect(redirectPathUrl("https://nodbim.com/en")).toBeUndefined();
+    expect(redirectPathUrl("https://nodbim.com/en/?a=1")).toBe("https://nodbim.com/en?a=1");
     expect(redirectPathUrl(`https://nodbim.com${enHomePath}`)).toBeUndefined();
   });
 
   test("hreflang reciproc doar pentru perechi, cu x-default", () => {
+    const roHome = hreflangLinks("/");
+    expect(roHome).toEqual(hreflangLinks(enRootPath));
+    expect(roHome.map((link) => link.hrefLang)).toEqual(["ro", "en", "x-default"]);
+    expect(roHome[1]?.href).toBe("https://nodbim.com/en");
     const ro = hreflangLinks("/revit-mep");
     const en = hreflangLinks("/en/revit-mep-outsourcing");
     expect(ro).toEqual(en);

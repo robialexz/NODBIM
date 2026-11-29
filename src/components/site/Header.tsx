@@ -1,7 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
-import { alternatePath, enHomePath, hasLanguagePair, localeForPath, type Locale } from "@/lib/i18n";
+import {
+  alternatePath,
+  enHomePath,
+  enRootPath,
+  hasLanguagePair,
+  localeForPath,
+  type Locale,
+} from "@/lib/i18n";
 import { site } from "@/lib/site-config";
 import { PhoneLink } from "@/components/site/PhoneLink";
 
@@ -94,7 +101,7 @@ const copy = {
     fallbackNotice: "Pagină în română · cea mai apropiată disponibilă.",
   },
   en: {
-    home: enHomePath,
+    home: enRootPath,
     skip: "Skip to content",
     services: "",
     serviceCategories: [] as ServiceCategory[],
@@ -106,7 +113,7 @@ const copy = {
       { label: "About", href: "/en/about" },
     ],
     cta: "Get a quote",
-    ctaHref: `${enHomePath}#estimate`,
+    ctaHref: `${enRootPath}#estimate`,
     call: "Call",
     menu: "Menu",
     mainNav: "Main navigation",
@@ -200,7 +207,11 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
   const locale = localeForPath(pathname);
   const t = copy[locale];
   const defaultCta =
-    pathname === "/en/autocad-drafting" ? "/en/autocad-drafting#estimate" : t.ctaHref;
+    pathname === "/en/autocad-drafting"
+      ? "/en/autocad-drafting#estimate"
+      : pathname === enHomePath
+        ? `${enHomePath}#estimate`
+        : t.ctaHref;
   const cta = ctaHref ?? defaultCta;
   const [servicesOpen, setServicesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

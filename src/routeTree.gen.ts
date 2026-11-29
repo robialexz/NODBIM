@@ -35,6 +35,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermeniSiConditiiRouteImport } from './routes/termeni-si-conditii'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAboutRouteImport } from './routes/en.about'
 import { Route as EnAutocadDraftingRouteImport } from './routes/en.autocad-drafting'
 import { Route as EnCookiesRouteImport } from './routes/en.cookies'
@@ -176,6 +177,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnAboutRoute = EnAboutRouteImport.update({
   id: '/en/about',
   path: '/en/about',
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
   '/blog/': typeof BlogIndexRoute
+  '/en/': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
 }
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
   '/blog': typeof BlogIndexRoute
+  '/en': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/blog': typeof EnBlogIndexRoute
 }
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
   '/blog/': typeof BlogIndexRoute
+  '/en/': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
 }
@@ -361,6 +370,7 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
     | '/blog/'
+    | '/en/'
     | '/en/blog/$slug'
     | '/en/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -397,6 +407,7 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
     | '/blog'
+    | '/en'
     | '/en/blog/$slug'
     | '/en/blog'
   id:
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
     | '/blog/'
+    | '/en/'
     | '/en/blog/$slug'
     | '/en/blog/'
   fileRoutesById: FileRoutesById
@@ -470,6 +482,7 @@ export interface RootRouteChildren {
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnRevitMepOutsourcingRoute: typeof EnRevitMepOutsourcingRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  EnIndexRoute: typeof EnIndexRoute
   EnBlogSlugRoute: typeof EnBlogSlugRoute
   EnBlogIndexRoute: typeof EnBlogIndexRoute
 }
@@ -658,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/about': {
       id: '/en/about'
       path: '/en/about'
@@ -751,6 +771,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnPrivacyRoute: EnPrivacyRoute,
   EnRevitMepOutsourcingRoute: EnRevitMepOutsourcingRoute,
   BlogIndexRoute: BlogIndexRoute,
+  EnIndexRoute: EnIndexRoute,
   EnBlogSlugRoute: EnBlogSlugRoute,
   EnBlogIndexRoute: EnBlogIndexRoute,
 }

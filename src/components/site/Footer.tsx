@@ -11,7 +11,7 @@ import {
   hasEmail,
   phoneHref,
 } from "@/lib/site-config";
-import { alternatePath, enHomePath, hasLanguagePair, useLocale } from "@/lib/i18n";
+import { alternatePath, enHomePath, enRootPath, hasLanguagePair, useLocale } from "@/lib/i18n";
 import { PhoneLink } from "@/components/site/PhoneLink";
 import { trackConversion } from "@/lib/analytics";
 
@@ -72,11 +72,12 @@ const copy = {
     siteTitle: "Site",
     language: { label: "Română", lang: "ro" as const },
     site: [
+      { label: "Home", href: enRootPath },
       { label: "Revit MEP outsourcing", href: enHomePath },
       { label: "AutoCAD drafting", href: "/en/autocad-drafting" },
       { label: "Project guides", href: "/en/blog" },
       { label: "About", href: "/en/about" },
-      { label: "Contact", href: `${enHomePath}#estimate` },
+      { label: "Contact", href: `${enRootPath}#estimate` },
     ],
     legal: [
       { label: "Privacy policy", href: "/en/privacy" },
@@ -133,7 +134,7 @@ export function Footer() {
                     <li key={l.href}>
                       <a
                         href={
-                          pathname === "/en/autocad-drafting" && l.href === `${enHomePath}#estimate`
+                          pathname === "/en/autocad-drafting" && l.href === `${enRootPath}#estimate`
                             ? "/en/autocad-drafting#estimate"
                             : l.href
                         }

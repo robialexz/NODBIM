@@ -7,7 +7,7 @@ import { articles, type Article } from "./blog";
 import { englishArticles, getEnglishArticle } from "./blog-en";
 import { enAbout, enDrafting, enOutsourcing } from "./en-content";
 import { faq, process, serviceHref, services } from "./home-content";
-import { enHomePath, type Locale } from "./i18n";
+import { enHomePath, enRootPath, type Locale } from "./i18n";
 import { estimateLabel, jobRates, packagePrice } from "./pricing";
 import { freeMaintAcademyAffiliateUrl, freeMaintAffiliateUrl, products } from "./products";
 import { site } from "./site-config";
@@ -17,6 +17,7 @@ const base = () => site.siteUrl;
 /** Căile statice cunoscute ale site-ului (fără articole). */
 const staticPaths = new Set([
   "/",
+  enRootPath,
   "/despre",
   "/en/about",
   "/en/autocad-drafting",
@@ -72,6 +73,7 @@ function simpleMdResponse(body: string, status = 200): Response {
 export function markdownResponseForPath(pathname: string): Response | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return simpleMdResponse(homeMarkdown());
+  if (clean === enRootPath) return simpleMdResponse(enHomeMarkdown());
   if (clean === "/despre") return simpleMdResponse(aboutMarkdown());
   if (clean === "/contact") return simpleMdResponse(contactMarkdown());
   if (clean === "/magazin") return simpleMdResponse(shopMarkdown());
@@ -459,9 +461,34 @@ const mdFaq = (faq: [string, string][]) => faq.flatMap(([q, a]) => [`### ${q}`, 
 const enFooter = () => [
   `---`,
   ``,
-  `[Revit MEP outsourcing](${base()}${enHomePath}) · [AutoCAD drafting](${base()}/en/autocad-drafting) · [About](${base()}/en/about) · [Request an estimate](${base()}${enHomePath}#estimate)`,
+  `[English home](${base()}${enRootPath}) · [Revit MEP outsourcing](${base()}${enHomePath}) · [AutoCAD drafting](${base()}/en/autocad-drafting) · [About](${base()}/en/about) · [Request an estimate](${base()}${enRootPath}#estimate)`,
   ``,
 ];
+
+function enHomeMarkdown(): string {
+  return [
+    `# Revit MEP and AutoCAD production for engineering teams`,
+    ``,
+    `> ${enOutsourcing.description} AutoCAD drafting and PDF-to-DWG redrawing are also available for engineering offices.`,
+    ``,
+    `## Services`,
+    ``,
+    `- [Revit MEP outsourcing](${base()}${enHomePath}): modelling, drawing sets and documentation in your project standards`,
+    `- [AutoCAD drafting](${base()}/en/autocad-drafting): PDF or scan to DWG, drawing cleanup, markups and revisions`,
+    `- [English work samples](${base()}/en/portfolio): anonymised drawing fragments, sample HVAC PDF and checklist`,
+    `- [About NOD BIM](${base()}/en/about): background, workflow and responsibility boundaries`,
+    ``,
+    `## International starting price`,
+    ``,
+    `Revit MEP and AutoCAD drawing, redrawing and correction services start from 200 EUR per drawing sheet. The written quote confirms the scope and final price after the project files are reviewed.`,
+    ``,
+    `## Request an estimate`,
+    ``,
+    `Send the disciplines, file formats, approximate number of drawings and target date through the [English estimate form](${base()}${enRootPath}#estimate). An NDA is available before project files are shared.`,
+    ``,
+    ...enFooter(),
+  ].join("\n");
+}
 
 function enOutsourcingMarkdown(): string {
   const p = enOutsourcing;
@@ -646,6 +673,7 @@ export function llmsTxt(): string {
     `- [Revit MEP și instalații](${base()}/revit-mep): modelare și planșe de instalații pe tema biroului, export RVT/DWG/PDF`,
     `- [Modelare Revit](${base()}/modelare-revit): model 3D, planuri, secțiuni și planșe organizate`,
     `- [Revit MEP outsourcing (English)](${base()}${enHomePath}): ${enOutsourcing.description}`,
+    `- [NOD BIM English homepage](${base()}${enRootPath}): Revit MEP and AutoCAD production support, starting rates and estimate form`,
     `- [AutoCAD drafting (English)](${base()}/en/autocad-drafting): ${enDrafting.description}`,
     `- [Instalații HVAC](${base()}/hvac): tubulaturi, echipamente, grile, scheme`,
     `- [Instalații termice](${base()}/instalatii-termice): conducte, radiatoare, centrale, distribuitoare`,

@@ -1,4 +1,4 @@
-import { enHomePath, useLocale } from "@/lib/i18n";
+import { enRootPath, useLocale } from "@/lib/i18n";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileCta } from "@/components/site/MobileCta";
@@ -18,11 +18,11 @@ const copy = {
     ],
   },
   en: {
-    home: { label: "Revit MEP outsourcing", href: enHomePath },
+    home: { label: "Home", href: enRootPath },
     updated: "Last updated",
     navTitle: "Navigation",
     nav: [
-      { label: "Contact", href: `${enHomePath}#estimate` },
+      { label: "Contact", href: `${enRootPath}#estimate` },
       { label: "Privacy policy", href: "/en/privacy" },
       { label: "Cookie policy", href: "/en/cookies" },
       { label: "Legal information (Romanian)", href: "/informatii-legale" },

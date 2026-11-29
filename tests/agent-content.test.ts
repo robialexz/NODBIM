@@ -14,6 +14,7 @@ import { articles } from "../src/lib/blog";
 describe("agent-content — negotiere markdown", () => {
   test("sitemap known paths sunt recunoscute", () => {
     expect(isKnownPath("/")).toBe(true);
+    expect(isKnownPath("/en")).toBe(true);
     expect(isKnownPath("/magazin")).toBe(true);
     expect(isKnownPath("/recomandari")).toBe(true);
     expect(isKnownPath("/despre")).toBe(true);
@@ -64,6 +65,20 @@ describe("agent-content — negotiere markdown", () => {
     expect(body).toContain("/en/revit-mep-outsourcing#estimate");
     expect(body).toContain("200 EUR per drawing sheet");
     expect(body).not.toContain("Mostră HVAC");
+  });
+
+  test("homepage-ul englez are Markdown propriu și tariful internațional aprobat", async () => {
+    const response = markdownResponseForPath("/en");
+    expect(response?.status).toBe(200);
+    expect(response?.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    const body = response ? await response.text() : "";
+    expect(body).toContain("# Revit MEP and AutoCAD production for engineering teams");
+    expect(body).toContain("200 EUR per drawing sheet");
+    expect(body).toContain("/en/revit-mep-outsourcing");
+    expect(body).toContain("/en/autocad-drafting");
+    expect(body).toContain("/en/portfolio");
+    expect(body).toContain("/en#estimate");
+    expect(body).not.toContain("RON");
   });
 
   test("slug-urile de articol din blog sunt recunoscute", () => {

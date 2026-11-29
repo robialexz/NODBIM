@@ -20,6 +20,7 @@ import {
 import { process, faq } from "@/lib/home-content";
 import { offerSchema, rateLabel } from "@/lib/pricing";
 import { trackConversion } from "@/lib/analytics";
+import { hreflangLinks } from "@/lib/i18n";
 
 import demoPlan from "@/assets/demo-plan.svg";
 import demoPlanScan from "@/assets/demo-plan-scan.webp";
@@ -108,7 +109,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [{ rel: "canonical", href: url }, ...hreflangLinks("/")],
     scripts: [
       {
         type: "application/ld+json",

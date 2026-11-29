@@ -2,7 +2,7 @@
 
 ## Site trust review — 29 November 2026
 
-Contact, portfolio evidence, quote terms, training format, IFC and cookie controls: release candidate passed build and 157 tests. Check the public assets and controls after Cloudflare deploy. See [the review checkpoint](../reports/2026-11-29-site-trust-review.md).
+Contact, portfolio evidence, quote terms, training format, IFC and cookie controls: release candidate passed build and 157 tests. RO controls and download verified in Chrome after the Cloudflare deploy. Dedicated EN homepage passed the build and 158 tests. Verify the live EN entry and switches after deployment. See [the review checkpoint](../reports/2026-11-29-site-trust-review.md).
 
 ## Bilingual homepage BIM — 29 November 2026
 

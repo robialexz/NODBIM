@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { enHomePath } from "./lib/i18n";
 import { canonicalHostname } from "./lib/site-config";
 import {
   agentDescriptorJson,
@@ -121,7 +120,6 @@ const removedPaths: Record<string, string> = {
   "/referinte": "/portofoliu",
   "/privacy": "/en/privacy",
   "/about": "/en/about",
-  "/en": enHomePath,
 };
 
 /**

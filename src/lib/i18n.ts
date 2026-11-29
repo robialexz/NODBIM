@@ -8,8 +8,11 @@ import { canonicalUrl } from "./site-config";
 
 export type Locale = "ro" | "en";
 
+export const enRootPath = "/en";
+
 /** Pagini echivalente RO ↔ EN, folosite pentru hreflang și comutatorul de limbă. */
 const pagePairs: { ro: string; en: string }[] = [
+  { ro: "/", en: enRootPath },
   { ro: "/revit-mep", en: "/en/revit-mep-outsourcing" },
   { ro: "/autocad-dwg", en: "/en/autocad-drafting" },
   { ro: "/portofoliu", en: "/en/portfolio" },
@@ -19,7 +22,7 @@ const pagePairs: { ro: string; en: string }[] = [
   ...blogTranslations,
 ];
 
-/** Intrarea în site-ul EN până există /en/. */
+/** Pagina de servicii Revit MEP, păstrată pentru linkuri și traficul existent. */
 export const enHomePath = "/en/revit-mep-outsourcing";
 
 const closestEnglishPages = new Map<string, string>([
@@ -59,7 +62,7 @@ export function alternatePath(pathname: string, target: Locale): string {
 
   if (target === "en") {
     if (path.startsWith("/blog/")) return "/en/blog";
-    return closestEnglishPages.get(path) ?? enHomePath;
+    return closestEnglishPages.get(path) ?? enRootPath;
   }
 
   if (path.startsWith("/en/blog/")) return "/blog";
