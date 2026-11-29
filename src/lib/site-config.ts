@@ -19,7 +19,10 @@ export const site = {
   whatsappNumber: envValue("VITE_WHATSAPP_NUMBER"),
   phone: envValue("VITE_PHONE_NUMBER"),
   // Căsuța office a fost suspendată. Publicăm doar o adresă de contact activă.
-  email: configuredPublicEmail.toLowerCase() === "office@nodbim.com" ? "" : configuredPublicEmail,
+  email:
+    !configuredPublicEmail || configuredPublicEmail.toLowerCase() === "office@nodbim.com"
+      ? "contact@nodbim.com"
+      : configuredPublicEmail,
   /** Domeniul canonical de producție; preview-urile îl pot suprascrie prin VITE_SITE_URL. */
   siteUrl: configuredSiteUrl || "https://nodbim.com",
   /** ex: "G-XXXXXXXXXX". Gol => analytics dezactivat. */

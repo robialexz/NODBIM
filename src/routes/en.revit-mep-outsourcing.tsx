@@ -41,10 +41,7 @@ export const Route = createFileRoute("/en/revit-mep-outsourcing")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [
-      { rel: "canonical", href: url },
-      ...hreflangLinks(path),
-    ],
+    links: [{ rel: "canonical", href: url }, ...hreflangLinks(path)],
     scripts: [
       {
         type: "application/ld+json",
@@ -137,7 +134,6 @@ function RevitMepOutsourcing() {
             </div>
 
             <div className="lg:col-span-5">
-
               <dl className="sheet-frame mt-4 divide-y divide-border p-5 text-foreground md:p-6">
                 {facts.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-5 gap-4 py-3 first:pt-0 last:pb-0">

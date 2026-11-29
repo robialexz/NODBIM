@@ -9,6 +9,7 @@ export function BeforeAfter({
   scan,
   scanSrcSet,
   alt,
+  cleanAlt,
   note,
 }: {
   clean: string;
@@ -16,6 +17,7 @@ export function BeforeAfter({
   /** Variante mai mici ale scanării, pentru ecrane înguste. */
   scanSrcSet?: string;
   alt: string;
+  cleanAlt: string;
   note: string;
 }) {
   // Procentul din lățime ocupat de scanare.
@@ -41,7 +43,7 @@ export function BeforeAfter({
         />
         <img
           src={clean}
-          alt=""
+          alt={cleanAlt}
           width={960}
           height={600}
           loading="lazy"

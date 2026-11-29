@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Site trust review — 29 November 2026
+
+Contact, portfolio evidence, quote terms, training format, IFC and cookie controls: release candidate passed build and 157 tests. Check the public assets and controls after Cloudflare deploy. See [the review checkpoint](../reports/2026-11-29-site-trust-review.md).
+
 ## Bilingual homepage BIM — 29 November 2026
 
 The English landing route now shares the HVAC scene with Romanian, with localized controls and an English quote link. Verify both routes and the calculator after deployment. See [the bilingual release report](../reports/2026-11-29-homepage-bim-en.md).

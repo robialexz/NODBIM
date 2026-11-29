@@ -1,11 +1,10 @@
-// Canvas renderer and IFC export from the NODBIM HVAC demonstration.
+// Canvas renderer from the NODBIM HVAC demonstration.
 export function mountBimViewer(root, locale = "ro") {
   const listeners = new AbortController();
   function listen(target, type, handler, options) {
     target.addEventListener(type, handler, { ...options, signal: listeners.signal });
   }
 
-  let getBimMeshes;
   let drawBim;
   (() => {
     const palette = {
@@ -1206,66 +1205,6 @@ export function mountBimViewer(root, locale = "ro") {
       pipes: ["Circuit hidronic", "IfcPipeSegment", 0.67],
       hangers: ["Suporturi suspendate", "IfcDiscreteAccessory", 0.86],
     };
-    const componentNames = {
-      "supply-.41": "Ramificație de introducere S01",
-      "supply-.43": "Ramificație de introducere S02",
-      "supply-.45": "Ramificație de introducere S03",
-      "supply-.47": "Ramificație de introducere S04",
-      "return-.61": "Ramificație de extracție E01",
-      "return-.64": "Ramificație de extracție E02",
-      "pipes-.67": "Conductă izolată tur",
-      "pipes-.73": "Conductă izolată retur",
-      "pipes-.78": "Console și coliere hidronice",
-      "pipes-.81": "Armături de izolare hidronice",
-      "ahu-.66": "Racorduri apă ale centralei",
-      "hangers-.86": "Suporturi magistrală S01",
-      "hangers-.90": "Suporturi magistrală S02",
-      "hangers-.92": "Suporturi extracție",
-      "hangers-.95": "Suporturi ramificații S02 și E02",
-      "hangers-.96": "Suport ramificație S03",
-    };
-    const componentClasses = {
-      "pipes-.78": "IfcDiscreteAccessory",
-      "pipes-.81": "IfcValve",
-      "ahu-.66": "IfcPipeFitting",
-    };
-
-    function getMeshes() {
-      const byId = new Map();
-      for (const polygon of [...base, ...model]) {
-        const [defaultName, defaultClass] = componentInfo[polygon.group];
-        const suffix = polygon.at ? String(polygon.at).slice(1) : "";
-        const key =
-          polygon.id ||
-          (base.includes(polygon) ? "slab" : suffix ? polygon.group + "-" + suffix : polygon.group);
-        if (!byId.has(key)) {
-          const name =
-            polygon.name ||
-            (key === "slab" ? "Radier din beton" : componentNames[key] || defaultName);
-          const ifcClass =
-            polygon.ifcClass ||
-            (key === "slab" ? "IfcSlab" : componentClasses[key] || defaultClass);
-          byId.set(key, {
-            id: key,
-            name,
-            ifcClass,
-            group: polygon.group,
-            at: polygon.at,
-            faces: [],
-          });
-        }
-        const result = byId.get(key).faces;
-        const { vertices, normal } = polygon;
-        const constant = dot(normal, vertices[0]);
-        if (vertices.some((vertex) => Math.abs(dot(vertex, normal) - constant) > 1e-6)) {
-          for (let i = 1; i < vertices.length - 1; i++) {
-            result.push([vertices[0], vertices[i], vertices[i + 1]].map((p) => [...p]));
-          }
-        } else result.push(vertices.map((p) => [...p]));
-      }
-      return [...byId.values()];
-    }
-
     buildStructure();
     buildAhu();
     buildSupply();
@@ -1279,7 +1218,6 @@ export function mountBimViewer(root, locale = "ro") {
       return { id, name, ifcClass, at, origin };
     });
 
-    getBimMeshes = getMeshes;
     drawBim = function drawBim(canvas, options = {}) {
       const {
         progress: rawProgress = 1,
@@ -1338,168 +1276,6 @@ export function mountBimViewer(root, locale = "ro") {
       };
     };
   })();
-
-  // IFC4 Reference View uses the same metre-based polygons as the browser model.
-  function buildIfc(meshes) {
-    let sequence = 0;
-    const lines = [];
-    const entity = (expression) => {
-      lines.push("#" + ++sequence + "=" + expression + ";");
-      return "#" + sequence;
-    };
-    const decimal = (v) => {
-      if (!Number.isFinite(v)) throw Error("Invalid coordinate");
-      const rounded = Number(v.toFixed(5));
-      return Number.isInteger(rounded) ? rounded + "." : String(rounded);
-    };
-    const quote = (s) =>
-      "'" +
-      String(s)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^\x20-\x7e]/g, " ")
-        .replace(/'/g, "''") +
-      "'";
-    const uid = () => {
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      let n = bytes.reduce((acc, b) => acc * 256n + BigInt(b), 0n);
-      let out = "";
-      const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$";
-      for (let i = 0; i < 22; i++) {
-        out = alphabet[Number(n % 64n)] + out;
-        n /= 64n;
-      }
-      return quote(out);
-    };
-    const origin = entity("IFCCARTESIANPOINT((0.,0.,0.))");
-    const axes = entity("IFCAXIS2PLACEMENT3D(" + origin + ",$,$)");
-    const placement = entity("IFCLOCALPLACEMENT($," + axes + ")");
-    const ctx = entity("IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,0.00001," + axes + ",$)");
-    const unit = entity("IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.)");
-    const units = entity("IFCUNITASSIGNMENT((" + unit + "))");
-    const project = entity(
-      "IFCPROJECT(" + uid() + ",$,'NODBIM - demonstrator',$,$,$,$,(" + ctx + ")," + units + ")",
-    );
-    const building = entity(
-      "IFCBUILDING(" + uid() + ",$,'Technical bay',$,$," + placement + ",$,$,.ELEMENT.,$,$,$)",
-    );
-    const storey = entity(
-      "IFCBUILDINGSTOREY(" +
-        uid() +
-        ",$,'Mechanical level',$,$," +
-        placement +
-        ",$,$,.ELEMENT.,0.)",
-    );
-    const aggregate = (parent, child) =>
-      entity("IFCRELAGGREGATES(" + uid() + ",$,$,$," + parent + ",(" + child + "))");
-    aggregate(project, building);
-    aggregate(building, storey);
-    const allowed = new Set(
-      "IFCSLAB IFCCOLUMN IFCBEAM IFCWALL IFCDUCTSEGMENT IFCDUCTFITTING IFCPIPESEGMENT IFCPIPEFITTING IFCVALVE IFCAIRTERMINAL IFCUNITARYEQUIPMENT IFCBUILDINGELEMENTPROXY IFCMEMBER IFCPLATE IFCMECHANICALFASTENER IFCDUCTSILENCER IFCDAMPER IFCFLOWMETER IFCDISCRETEACCESSORY".split(
-        " ",
-      ),
-    );
-    const tints = {
-      structure: [0.76, 0.79, 0.81],
-      ahu: [0.66, 0.73, 0.76],
-      supply: [0.78, 0.64, 0.41],
-      return: [0.51, 0.63, 0.74],
-      pipes: [0.33, 0.56, 0.56],
-      diffuser: [0.63, 0.71, 0.77],
-      hangers: [0.39, 0.47, 0.54],
-    };
-    const styles = new Map();
-    function styleFor(group) {
-      if (!styles.has(group)) {
-        const tint = tints[group] || [0.65, 0.69, 0.71];
-        const rgb = entity("IFCCOLOURRGB($," + tint.map(decimal).join(",") + ")");
-        const shading = entity("IFCSURFACESTYLESHADING(" + rgb + ",0.)");
-        styles.set(group, entity("IFCSURFACESTYLE(" + quote(group) + ",.BOTH.,(" + shading + "))"));
-      }
-      return styles.get(group);
-    }
-    const elements = [];
-    for (const mesh of meshes) {
-      const coords = [],
-        indices = new Map(),
-        polygons = [];
-      for (const face of mesh.faces) {
-        const ids = face.map((point) => {
-          const key = point.map(decimal).join(",");
-          if (!indices.has(key)) {
-            indices.set(key, coords.length + 1);
-            coords.push("(" + key + ")");
-          }
-          return indices.get(key);
-        });
-        if (new Set(ids).size >= 3)
-          polygons.push(entity("IFCINDEXEDPOLYGONALFACE((" + ids.join(",") + "))"));
-      }
-      if (!polygons.length) continue;
-      const points = entity("IFCCARTESIANPOINTLIST3D((" + coords.join(",") + "))");
-      const set = entity("IFCPOLYGONALFACESET(" + points + ",$,(" + polygons.join(",") + "),$)");
-      entity("IFCSTYLEDITEM(" + set + ",(" + styleFor(mesh.group) + "),$)");
-      const shape = entity(
-        "IFCSHAPEREPRESENTATION(" + ctx + ",'Body','Tessellation',(" + set + "))",
-      );
-      const rep = entity("IFCPRODUCTDEFINITIONSHAPE($,$,(" + shape + "))");
-      const type = String(mesh.ifcClass || "").toUpperCase();
-      const cls = allowed.has(type) ? type : "IFCBUILDINGELEMENTPROXY";
-      const extra = cls === "IFCMECHANICALFASTENER" ? ",$,$,$" : ",$";
-      elements.push(
-        entity(
-          cls +
-            "(" +
-            uid() +
-            ",$," +
-            quote(mesh.name) +
-            ",$,$," +
-            placement +
-            "," +
-            rep +
-            "," +
-            quote(mesh.id) +
-            extra +
-            ")",
-        ),
-      );
-    }
-    if (!elements.length) throw Error("Empty model");
-    entity(
-      "IFCRELCONTAINEDINSPATIALSTRUCTURE(" +
-        uid() +
-        ",$,$,$,(" +
-        elements.join(",") +
-        ")," +
-        storey +
-        ")",
-    );
-    return [
-      "ISO-10303-21;",
-      "HEADER;",
-      "FILE_DESCRIPTION(('NODBIM synthetic mechanical coordination study'),'2;1');",
-      "FILE_NAME('NODBIM-MEP.ifc','2026-11-25T00:00:00',('NODBIM'),('NODBIM'),'NODBIM','NODBIM','');",
-      "FILE_SCHEMA(('IFC4'));",
-      "ENDSEC;",
-      "DATA;",
-      ...lines,
-      "ENDSEC;",
-      "END-ISO-10303-21;",
-    ].join("\n");
-  }
-
-  root.querySelector("#download-ifc").disabled = false;
-  listen(root.querySelector("#download-ifc"), "click", () => {
-    const model = buildIfc(getBimMeshes());
-    const url = URL.createObjectURL(new Blob([model], { type: "application/x-step" }));
-    const link = document.createElement("a");
-    link.download = "NODBIM-MEP-demo.ifc";
-    link.href = url;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  });
 
   return (() => {
     const canvas = root.querySelector("#bim-canvas");

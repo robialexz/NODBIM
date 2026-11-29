@@ -42,7 +42,7 @@ function LegalInfoPage() {
               ? `Site-ul este operat de ${legal.legalName}${
                   isLegalConfigured(legal.legalForm) ? `, ${legal.legalForm}` : ""
                 }.`
-              : "NOD BIM este un brand comercial pentru serviciile de modelare Revit MEP / BIM și desenare AutoCAD prezentate pe acest site, nu o societate înregistrată. Modalitatea de contractare și facturare se stabilește la ofertare; datele de identificare vor fi publicate aici când vor exista.",
+              : "NOD BIM este un brand comercial pentru serviciile de modelare Revit MEP / BIM și desenare AutoCAD prezentate pe acest site, nu o societate înregistrată. Înainte de a accepta o ofertă, cere confirmarea în scris a părții contractante și a documentelor disponibile pentru plată. Dacă ai nevoie de factură fiscală, menționează cerința în solicitare.",
             ...(fields.length
               ? [fields.map((field) => `${field.label}: ${field.value}`).join(" · ")]
               : []),

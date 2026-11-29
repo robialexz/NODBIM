@@ -24,8 +24,8 @@ import { trackConversion } from "@/lib/analytics";
 import demoPlan from "@/assets/demo-plan.svg";
 import demoPlanScan from "@/assets/demo-plan-scan.webp";
 import demoPlanScan640 from "@/assets/demo-plan-scan-640.webp";
-import portfolioAiHvacPlan from "@/assets/portfolio-ai-hvac-plan.webp";
-import portfolioAiHvacOffice from "@/assets/portfolio-ai-hvac-office.webp";
+import realHeating from "@/assets/real-anonymized-01.jpg";
+import realVentilation from "@/assets/real-anonymized-02.jpg";
 import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 
 const title = "Modelare Revit MEP pentru birouri și contractori HVAC · NOD BIM";
@@ -48,21 +48,21 @@ const examples: {
   fit: string;
 }[] = [
   {
-    src: portfolioAiHvacPlan,
-    alt: "Ilustrație generată cu AI a unui plan HVAC fictiv, cu trasee colorate într-un birou văzut de sus.",
-    width: 1448,
-    height: 1086,
-    caption: "Plan HVAC într-un birou fictiv",
-    provenance: "Ilustrație generată cu AI · scenariu fictiv",
+    src: realHeating,
+    alt: "Fragment anonimizat dintr-o planșă reală de instalații termice",
+    width: 1200,
+    height: 815,
+    caption: "Instalații termice",
+    provenance: "Fragment real anonimizat",
     fit: "object-contain",
   },
   {
-    src: portfolioAiHvacOffice,
-    alt: "Ilustrație generată cu AI a traseelor HVAC într-un spațiu de birou fictiv amenajat.",
-    width: 1448,
-    height: 1086,
-    caption: "Trasee HVAC într-un spațiu de lucru fictiv",
-    provenance: "Ilustrație generată cu AI · scenariu fictiv",
+    src: realVentilation,
+    alt: "Fragment anonimizat dintr-o planșă reală de ventilație",
+    width: 1200,
+    height: 815,
+    caption: "Ventilație",
+    provenance: "Fragment real anonimizat",
     fit: "object-contain",
   },
   {
@@ -108,9 +108,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [
-      { rel: "canonical", href: url },
-    ],
+    links: [{ rel: "canonical", href: url }],
     scripts: [
       {
         type: "application/ld+json",
@@ -317,7 +315,8 @@ function Home() {
               clean={demoPlan}
               scan={demoPlanScan}
               scanSrcSet={`${demoPlanScan640} 640w, ${demoPlanScan} 960w`}
-              alt="Plan de apartament cu două camere, scanat înclinat și neclar, comparat cu același plan redesenat"
+              alt="Scanare înclinată și neclară a planului unui apartament cu două camere"
+              cleanAlt="Același plan redesenat, cu linii clare, cote și indicator de planșă"
               note="Exemplu demonstrativ, desenat pentru această pagină."
             />
           </div>
@@ -329,7 +328,8 @@ function Home() {
             <p className="tech-label text-primary">Tarif transparent</p>
             <h2 className={`${h2} mt-3`}>Află cam cât costă înainte să suni</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              Alege numărul de planșe complete pentru un total orientativ.
+              Alege numărul de planșe complete de instalații pentru un total orientativ în EUR.
+              Tarifele pentru redesenare și corecturi CAD în România sunt afișate în RON.
             </p>
             <div className="mt-8 md:mt-12">
               <PriceEstimator defaultType="instalatii" jobTypes={["instalatii"]} />
@@ -342,17 +342,16 @@ function Home() {
           <div className={`${wrap} ${sectionPad}`}>
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
               <div>
-                <p className="tech-label text-primary">Demonstrații vizuale HVAC / MEP</p>
-                <h2 className={`${h2} mt-3`}>Idei tehnice, prezentate clar</h2>
+                <p className="tech-label text-primary">Portofoliu HVAC / MEP</p>
+                <h2 className={`${h2} mt-3`}>Fragmente din lucrări reale și mostre</h2>
               </div>
               <Link to="/portofoliu" className={`inline-flex min-h-11 items-center ${textLink}`}>
                 Vezi mostrele și PDF-ul
               </Link>
             </div>
             <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-              Ilustrațiile de mai jos sunt generate cu AI, iar schema MEP este sintetică. Nu sunt
-              capturi Revit, proiecte de client sau planșe pentru execuție. Mostra PDF și
-              fragmentele reale anonimizate sunt prezentate separat în portofoliu.
+              Primele două imagini provin din același set real de planșe și sunt anonimizate. Schema
+              de coordonare MEP este o demonstrație sintetică.
             </p>
             <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-12 md:gap-6">
               {examples.map((ex) => (
@@ -458,7 +457,10 @@ function Home() {
               </p>
             </div>
             <ul className="grid content-start gap-5 text-lg leading-snug lg:pt-2">
-              <li className={check}>Preț în scris înainte să încep</li>
+              <li className={check}>
+                Înainte de orice plată, oferta scrisă precizează livrabilele, prețul, termenul și
+                documentele disponibile pentru contractare și plată.
+              </li>
               <li className={check}>
                 Fișierele tale nu sunt publicate și nu ajung la altcineva; la cerere semnez un acord
                 de confidențialitate

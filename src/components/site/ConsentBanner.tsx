@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site-config";
-import { clearConsent, readConsent, writeConsent, pushConsentUpdate } from "@/lib/consent";
+import { hasTracking } from "@/lib/site-config";
+import { readConsent, writeConsent, pushConsentUpdate } from "@/lib/consent";
 import { useLocale } from "@/lib/i18n";
 
 const copy = {
@@ -22,23 +22,15 @@ const copy = {
   },
 };
 
-/**
- * Banner de consimțământ cookies (EEA), în stilul vizual al site-ului.
- * Apare doar dacă: (1) tracking-ul (GA4/Ads) este configurat și
- * (2) vizitatorul nu a ales încă. „Preferințe cookies" din footer
- * îl redeschide prin evenimentul personalizat "nod:open-consent".
- */
+/** O alegere salvată rămâne activă până când vizitatorul o schimbă. */
 export function ConsentBanner() {
   const t = copy[useLocale()];
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!site.gaMeasurementId && !site.adsConversionId) return;
+    if (!hasTracking) return;
 
-    const onOpen = () => {
-      clearConsent();
-      setVisible(true);
-    };
+    const onOpen = () => setVisible(true);
     window.addEventListener("nod:open-consent", onOpen);
 
     if (readConsent() === null) setVisible(true);

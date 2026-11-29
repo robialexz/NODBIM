@@ -192,9 +192,26 @@ function CursuriRevit() {
                     Evaluare gratuită 15 min
                   </a>
                 </div>
-                <p className="mt-6 tech-label text-muted-foreground">
-                  Nivel, program și preț stabilite înainte de înscriere
-                </p>
+                <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
+                  <div>
+                    <dt className="font-medium">Format</dt>
+                    <dd className="mt-1 text-muted-foreground">
+                      Sesiuni practice live, pe un model demonstrativ
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium">Program</dt>
+                    <dd className="mt-1 text-muted-foreground">
+                      Interval stabilit împreună înainte de înscriere
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium">Cost</dt>
+                    <dd className="mt-1 text-muted-foreground">
+                      Evaluare gratuită de 15 minute, apoi ofertă pentru modulul ales
+                    </dd>
+                  </div>
+                </dl>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
                 <figure className="border border-border-strong bg-card">

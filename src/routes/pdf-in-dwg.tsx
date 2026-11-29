@@ -86,7 +86,8 @@ export const Route = createFileRoute("/pdf-in-dwg")({
           clean={demoPlan}
           scan={demoPlanScan}
           scanSrcSet={`${demoPlanScan640} 640w, ${demoPlanScan} 960w`}
-          alt="Plan de apartament cu două camere, scanat înclinat și neclar, comparat cu același plan redesenat"
+          alt="Scanare înclinată și neclară a planului unui apartament cu două camere"
+          cleanAlt="Același plan redesenat, cu linii clare, cote și indicator de planșă"
           note="Exemplu demonstrativ, desenat pentru această pagină."
         />
       </div>
