@@ -1,6 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
-import { redirectPathUrl, redirectToApexUrl, redirectToHttpsUrl } from "../src/server";
+import {
+  cloudflareCountryCode,
+  redirectInternationalHomepage,
+  redirectPathUrl,
+  redirectToApexUrl,
+  redirectToHttpsUrl,
+} from "../src/server";
+import server from "../src/server";
 
 describe("redirect www → apex", () => {
   const base = "https://www.nodbim.com/revit-mep?utm_source=google&a=1";
@@ -100,5 +107,100 @@ describe("redirect permanent pentru căi", () => {
   test("căile canonice nu sunt redirecționate", () => {
     expect(redirectPathUrl("https://nodbim.com/")).toBeUndefined();
     expect(redirectPathUrl("https://nodbim.com/revit-mep")).toBeUndefined();
+  });
+});
+
+describe("redirect de limbă după țara Cloudflare", () => {
+  const browserHeaders = {
+    accept: "text/html,application/xhtml+xml",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-dest": "document",
+    "user-agent": "Mozilla/5.0",
+  };
+
+  test("Cloudflare request.cf are prioritate și antetul este fallback", () => {
+    const cfRequest = new Request("https://nodbim.com/", {
+      headers: { "CF-IPCountry": "US" },
+    });
+    Object.defineProperty(cfRequest, "cf", { value: { country: " ro " } });
+    expect(cloudflareCountryCode(cfRequest)).toBe("RO");
+    expect(
+      cloudflareCountryCode(
+        new Request("https://nodbim.com/", { headers: { "CF-IPCountry": " us " } }),
+      ),
+    ).toBe("US");
+    expect(
+      cloudflareCountryCode(
+        new Request("https://nodbim.com/", { headers: { "CF-IPCountry": "XX" } }),
+      ),
+    ).toBeUndefined();
+  });
+
+  test("redirijează prima vizită internațională, păstrând query-ul de atribuire", () => {
+    const request = new Request("https://nodbim.com/?utm_source=google&gclid=abc", {
+      headers: browserHeaders,
+    });
+    expect(redirectInternationalHomepage(request, "DE")).toBe(
+      "https://nodbim.com/en?utm_source=google&gclid=abc",
+    );
+  });
+
+  test("Worker-ul trimite redirectul geo fără cache și păstrează negocierea Vary", async () => {
+    const request = new Request("https://nodbim.com/?utm_campaign=launch", {
+      headers: browserHeaders,
+    });
+    Object.defineProperty(request, "cf", { value: { country: "GB" } });
+    const response = await server.fetch(request, {}, {});
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("https://nodbim.com/en?utm_campaign=launch");
+    expect(response.headers.get("cache-control")).toBe("private, no-store, max-age=0");
+    expect(response.headers.get("vary")).toContain("CF-IPCountry");
+    expect(response.headers.get("vary")).toContain("Accept");
+    expect(response.headers.get("vary")).toContain("Accept-Encoding");
+  });
+
+  test("păstrează pagina română pentru RO și locații necunoscute", () => {
+    const request = new Request("https://nodbim.com/", { headers: browserHeaders });
+    expect(redirectInternationalHomepage(request, "RO")).toBeUndefined();
+    expect(redirectInternationalHomepage(request, undefined)).toBeUndefined();
+    expect(redirectInternationalHomepage(request, "XX")).toBeUndefined();
+  });
+
+  test("nu redirecționează pagini profunde, /en sau host-uri de preview", () => {
+    expect(
+      redirectInternationalHomepage(
+        new Request("https://nodbim.com/revit-mep", { headers: browserHeaders }),
+        "DE",
+      ),
+    ).toBeUndefined();
+    expect(
+      redirectInternationalHomepage(
+        new Request("https://nodbim.com/en", { headers: browserHeaders }),
+        "DE",
+      ),
+    ).toBeUndefined();
+    expect(
+      redirectInternationalHomepage(
+        new Request("https://preview.example.com/", { headers: browserHeaders }),
+        "DE",
+      ),
+    ).toBeUndefined();
+  });
+
+  test("lasă navigarea Home internă, boții și cererile care nu sunt documente fără redirect", () => {
+    const internalHome = new Request("https://nodbim.com/?utm_source=menu", {
+      headers: { ...browserHeaders, referer: "https://nodbim.com/en/about" },
+    });
+    expect(redirectInternationalHomepage(internalHome, "DE")).toBeUndefined();
+
+    const crawler = new Request("https://nodbim.com/", {
+      headers: { ...browserHeaders, "user-agent": "Googlebot/2.1" },
+    });
+    expect(redirectInternationalHomepage(crawler, "DE")).toBeUndefined();
+
+    const fetch = new Request("https://nodbim.com/", {
+      headers: { ...browserHeaders, "sec-fetch-mode": "cors" },
+    });
+    expect(redirectInternationalHomepage(fetch, "DE")).toBeUndefined();
   });
 });

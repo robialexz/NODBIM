@@ -2,7 +2,7 @@
 
 ## Mobile navigation — 29 November 2026
 
-Primary quote action, hamburger and floating WhatsApp passed local checks on both homepages. See [mobile release notes](../reports/2026-11-29-mobile-navigation.md). Verify production on mobile after deploy.
+Primary quote action, hamburger and floating WhatsApp passed local checks on both homepages. See [mobile release notes](../reports/2026-11-29-mobile-navigation.md). Both live mobile layouts were inspected at 320 px; the RO menu opened and the WhatsApp button was fixed and round. Country-based homepage routing passed simulated RO and GB requests. Verify the Cloudflare release and the production RO entry.
 
 ## Site trust review — 29 November 2026
 

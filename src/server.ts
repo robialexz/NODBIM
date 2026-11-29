@@ -38,7 +38,16 @@ function withSecurityHeaders(response: Response, request: Request): Response {
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
   headers.set("X-Frame-Options", "DENY");
   // Negociere de conținut: variantele HTML și markdown nu au același cache.
-  headers.set("Vary", "Accept, Accept-Encoding");
+  const vary = (headers.get("Vary") ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  for (const value of ["Accept", "Accept-Encoding"]) {
+    if (!vary.some((existing) => existing.toLowerCase() === value.toLowerCase())) {
+      vary.push(value);
+    }
+  }
+  headers.set("Vary", vary.join(", "));
 
   if (import.meta.env.PROD) {
     headers.set("Content-Security-Policy", contentSecurityPolicy);
@@ -148,6 +157,82 @@ function redirectPath(request: Request): Response | undefined {
   });
 }
 
+function normalizedCountryCode(country: unknown): string | undefined {
+  if (typeof country !== "string") return undefined;
+  const normalized = country.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized) || normalized === "XX") return undefined;
+  return normalized;
+}
+
+/** Reads Cloudflare's country metadata, preferring the Worker request.cf value. */
+export function cloudflareCountryCode(request: Request): string | undefined {
+  const cf = Reflect.get(request, "cf");
+  const cfCountry = typeof cf === "object" && cf !== null ? Reflect.get(cf, "country") : undefined;
+  return (
+    normalizedCountryCode(cfCountry) ?? normalizedCountryCode(request.headers.get("CF-IPCountry"))
+  );
+}
+
+/**
+ * Builds a temporary English-home redirect for a first, top-level browser visit.
+ * Deep links, same-origin home navigation, bots, and unknown countries are left alone.
+ */
+export function redirectInternationalHomepage(
+  request: Request,
+  countryCode: unknown,
+): string | undefined {
+  const url = new URL(request.url);
+  const country = normalizedCountryCode(countryCode);
+  if (
+    url.hostname !== canonicalHostname ||
+    url.pathname !== "/" ||
+    request.method !== "GET" ||
+    !country ||
+    country === "RO"
+  ) {
+    return undefined;
+  }
+
+  const accept = request.headers.get("accept") ?? "";
+  if (!accept.toLowerCase().includes("text/html")) return undefined;
+  if (
+    request.headers.get("sec-fetch-mode") !== "navigate" ||
+    request.headers.get("sec-fetch-dest") !== "document"
+  ) {
+    return undefined;
+  }
+
+  const userAgent = request.headers.get("user-agent") ?? "";
+  if (/(?:bot|crawler|spider|slurp|preview|monitor|headlesschrome)/i.test(userAgent)) {
+    return undefined;
+  }
+
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      if (new URL(referer).origin === url.origin) return undefined;
+    } catch {
+      // Ignore malformed referrers and continue with the country-based first visit.
+    }
+  }
+
+  url.pathname = "/en";
+  return url.toString();
+}
+
+function redirectInternationalHomepageRequest(request: Request): Response | undefined {
+  const target = redirectInternationalHomepage(request, cloudflareCountryCode(request));
+  if (!target) return undefined;
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: target,
+      "Cache-Control": "private, no-store, max-age=0",
+      Vary: "CF-IPCountry",
+    },
+  });
+}
+
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
     serverEntryPromise = import("@tanstack/react-start/server-entry").then(
@@ -187,7 +272,10 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const redirect =
-        redirectWwwHost(request) ?? redirectHttpHost(request) ?? redirectPath(request);
+        redirectWwwHost(request) ??
+        redirectHttpHost(request) ??
+        redirectPath(request) ??
+        redirectInternationalHomepageRequest(request);
       if (redirect) return withSecurityHeaders(redirect, request);
 
       // /.well-known/agent.json — calea well-known nu se potrivește prin
