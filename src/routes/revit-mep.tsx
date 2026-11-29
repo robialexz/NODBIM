@@ -11,9 +11,9 @@ import projSectiune640 from "@/assets/proj-sectiune-640.webp";
 import projSheet from "@/assets/proj-sheet.webp";
 import projSheet640 from "@/assets/proj-sheet-640.webp";
 
-const title = "Modelare Revit MEP pentru birouri de proiectare · NOD BIM";
+const title = "Modelare 3D Revit MEP din planuri 2D · NOD BIM";
 const description =
-  "Model și planșe HVAC, termice și electrice pe template-ul biroului, plus relevee de instalații existente din datele tale. Livrare RVT, DWG și PDF.";
+  "Transform planuri 2D DWG sau PDF în model Revit MEP 3D și planșe HVAC, după soluția proiectantului. Vezi mostre PDF și IFC demonstrative; cere o ofertă.";
 const url = canonicalUrl("/revit-mep");
 
 export const Route = createFileRoute("/revit-mep")({
@@ -33,8 +33,8 @@ export const Route = createFileRoute("/revit-mep")({
     <ServicePage
       label="Revit MEP"
       offers={["instalatii"]}
-      h1="Modelare Revit MEP pentru birouri de proiectare"
-      intro="Ai soluția tehnică, dar nu ai timp de modelare și planșe? NOD BIM preia modelarea Revit MEP pe tema ta și livrează modelul RVT, planșele DWG și PDF-urile gata de predare."
+      h1="Modelare 3D Revit MEP din planuri 2D"
+      intro="Ai planurile de arhitectură și soluția tehnică, dar nu ai timp de modelare? Modelez instalațiile HVAC, termice sau electrice în Revit și pregătesc planșele convenite pentru predare."
       lead="Discipline: HVAC, instalații termice și instalații electrice. Pornesc de la RVT, DWG sau PDF, inclusiv de la proiecte începute de altcineva. Soluția tehnică și semnătura rămân la proiectant; instalațiile sanitare nu sunt incluse."
       sections={[
         {
@@ -136,6 +136,81 @@ export const Route = createFileRoute("/revit-mep")({
       note="Modelarea și desenarea se realizează pe baza temei și a informațiilor tehnice furnizate. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați."
     >
       <RevitPilot />
+      <section
+        id="modelare-din-planuri"
+        aria-labelledby="modelare-din-planuri-heading"
+        className="mt-10 scroll-mt-24 border border-border-strong bg-background p-6 md:p-8"
+      >
+        <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="tech-label text-primary">Flux de lucru · HVAC · exemplu demonstrativ</p>
+            <h2 id="modelare-din-planuri-heading" className="mt-3 text-2xl md:text-3xl">
+              De la plan 2D la model Revit MEP 3D
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/80 md:text-base">
+              Pentru proiectul tău, pornim de la planurile de arhitectură DWG sau PDF, tema și
+              soluția tehnică furnizate de proiectant. Clarificăm unitățile și scara, nivelurile,
+              traseele și echipamentele, template-ul biroului și versiunea Revit înainte de
+              modelare.
+            </p>
+            <ol className="mt-5 space-y-4 text-sm leading-relaxed text-foreground/80">
+              <li>
+                <strong>01 · Verific inputul.</strong> Compar planul cu brief-ul, cotele și
+                nivelurile disponibile; notez informațiile lipsă care pot schimba modelarea.
+              </li>
+              <li>
+                <strong>02 · Modelez după tema aprobată.</strong> Construiesc traseele și
+                echipamentele MEP 3D în RVT, în coordonatele și convențiile agreate, fără să
+                substitui proiectarea sau dimensionarea de specialitate.
+              </li>
+              <li>
+                <strong>03 · Pregătesc și verific livrarea.</strong> Organizez vederile și planșele,
+                apoi verific lizibilitatea exportului PDF și elementele convenite pentru DWG sau
+                IFC.
+              </li>
+            </ol>
+            <p className="mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+              Formatul IFC se stabilește în ofertă, dacă este necesar pentru schimbul de model.
+              PDF-ul și IFC-ul de mai jos sunt exemple sintetice separate, nu exporturi pereche din
+              același RVT și nu reprezintă un proiect de client.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#estimare" className="btn btn-primary">
+                Cere ofertă pentru planurile tale
+              </a>
+              <a
+                href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+                className="btn"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Deschide mostra HVAC (PDF)
+              </a>
+              <a href="/resurse/nodbim-mep-demo.ifc" className="btn" download>
+                Descarcă modelul demonstrativ (IFC)
+              </a>
+            </div>
+          </div>
+          <figure className="min-w-0 overflow-hidden border border-border-strong bg-white">
+            <img
+              src="/resurse/nodbim-hvac-sample-preview.webp"
+              alt="Previzualizare a planșei HVAC demonstrative: plan de cameră tehnică, echipamente, legendă și notă de proiect"
+              width={960}
+              height={679}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+              <strong>Proveniență:</strong> fișierele sunt create pentru prezentare, cu date
+              sintetice. PDF-ul este o schemă grafică și precizează că nu a fost modelat sau validat
+              în Revit. IFC-ul este un model HVAC separat, cu centrală de tratare a aerului,
+              tubulaturi, conducte și suporturi; nu este conversia planșei PDF și nici un livrabil
+              validat pentru execuție.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <section aria-labelledby="pregatire-model-heading" className="my-10">
         <h2 id="pregatire-model-heading" className="text-2xl md:text-3xl">
           Pregătește modelul și cererea de ofertă

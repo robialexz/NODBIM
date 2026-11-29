@@ -216,6 +216,13 @@ function Home() {
               >
                 Descarcă checklistul de verificare a planșelor
               </a>
+              <Link
+                to="/revit-mep"
+                hash="modelare-din-planuri"
+                className={`mt-2 inline-flex min-h-11 items-center ${textLink}`}
+              >
+                Vezi fluxul de la plan 2D la model 3D și mostrele IFC/PDF
+              </Link>
             </div>
             <figure
               data-ui="home-evidence"

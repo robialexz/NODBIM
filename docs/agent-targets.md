@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Top 10 organic RO for 3D Revit modelling — 30 November 2026
+
+Track Google Romania query and page positions, impressions in 3 of 4 weeks, and clicks for 3D Revit and MEP modelling and separately for the exact query “proiectare 3D”. The daily Operations and Growth task runs at 08:00 EET. See [release and acquisition baseline](../reports/2026-11-30-modelare-3d-revit.md).
+
 ## Mobile navigation — 29 November 2026
 
 Primary quote action, hamburger and floating WhatsApp passed local checks on both homepages. See [mobile release notes](../reports/2026-11-29-mobile-navigation.md). Both live mobile layouts were inspected at 320 px; the RO menu opened and the WhatsApp button was fixed and round. Country-based homepage routing passed simulated RO and GB requests. Verify the Cloudflare release and the production RO entry.
