@@ -1,0 +1,302 @@
+<div class="wrap main-frame">
+  <div class="viewer-layout">
+    <section class="hero" id="prezentare" aria-labelledby="titlu">
+      <p class="eyebrow">Studio de modelare Revit MEP</p>
+      <h1 id="titlu">Modelare Revit MEP <span>de la model la planșă.</span></h1>
+      <p>
+        Modelare BIM și planșe de instalații pentru birouri de proiectare. Lucrăm pe baza soluției
+        tale tehnice și livrăm în RVT, DWG sau PDF, în funcție de proiect.
+      </p>
+      <div class="actions">
+        <a class="button-link" href="/#estimare">Cere o ofertă <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+          >Vezi mostra HVAC <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <a class="explore" href="#arhitectura"
+        ><span aria-hidden="true">↓</span> Urmărește etapele modelului</a
+      >
+    </section>
+    <figure
+      class="viewer"
+      id="model"
+      aria-labelledby="viewer-title"
+      aria-describedby="model-description"
+    >
+      <div class="viewer-frame">
+        <div class="viewer-header">
+          <div class="viewer-title" id="viewer-title">
+            <span class="view-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" /></svg
+            ></span>
+            Cameră tehnică HVAC
+          </div>
+          <span class="viewer-subtitle" id="viewer-stage">Model complet</span>
+        </div>
+        <div class="canvas-zone">
+          <canvas
+            id="bim-canvas"
+            tabindex="0"
+            aria-label="Model 3D HVAC. Săgețile stânga și dreapta rotesc modelul. Tastele plus și minus controlează mărirea, iar 0 restabilește vederea."
+          ></canvas>
+          <p class="canvas-message" id="canvas-unavailable" hidden>
+            Vizualizarea 3D nu este disponibilă. <a href="#predare">Vezi planșa HVAC.</a>
+          </p>
+          <noscript
+            ><p class="canvas-message">
+              Vizualizarea interactivă necesită JavaScript. <a href="#predare">Vezi planșa HVAC.</a>
+            </p></noscript
+          >
+          <span class="axis-label" aria-hidden="true">Axonometrie</span>
+          <div class="pins" id="canvas-pins"></div>
+          <div class="tools" role="group" aria-label="Comenzi pentru vedere">
+            <button
+              class="tool"
+              data-control="left"
+              type="button"
+              aria-label="Rotește la stânga"
+              title="Rotește la stânga"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 11a8 8 0 1 1 1.8 6.1M4 4v7h7" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="right"
+              type="button"
+              aria-label="Rotește la dreapta"
+              title="Rotește la dreapta"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 11a8 8 0 1 0-1.8 6.1M20 4v7h-7" />
+              </svg>
+            </button>
+            <span class="tool-separator" aria-hidden="true"></span>
+            <button
+              class="tool"
+              data-control="minus"
+              type="button"
+              aria-label="Micșorează"
+              title="Micșorează"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="plus"
+              type="button"
+              aria-label="Mărește"
+              title="Mărește"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-7-7v14" />
+              </svg>
+            </button>
+            <button
+              class="tool"
+              data-control="reset"
+              type="button"
+              aria-label="Restabilește vederea"
+              title="Restabilește vederea"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div
+          class="layer-bar"
+          role="group"
+          aria-label="Inspectează un sistem sau un element din model"
+        >
+          <button class="layer" type="button" data-layer="architecture" aria-pressed="false">
+            <span class="swatch"></span>Arhitectură
+          </button>
+          <button class="layer" type="button" data-layer="supply" aria-pressed="false">
+            <span class="swatch"></span>Introducere
+          </button>
+          <button class="layer" type="button" data-layer="return" aria-pressed="false">
+            <span class="swatch"></span>Retur aer
+          </button>
+          <button class="layer" type="button" data-layer="hydronic" aria-pressed="false">
+            <span class="swatch"></span>Tur–retur apă
+          </button>
+          <button class="layer" type="button" data-layer="ahu" aria-pressed="false">
+            <span class="swatch"></span>CTA
+          </button>
+        </div>
+        <div class="inspector" id="inspector" aria-live="polite">
+          <p class="property-hint" id="property-hint">
+            Selectează un element din model sau din legendă pentru a-i vedea proprietățile.
+          </p>
+          <div class="property-set" id="property-set" hidden>
+            <div>
+              <span class="property-id" id="property-id"></span
+              ><strong class="property-name" id="property-name"></strong>
+            </div>
+            <dl class="property-data" id="property-data"></dl>
+          </div>
+        </div>
+      </div>
+      <nav class="stage-nav" aria-label="Etapele modelului">
+        <button type="button" data-stage="0"><span>01</span> Arhitectură</button>
+        <button type="button" data-stage="1"><span>02</span> Ventilație</button>
+        <button type="button" data-stage="2"><span>03</span> Hidronică</button>
+        <button type="button" data-stage="3" aria-current="step">
+          <span>04</span> Model complet
+        </button>
+      </nav>
+      <figcaption class="model-description" id="model-description">
+        Model demonstrativ · Trage pentru rotire sau folosește comenzile de pe ecran.
+      </figcaption>
+    </figure>
+    <div class="construction" aria-label="De la arhitectură la modelul complet">
+      <section class="beat" id="arhitectura" data-beat="0">
+        <div class="beat-inner">
+          <span class="beat-index">01 / ARHITECTURĂ</span>
+          <h2>Spațiul disponibil.</h2>
+          <p>
+            Planșeul, stâlpii și grinzile stabilesc gabaritul instalațiilor. Poziționăm traseele în
+            spațiul liber sub grinzi și lăsăm acces la echipamente.
+          </p>
+          <ul class="beat-details">
+            <li>Planșeu, stâlpi și grinzi</li>
+            <li>Spațiu liber sub grinzi</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="0">
+            Arată în model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="ventilatie" data-beat="1">
+        <div class="beat-inner">
+          <span class="beat-index">02 / VENTILAȚIE</span>
+          <h2>Traseele de aer.</h2>
+          <p>
+            Introducerea și returul sunt urmărite de la centrala de tratare a aerului până la piese
+            terminale. Secțiunile arată gabaritul tubulaturii și poziția racordurilor.
+          </p>
+          <ul class="beat-details">
+            <li>Tubulatură de introducere în ocru</li>
+            <li>Tubulatură de retur în albastru-gri</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="1">
+            Arată în model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="hidronica" data-beat="2">
+        <div class="beat-inner">
+          <span class="beat-index">03 / HIDRONICĂ</span>
+          <h2>Tur și retur.</h2>
+          <p>
+            Perechea de conducte și racordurile bateriei de la centrala de tratare a aerului apar în
+            același model cu tubulatura de ventilație.
+          </p>
+          <ul class="beat-details">
+            <li>Conducte în verde petrol</li>
+            <li>Vane, racorduri și echipamente</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="2">
+            Arată în model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="coordonare" data-beat="3">
+        <div class="beat-inner">
+          <span class="beat-index">04 / MODEL COMPLET</span>
+          <h2>Instalațiile în același model.</h2>
+          <p>
+            Cu traseele și echipamentele laolaltă se pot verifica în secțiune trecerile între
+            discipline, cotele și spațiul disponibil pentru montaj.
+          </p>
+          <a class="text-link" href="#predare"
+            >Vezi ce se predă <span aria-hidden="true">↓</span></a
+          >
+          <button class="text-link beat-jump" type="button" data-open-stage="3">
+            Arată în model ↑
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="delivery" id="predare" aria-labelledby="titlu-predare">
+    <div>
+      <p class="eyebrow">Mostră de predare HVAC</p>
+      <h2 id="titlu-predare">Planșe pentru proiect.</h2>
+      <p>
+        Vezi cum sunt prezentate traseele, racordurile și cotele într-un exemplu de cameră tehnică.
+        Predarea poate include modelul RVT și planșele în DWG sau PDF.
+      </p>
+      <div class="actions">
+        <a class="button-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+          >Deschide mostra PDF <span aria-hidden="true">↗</span></a
+        ><button disabled class="text-link" type="button" id="download-ifc">
+          Descarcă modelul IFC <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+    <figure>
+      <a href="/resurse/nodbim-hvac-plant-room-sample.pdf" aria-label="Deschide planșa HVAC în PDF">
+        <img
+          src="__BIM_SAMPLE__"
+          width="960"
+          height="679"
+          alt="Previzualizare a planșei demonstrative pentru camera tehnică HVAC NODBIM"
+          loading="lazy"
+        />
+      </a>
+      <figcaption>Mostră NODBIM · Cameră tehnică HVAC</figcaption>
+    </figure>
+  </section>
+</div>

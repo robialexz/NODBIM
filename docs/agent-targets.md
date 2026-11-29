@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Homepage BIM integration — 29 November 2026
+
+Integrated the Romanian scroll-driven HVAC model into the existing homepage. Keep quote and service entry points accessible in server-rendered HTML. Verify the Cloudflare deployment and the mobile quote flow before closing the release. See [the dated report](../reports/2026-11-29-homepage-bim.md).
+
 ## Editorial checkpoint — 25 November 2026
 
 Published the bilingual HVAC beam clearance article and illustrated posts on the official NODBIM LinkedIn and Facebook pages. The worked example compares 360 mm of available space with a 430 mm installed height requirement. Verified production and both platform publications. See [the dated editorial report](../reports/2026-11-25-editorial-release.md). The orchestrator will review campaign traffic, indexation and enquiries at the 1 December checkpoint.

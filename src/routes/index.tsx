@@ -6,6 +6,7 @@ import { MobileCta } from "@/components/site/MobileCta";
 import { PhoneLink } from "@/components/site/PhoneLink";
 import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { BimHomeScene } from "@/components/site/BimHomeScene";
 import {
   site,
   whatsappLink,
@@ -23,7 +24,6 @@ import { trackConversion } from "@/lib/analytics";
 import demoPlan from "@/assets/demo-plan.svg";
 import demoPlanScan from "@/assets/demo-plan-scan.webp";
 import demoPlanScan640 from "@/assets/demo-plan-scan-640.webp";
-import hero3dProfessional from "@/assets/hero-3d-professional.webp";
 import portfolioAiHvacPlan from "@/assets/portfolio-ai-hvac-plan.webp";
 import portfolioAiHvacOffice from "@/assets/portfolio-ai-hvac-office.webp";
 import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
@@ -110,7 +110,6 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: url },
-      { rel: "preload", as: "image", href: hero3dProfessional },
     ],
     scripts: [
       {
@@ -184,90 +183,7 @@ function Home() {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="continut">
-        {/* HERO */}
-        <section className="blueprint-hero border-b border-graphite-foreground/15">
-          <div
-            className={`${wrap} grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-10 lg:py-20`}
-          >
-            <div className="blueprint-hero__copy min-w-0 lg:col-span-6">
-              <p className="tech-label text-muted-foreground">
-                Revit MEP · Suport pentru birouri și contractori HVAC
-              </p>
-              <h1 className="display-xl mt-5 max-w-[12ch] text-[2.6rem] text-graphite-foreground sm:text-6xl xl:text-[4.5rem]">
-                Ai proiectul. Preiau{" "}
-                <span className="text-[#8db0fb]">modelarea și planșele Revit MEP</span>.
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/80 md:text-lg">
-                Pentru birouri care au soluția tehnică, dar au nevoie de ajutor la livrare. Modelez
-                instalațiile HVAC, termice și electrice pe template-ul și standardele tale. Primești
-                RVT, DWG și PDF, cu scopul, termenul și prețul stabilite în scris.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#estimare" className="btn btn-primary">
-                  Cere ofertă pentru o zonă
-                </a>
-                <a href="#mostra-hvac" className="btn btn-on-dark">
-                  Vezi mostra HVAC
-                </a>
-              </div>
-              <p className="mt-4 text-base">
-                <Link
-                  to="/revit-mep"
-                  className="inline-flex min-h-11 items-center font-medium text-graphite-foreground underline decoration-graphite-foreground/40 underline-offset-4 transition-colors hover:text-[#b9cefb]"
-                >
-                  Vezi livrabilele și condițiile colaborării →
-                </Link>
-              </p>
-
-              <div className="mt-8 grid max-w-xl gap-4 border-t border-graphite-foreground/20 pt-5 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div>
-                  <p className="tech-label text-graphite-foreground/65">Tarif de pornire</p>
-                  <p className="mt-1 font-display text-xl font-semibold text-graphite-foreground sm:text-2xl">
-                    {rateLabel("instalatii")}
-                  </p>
-                  <p className="mt-1 text-sm text-graphite-foreground/65">
-                    Oferta finală se stabilește în scris, după clarificarea scopului.
-                  </p>
-                </div>
-                <a
-                  href="#preturi"
-                  className="inline-flex min-h-11 items-center font-medium text-graphite-foreground underline decoration-graphite-foreground/40 underline-offset-4 hover:text-[#b9cefb]"
-                >
-                  Calculează orientativ
-                </a>
-              </div>
-
-              <ul className="mt-5 flex flex-col gap-x-3 gap-y-1.5 text-sm text-graphite-foreground/65 sm:flex-row sm:flex-wrap sm:[&>li+li]:before:mr-3 sm:[&>li+li]:before:content-['·']">
-                {["Preț în scris înainte să încep", "ofertă de regulă în 1–2 zile lucrătoare"].map(
-                  (fact) => (
-                    <li key={fact} className="max-sm:first-letter:uppercase">
-                      {fact}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-
-            {/* Ilustrație demonstrativă, fără proiecte de client. */}
-            <figure className="hero-visual min-w-0 lg:col-span-6">
-              <img
-                src={hero3dProfessional}
-                alt="Ilustrație 3D demonstrativă a unei clădiri cu trasee HVAC și instalații vizibile. Nu este un proiect de client."
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                decoding="async"
-              />
-              <figcaption>
-                <span className="tech-label text-primary">Ilustrație MEP</span>
-                <span className="text-sm">
-                  Imagine de prezentare, nu proiect sau export de client.
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+        <BimHomeScene />
 
         {/* DOVADĂ HVAC */}
         <section id="mostra-hvac" className="border-b border-border bg-sheet">
