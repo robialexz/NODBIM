@@ -29,7 +29,7 @@ import realHeating from "@/assets/real-anonymized-01.jpg";
 import realVentilation from "@/assets/real-anonymized-02.jpg";
 import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 
-const title = "Modelare Revit MEP pentru birouri și contractori HVAC · NOD BIM";
+const title = "Modelare Revit MEP pentru birouri și contractori · NOD BIM";
 const description = `Suport extern pentru vârfuri de lucru: modele și planșe Revit MEP pe standardul echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
 const url = canonicalUrl("/");
 const orgId = `${url}#org`;
