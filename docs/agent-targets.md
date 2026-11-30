@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Top 5 organic RO — 30 November 2026
+
+Target: top 5 for a commercial Revit modelling query in Romania, with impressions in at least 3 of 4 weeks. Track exact “proiectare 3D” separately. TrueRanker baseline 30 November: all five queries outside top 20. Next: verify the requested recrawl and index status of /revit-mep, then measure the contextual link from /hvac and the commercial query/page pair. The daily Operations and Growth task now uses the top 5 target.
+
 ## Romanian complete MEP sheet rate — 30 November 2026
 
 RO from 400 RON per complete installation sheet. EN from 200 EUR per sheet. Build, lint, types, Knip and 164 tests passed; SSR confirmed RO and EN rate separation, including the price guide and structured offer. Verify live after deployment.

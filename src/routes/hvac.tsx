@@ -106,6 +106,17 @@ export const Route = createFileRoute("/hvac")({
       related={["/revit-mep", "/instalatii-termice", "/instalatii-electrice"]}
       note="Serviciul constă în modelare BIM și desenare tehnică pe baza informațiilor de proiect furnizate."
     >
+      <p className="mb-4 max-w-2xl text-base leading-relaxed text-foreground/80">
+        Ai planuri DWG sau PDF și o temă de ventilare? Vezi{" "}
+        <Link
+          to="/revit-mep"
+          hash="modelare-din-planuri"
+          className="font-medium underline underline-offset-4 hover:text-primary"
+        >
+          cum trecem de la planul 2D la modelarea 3D în Revit MEP
+        </Link>
+        , ce date verificăm înainte de modelare și ce fișiere poți primi la predare.
+      </p>
       <p className="max-w-2xl text-base leading-relaxed text-foreground/80">
         Administrezi o clădire și urmărești reviziile HVAC? Citește{" "}
         <Link
