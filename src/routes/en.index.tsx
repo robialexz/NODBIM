@@ -14,7 +14,7 @@ import { canonicalUrl } from "@/lib/site-config";
 
 const path = "/en";
 const url = canonicalUrl(path);
-const title = "Revit MEP and AutoCAD Production for Engineering Teams · NOD BIM";
+const title = "Revit MEP Modelling and AutoCAD Drafting · NOD BIM";
 const description =
   "Revit MEP modelling, drawing production and AutoCAD drafting support for engineering teams. Work to your design and standards; receive RVT, DWG and PDF files.";
 
