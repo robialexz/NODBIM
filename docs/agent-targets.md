@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## HVAC brief and conversion path — 30 November 2026
+
+Updated the Revit MEP file-preparation guide with a practical HVAC brief and direct links to the 2D-to-3D service example and estimate form. Measure the article-to-service path and /revit-mep indexing. [Release checkpoint](../reports/2026-11-30-brief-hvac-seo.md).
+
 ## Top 5 organic RO — 30 November 2026
 
 Target: top 5 for a commercial Revit modelling query in Romania, with impressions in at least 3 of 4 weeks. Track exact “proiectare 3D” separately. TrueRanker baseline 30 November: all five queries outside top 20. Next: verify the requested recrawl and index status of /revit-mep, then measure the contextual link from /hvac and the commercial query/page pair. The daily Operations and Growth task now uses the top 5 target.

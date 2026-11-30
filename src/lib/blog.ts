@@ -5219,7 +5219,7 @@ export const articles: Article[] = [
     description:
       "Ce se poate face din fiecare format (DWG, PDF, RVT, schițe), ce lipsește cel mai des și cum trimiți tema ca estimarea să fie corectă din prima.",
     date: "2026-08-21",
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-11-30",
     image: {
       src: "/resurse/nodbim-hvac-sample-preview.webp",
       socialSrc: "/resurse/nodbim-hvac-sample-preview.png",
@@ -5282,8 +5282,19 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Exemplu de brief pentru o cameră tehnică HVAC",
+        paragraphs: [
+          "Intrare: plan DWG al camerei, o secțiune cu înălțimea liberă, trasee de introducere și extracție aprobate, fișa centralei de tratare a aerului și cotele racordurilor. Precizează nivelul și revizia planului care trebuie folosită.",
+          "Livrare cerută: model RVT editabil, o vedere în plan și două secțiuni în PDF. Dacă trebuie să legi modelul într-un alt proiect, precizează punctul de referință și versiunea Revit. Pentru un export DWG, include convenția de layere a biroului.",
+          "Clarificări înainte de ofertă: care trasee sunt aprobate, ce cote lipsesc și cine răspunde la întrebările de proiectare. Dacă acestea sunt încă deschise, notează-le în brief pentru a putea delimita ce se poate modela.",
+        ],
+      },
+      {
         links: [
-          { label: "Vezi serviciul de modelare Revit MEP", href: "/revit-mep" },
+          {
+            label: "Vezi fluxul de la plan 2D la model 3D Revit MEP",
+            href: "/revit-mep#modelare-din-planuri",
+          },
           {
             label: "Descarcă mostra PDF pentru camera tehnică HVAC",
             href: "/resurse/nodbim-hvac-plant-room-sample.pdf",
@@ -5292,7 +5303,7 @@ export const articles: Article[] = [
             label: "Descarcă checklistul de predare a planșelor",
             href: "/resurse/revit-mep-sheet-issue-checklist-ro.csv",
           },
-          { label: "Deschide formularul de ofertare", href: "/contact#estimare" },
+          { label: "Cere ofertă pentru modelare Revit MEP", href: "/revit-mep#estimare" },
           {
             label: "Verifică un model Revit primit",
             href: "/blog/cum-verifici-un-model-revit-primit",
