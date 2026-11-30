@@ -16,14 +16,16 @@ const path = "/en/autocad-drafting";
 const url = canonicalUrl(path);
 const title = "AutoCAD Drafting Services for Engineering Offices · NOD BIM";
 const { h1, description, facts, services, received, faq } = enDrafting;
+const metaDescription =
+  "AutoCAD drafting for engineering teams. Convert PDFs and scans to DWG, clean up drawings and apply markups to your CAD standards.";
 
 export const Route = createFileRoute("/en/autocad-drafting")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: description },
+      { name: "description", content: metaDescription },
       { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_GB" },
       { property: "og:locale:alternate", content: "ro_RO" },
