@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import preview from "@/assets/nodbim-hvac-sample-preview.webp";
 import english from "./BimHomeScene.en.html?raw";
 import romanian from "./BimHomeScene.html?raw";
 import "./BimHomeScene.css";
+
+const preview = "/resurse/nodbim-hvac-sample-preview.webp";
 
 const scenes = {
   ro: { __html: romanian.replace("__BIM_SAMPLE__", preview) },
