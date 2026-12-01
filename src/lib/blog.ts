@@ -5704,6 +5704,33 @@ export const articles: Article[] = [
   },
 ];
 
+/**
+ * Articolele trimise spre indexare (sitemap + index Google). Celelalte rămân
+ * publice pentru cititori, cu `noindex, follow`, ca Google să evalueze site-ul
+ * după ghidurile principale. Pentru a indexa din nou un articol, adaugă-i slug-ul.
+ */
+const indexedArticleSlugs: ReadonlySet<string> = new Set([
+  "cat-costa-o-plansa-de-instalatii",
+  "cat-costa-modelarea-bim-pe-tip-de-cladire",
+  "ce-fisiere-trimiti-pentru-modelare-mep",
+  "cum-verifici-un-model-revit-primit",
+  "lod-explicat-practic",
+  "revit-vs-autocad-experiment",
+  "template-revit-mep-bun",
+  "clash-detection-ce-este",
+  "documentatie-instalatii-dtac-pt",
+  "pdf-in-dwg-vectorial-scanare-scara-oferta",
+  "revit-mep-model-planse-pdf-dwg-livrabile",
+  "dimensionare-conducte-revit-mep-ipoteze-verificare",
+  "revit-tubulatura-hvac-grinda-izolatie",
+  "culori-sisteme-hvac-filtre-revit-mep",
+  "instalatii-existente-revit-mep-date-limite",
+]);
+
+export function isArticleIndexed(slug: string): boolean {
+  return indexedArticleSlugs.has(slug);
+}
+
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
