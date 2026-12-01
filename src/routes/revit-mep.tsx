@@ -12,7 +12,7 @@ import projSectiune640 from "@/assets/proj-sectiune-640.webp";
 import projSheet from "@/assets/proj-sheet.webp";
 import projSheet640 from "@/assets/proj-sheet-640.webp";
 
-const title = "Modelare 3D Revit MEP din planuri 2D · NOD BIM";
+const title = "Modelare 3D instalații în Revit MEP din DWG și PDF · NOD BIM";
 const description =
   "Transform planuri 2D DWG sau PDF în model Revit MEP 3D și planșe HVAC, după soluția proiectantului. Vezi mostre PDF și IFC demonstrative; cere o ofertă.";
 const url = canonicalUrl("/revit-mep");
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/revit-mep")({
     <ServicePage
       label="Revit MEP"
       offers={["instalatii"]}
-      h1="Modelare 3D Revit MEP din planuri 2D"
+      h1="Modelare 3D de instalații în Revit MEP din planuri 2D"
       intro="Ai planurile de arhitectură și soluția tehnică, dar nu ai timp de modelare? Modelez instalațiile HVAC, termice sau electrice în Revit și pregătesc planșele convenite pentru predare."
       lead="Discipline: HVAC, instalații termice și instalații electrice. Pornesc de la RVT, DWG sau PDF, inclusiv de la proiecte începute de altcineva. Soluția tehnică și semnătura rămân la proiectant; instalațiile sanitare nu sunt incluse."
       sections={[
@@ -154,20 +154,24 @@ export const Route = createFileRoute("/revit-mep")({
               traseele și echipamentele, template-ul biroului și versiunea Revit înainte de
               modelare.
             </p>
-            <ol className="mt-5 space-y-4 text-sm leading-relaxed text-foreground/80">
+            <h3 className="mt-6 text-lg">Exemplu HVAC: tubulatură și grindă</h3>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-foreground/80">
+              În acest exemplu ilustrativ, un birou trimite planul unui etaj și traseul de
+              ventilare. Pe plan, tubulatura traversează o grindă în proiecție, dar lipsește cota de
+              montaj. Secțiunea din model face vizibil spațiul disponibil pentru traseul aprobat.
+            </p>
+            <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 text-sm leading-relaxed text-foreground/80">
               <li>
-                <strong>01 · Verific inputul.</strong> Compar planul cu brief-ul, cotele și
-                nivelurile disponibile; notez informațiile lipsă care pot schimba modelarea.
+                <strong>Verific planurile:</strong> confirm scara sau unitățile, nivelurile și
+                dimensiunile tubulaturii din tema de proiectare.
               </li>
               <li>
-                <strong>02 · Modelez după tema aprobată.</strong> Construiesc traseele și
-                echipamentele MEP 3D în RVT, în coordonatele și convențiile agreate, fără să
-                substitui proiectarea sau dimensionarea de specialitate.
+                <strong>Clarific trecerea:</strong> cer cota grinzii și cota tavanului fals. Dacă
+                traseul intră în conflict cu grinda, trimit secțiunea proiectantului pentru decizie.
               </li>
               <li>
-                <strong>03 · Pregătesc și verific livrarea.</strong> Organizez vederile și planșele,
-                apoi verific lizibilitatea exportului PDF și elementele convenite pentru DWG sau
-                IFC.
+                <strong>Pregătesc livrarea:</strong> actualizez RVT-ul după confirmare și verific în
+                planul și secțiunea exportate că traseul și cotele sunt consecvente.
               </li>
             </ol>
             <p className="mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
