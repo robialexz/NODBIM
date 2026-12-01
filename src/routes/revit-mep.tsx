@@ -216,6 +216,27 @@ export const Route = createFileRoute("/revit-mep")({
           </figure>
         </div>
       </section>
+      <section aria-labelledby="hvac-traversare-heading" className="my-10">
+        <h2 id="hvac-traversare-heading" className="text-2xl md:text-3xl">
+          Plan, vedere 3D și secțiune pentru același traseu HVAC
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground/80">
+          Compară traseul în plan cu trecerea pe sub grindă. Secțiunea arată cotele tubulaturii și
+          spațiul disponibil pentru izolație și suporturi.
+        </p>
+        <img
+          src="/resurse/nodbim-hvac-traversare-grinda.png"
+          alt="Plan 2D, vedere axonometrică și secțiune printr-o tubulatură de ventilare care trece sub grindă"
+          width={1123}
+          height={793}
+          loading="lazy"
+          decoding="async"
+          className="mt-5 h-auto w-full max-w-4xl border border-border-strong"
+        />
+        <a href="/resurse/nodbim-hvac-traversare-grinda.pdf" className="btn mt-4" download>
+          Descarcă planșa HVAC V-01 (PDF)
+        </a>
+      </section>
       <section aria-labelledby="pregatire-model-heading" className="my-10">
         <h2 id="pregatire-model-heading" className="text-2xl md:text-3xl">
           Pregătește modelul și cererea de ofertă
