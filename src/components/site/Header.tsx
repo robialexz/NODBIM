@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
-import { enHomePath, enRootPath, localeForPath } from "@/lib/i18n";
+import { alternatePath, enHomePath, enRootPath, localeForPath } from "@/lib/i18n";
 import { site } from "@/lib/site-config";
 import { PhoneLink } from "@/components/site/PhoneLink";
 
@@ -134,6 +134,9 @@ function NavLink({ href, label, onClick }: { href: string; label: string; onClic
 export function Header({ ctaHref }: { ctaHref?: string }) {
   const { pathname, hash } = useRouterState({ select: (st) => st.location });
   const locale = localeForPath(pathname);
+  const otherLocale = locale === "en" ? "ro" : "en";
+  const languageHref = alternatePath(pathname, otherLocale);
+  const languageName = otherLocale === "en" ? "English" : "Română";
   const t = copy[locale];
   const defaultCta =
     pathname === "/en/autocad-drafting"
@@ -338,6 +341,14 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
           </nav>
 
           <div className="hidden items-center gap-5 xl:flex">
+            <a
+              href={languageHref}
+              hrefLang={otherLocale}
+              lang={otherLocale}
+              className="tech-label inline-flex min-h-11 items-center border border-border px-3 hover:border-primary hover:text-primary"
+            >
+              {languageName}
+            </a>
             <PhoneLink
               source="header"
               className="whitespace-nowrap font-mono text-sm font-medium text-muted-foreground hover:text-primary"
@@ -431,6 +442,15 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
               </li>
             ))}
           </ul>
+          <a
+            href={languageHref}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+            onClick={closeAll}
+            className="tech-label mt-4 inline-flex min-h-11 items-center border border-border px-4 hover:border-primary hover:text-primary"
+          >
+            {languageName}
+          </a>
         </nav>
       </header>
     </>
