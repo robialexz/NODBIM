@@ -15,6 +15,8 @@ export const Route = createFileRoute("/recomandari")({
   head: () => ({
     meta: [
       { title },
+      // Pagină de afiliere, în afara serviciilor principale: rămâne publică, fără indexare.
+      { name: "robots", content: "noindex, follow" },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },

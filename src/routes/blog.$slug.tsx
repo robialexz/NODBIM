@@ -6,7 +6,7 @@ import { MobileCta } from "@/components/site/MobileCta";
 import { CtaSection } from "@/components/site/CtaSection";
 import { ArticleSections } from "@/components/site/ArticleSections";
 import { canonicalUrl, site } from "@/lib/site-config";
-import { articles, getArticle, type Article } from "@/lib/blog";
+import { articles, getArticle, isArticleIndexed, type Article } from "@/lib/blog";
 import { hreflangLinks } from "@/lib/i18n";
 
 const organizationId = `${canonicalUrl("/")}#org`;
@@ -87,6 +87,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: article.title },
         { name: "twitter:description", content: article.description },
+        ...(isArticleIndexed(article.slug) ? [] : [{ name: "robots", content: "noindex, follow" }]),
       ],
       links: [
         { rel: "canonical", href: canonicalUrl(`/blog/${article.slug}`) },

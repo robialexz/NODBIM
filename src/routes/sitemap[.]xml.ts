@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { site } from "@/lib/site-config";
-import { articles } from "@/lib/blog";
+import { articles, isArticleIndexed } from "@/lib/blog";
 import { englishArticles } from "@/lib/blog-en";
 
 interface SitemapEntry {
@@ -39,15 +39,16 @@ const entries: SitemapEntry[] = [
   { path: "/en/portfolio", lastmod: "2026-11-24", changefreq: "monthly", priority: "0.7" },
   { path: "/portofoliu", lastmod: "2026-11-23", changefreq: "monthly", priority: "0.8" },
   { path: "/magazin", lastmod: "2026-10-08", changefreq: "weekly", priority: "0.7" },
-  { path: "/recomandari", lastmod: "2026-10-18", changefreq: "weekly", priority: "0.6" },
   { path: "/blog", lastmod: "2026-11-25", changefreq: "weekly", priority: "0.8" },
   { path: "/en/blog", lastmod: "2026-11-25", changefreq: "weekly", priority: "0.8" },
-  ...articles.map((a) => ({
-    path: `/blog/${a.slug}`,
-    lastmod: a.updatedAt ?? a.date,
-    changefreq: "monthly" as const,
-    priority: "0.6",
-  })),
+  ...articles
+    .filter((a) => isArticleIndexed(a.slug))
+    .map((a) => ({
+      path: `/blog/${a.slug}`,
+      lastmod: a.updatedAt ?? a.date,
+      changefreq: "monthly" as const,
+      priority: "0.6",
+    })),
   ...englishArticles.map((article) => ({
     path: `/en/blog/${article.slug}`,
     lastmod: article.updatedAt ?? article.date,
