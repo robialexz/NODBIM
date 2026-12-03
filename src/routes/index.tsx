@@ -14,6 +14,7 @@ import {
   hasWhatsapp,
   hasEmail,
   canonicalUrl,
+  organizationId,
   phoneHref,
   phoneDisplay,
 } from "@/lib/site-config";
@@ -32,7 +33,6 @@ import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 const title = "Modelare Revit MEP pentru birouri și contractori · NOD BIM";
 const description = `Suport extern pentru vârfuri de lucru: modele și planșe Revit MEP pe standardul echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
 const url = canonicalUrl("/");
-const orgId = `${url}#org`;
 
 /** Întrebările afișate pe pagină; aceleași intră în FAQPage. */
 const homeFaq = faq.slice(0, 6);
@@ -120,27 +120,14 @@ export const Route = createFileRoute("/")({
               name: site.businessName,
               url,
               inLanguage: ["ro-RO", "en"],
-              publisher: { "@id": orgId },
-            },
-            {
-              // Brand, nu societate: fără legalName, taxID, adresă sau dată de înființare.
-              "@type": "Organization",
-              "@id": orgId,
-              name: site.businessName,
-              url,
-              logo: canonicalUrl("/branding/nod-bim-mark.png"),
-              description,
-              ...(phoneHref ? { telephone: phoneHref.replace("tel:", "") } : {}),
-              ...(hasEmail ? { email: site.email } : {}),
-              areaServed: { "@type": "Country", name: "România" },
-              knowsLanguage: ["ro", "en"],
+              publisher: { "@id": organizationId },
             },
             {
               "@type": "Service",
               name: "Desenare tehnică în AutoCAD și Revit",
               description,
               url,
-              provider: { "@id": orgId },
+              provider: { "@id": organizationId },
               offers: [
                 offerSchema("redesenare"),
                 offerSchema("corectare"),

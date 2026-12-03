@@ -10,6 +10,7 @@ import {
   hasWhatsapp,
   hasEmail,
   phoneHref,
+  socialProfiles,
 } from "@/lib/site-config";
 import { enHomePath, enRootPath, useLocale } from "@/lib/i18n";
 import { PhoneLink } from "@/components/site/PhoneLink";
@@ -23,6 +24,7 @@ const copy = {
     description:
       "Desenare tehnică în AutoCAD și Revit: planuri redesenate, PDF în DWG și planșe de instalații.",
     nav: "Navigație footer",
+    social: "NOD BIM pe rețelele sociale",
     servicesTitle: "Servicii",
     services: [
       { label: "Desenare AutoCAD", href: "/autocad-dwg" },
@@ -59,6 +61,7 @@ const copy = {
     description:
       "Revit MEP outsourcing and BIM production support for engineering teams: models, drawings and documentation delivered as RVT, DWG and PDF.",
     nav: "Footer navigation",
+    social: "NOD BIM on social media",
     servicesTitle: "",
     services: [],
     siteTitle: "Site",
@@ -98,6 +101,20 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-graphite-foreground/70">
               {t.description}
             </p>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label={t.social}>
+              {socialProfiles.map((profile) => (
+                <li key={profile.url}>
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline decoration-graphite-foreground/40 underline-offset-4 hover:decoration-graphite-foreground"
+                  >
+                    {profile.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav className="md:col-span-5" aria-label={t.nav}>

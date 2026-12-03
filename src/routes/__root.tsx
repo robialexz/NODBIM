@@ -12,7 +12,13 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { captureAttribution } from "../lib/attribution";
-import { site, canonicalUrl, hasSiteUrl, hasTracking } from "../lib/site-config";
+import {
+  site,
+  canonicalUrl,
+  hasSiteUrl,
+  hasTracking,
+  organizationSchema,
+} from "../lib/site-config";
 import { consentModeBootstrapScript } from "../lib/consent";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { Header } from "../components/site/Header";
@@ -174,6 +180,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous" as const,
       })),
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(organizationSchema) }],
   }),
 
   shellComponent: RootShell,
@@ -196,17 +203,6 @@ function RootShell({ children }: { children: ReactNode }) {
         ) : null}
       </head>
       <body>
-        {site.gtmContainerId ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${site.gtmContainerId}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-              title="Google Tag Manager"
-            />
-          </noscript>
-        ) : null}
         {children}
         <Scripts />
       </body>

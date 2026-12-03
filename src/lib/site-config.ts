@@ -75,6 +75,15 @@ export const brandSchema = {
   url: canonicalUrl("/"),
 } as const;
 
+/** Profilurile publice oficiale NOD BIM (Organization.sameAs și footer). */
+export const socialProfiles = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/nodbim" },
+  { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61595448496158" },
+] as const;
+
+/** Identificatorul unic al entității NOD BIM în datele structurate. */
+export const organizationId = `${canonicalUrl("/")}#org`;
+
 /**
  * Afișare telefon prietenoasă pentru oameni (nu schimbă link-urile wa.me).
  * Exemplu RO: 40750485793 -> "+40 750 485 793".
@@ -177,3 +186,23 @@ export const trainingEvaluationWhatsappMessage =
 
 export const disclaimer =
   "Serviciile constau în desenare tehnică, modelare BIM și pregătirea documentației. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați.";
+
+/**
+ * Nodul Organization emis pe fiecare pagină. Brand, nu societate: fără
+ * legalName, taxID, adresă sau dată de înființare.
+ */
+export const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": organizationId,
+  name: site.businessName,
+  url: canonicalUrl("/"),
+  logo: canonicalUrl("/branding/nod-bim-mark.png"),
+  description:
+    "Revit MEP modelling, MEP drawing production and AutoCAD drafting support for engineering offices and installation contractors.",
+  ...(phoneHref ? { telephone: phoneHref.replace("tel:", "") } : {}),
+  ...(hasEmail ? { email: site.email } : {}),
+  areaServed: ["RO", "Europe"],
+  knowsLanguage: ["ro", "en"],
+  sameAs: socialProfiles.map((profile) => profile.url),
+};

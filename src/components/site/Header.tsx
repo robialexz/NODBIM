@@ -204,7 +204,13 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
             href={t.home}
             className="site-header__brand flex items-center gap-1.5 whitespace-nowrap font-display text-base sm:gap-2.5 sm:text-xl font-semibold tracking-tight"
           >
-            <img src="/favicon.svg" alt="" width={30} height={30} className="h-[30px] w-[30px]" />
+            <img
+              src="/favicon.svg"
+              alt={`${site.businessName} logo`}
+              width={30}
+              height={30}
+              className="h-[30px] w-[30px]"
+            />
             {site.businessName}
           </a>
 

@@ -7,7 +7,7 @@ import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { EnEstimate, EnFaq } from "@/components/site/EnSections";
 import { enDrafting } from "@/lib/en-content";
 import { enFaqSchema, enMailHref } from "@/lib/en-page";
-import { brandSchema, canonicalUrl } from "@/lib/site-config";
+import { brandSchema, organizationId, canonicalUrl } from "@/lib/site-config";
 import { offerSchema, rateLabelEn } from "@/lib/pricing";
 import { hreflangLinks } from "@/lib/i18n";
 import projDwg from "@/assets/proj-dwg.webp";
@@ -44,6 +44,7 @@ export const Route = createFileRoute("/en/autocad-drafting")({
           inLanguage: "en",
           availableLanguage: ["en", "ro"],
           brand: brandSchema,
+          provider: { "@id": organizationId },
           serviceType: ["CAD drafting", "PDF to DWG redrafting", "Drawing cleanup"],
           offers: [offerSchema("redesenare", "en"), offerSchema("corectare", "en")],
         }),

@@ -17,6 +17,7 @@ import {
   hasWhatsapp,
   hasEmail,
   canonicalUrl,
+  organizationId,
   phoneHref,
   phoneDisplay,
 } from "@/lib/site-config";
@@ -170,7 +171,7 @@ export function ServicePage({
     serviceType: label,
     name: h1,
     description: intro,
-    provider: { "@id": `${canonicalUrl("/")}#org` },
+    provider: { "@id": organizationId },
     areaServed: { "@type": "Country", name: "România" },
     ...(offers ? { offers: offers.map((type) => offerSchema(type)) } : {}),
     ...(deliverables.length
@@ -178,10 +179,22 @@ export function ServicePage({
       : {}),
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ro",
+    mainEntity: faq.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      {faq.length > 0 && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       <Header ctaHref="#estimare" />
       <main id="continut">
         <section className="blueprint-hero border-b border-border-strong">

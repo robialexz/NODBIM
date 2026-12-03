@@ -11,6 +11,7 @@ import { enFaqSchema, enMailHref } from "@/lib/en-page";
 import { Reveal } from "@/components/site/Reveal";
 import {
   brandSchema,
+  organizationId,
   canonicalUrl,
   defaultWhatsappMessage,
   quoteContextForPath,
@@ -54,6 +55,7 @@ export const Route = createFileRoute("/en/revit-mep-outsourcing")({
           inLanguage: "en",
           availableLanguage: ["en", "ro"],
           brand: brandSchema,
+          provider: { "@id": organizationId },
           serviceType: [
             "Revit MEP modelling",
             "BIM production support",
