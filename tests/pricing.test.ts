@@ -181,7 +181,7 @@ test("planșele complete folosesc pragul românesc în lei în estimator și sch
 test("English Revit pricing stays in EUR and names the complete-sheet unit", () => {
   expect(rateLabelEn("instalatii")).toBe("From 200 EUR per complete MEP drawing sheet");
   expect(offerSchema("instalatii", "en")).toMatchObject({
-    name: "Complete MEP drawing sheet (HVAC, heating and electrical)",
+    name: "Complete MEP drawing sheet (any building services discipline)",
     priceCurrency: "EUR",
     priceSpecification: {
       priceCurrency: "EUR",

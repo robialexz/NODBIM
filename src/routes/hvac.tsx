@@ -4,9 +4,9 @@ import { canonicalUrl } from "@/lib/site-config";
 import projHvac from "@/assets/proj-hvac.webp";
 import projSectiune from "@/assets/proj-sectiune.webp";
 
-const title = "Planșe HVAC în Revit: ventilare și climatizare · NOD BIM";
+const title = "Modelare 3D ventilare și climatizare în Revit · NOD BIM";
 const description =
-  "Planșe HVAC modelate în Revit pentru birouri de proiectare: tubulaturi, echipamente, grile, secțiuni. Ofertă de regulă în 1–2 zile lucrătoare.";
+  "Modelez în 3D, în Revit, ventilare, climatizare și desfumare: tubulaturi, CTA, grile, secțiuni. Planșe din model pentru birouri și antreprenori.";
 const url = canonicalUrl("/hvac");
 
 export const Route = createFileRoute("/hvac")({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/hvac")({
   component: () => (
     <ServicePage
       label="Instalații HVAC"
-      h1="Modelare Revit și planșe pentru instalații HVAC"
+      h1="Modelare 3D în Revit pentru ventilare și climatizare"
       intro="Modelare și desenare pentru instalații de ventilare și climatizare, realizate în Revit MEP, cu planșe scoase direct din model."
       sections={[
         {
@@ -38,6 +38,7 @@ export const Route = createFileRoute("/hvac")({
             "grile",
             "anemostate",
             "clapete și piese speciale",
+            "desfumare și clapete antifoc",
           ],
         },
         {
@@ -103,10 +104,10 @@ export const Route = createFileRoute("/hvac")({
           "Da. Secțiunile se pot genera din model în zonele care necesită clarificare.",
         ],
       ]}
-      related={["/revit-mep", "/instalatii-termice", "/instalatii-electrice"]}
+      related={["/revit-mep", "/instalatii-termice", "/instalatii-stingere-incendiu"]}
       note="Serviciul constă în modelare BIM și desenare tehnică pe baza informațiilor de proiect furnizate."
     >
-      <p className="mb-4 max-w-2xl text-base leading-relaxed text-foreground/80">
+      <p className="max-w-2xl text-base leading-relaxed text-foreground/80">
         Ai planuri DWG sau PDF și o temă de ventilare? Vezi{" "}
         <Link
           to="/revit-mep"
@@ -116,17 +117,6 @@ export const Route = createFileRoute("/hvac")({
           cum trecem de la planul 2D la modelarea 3D în Revit MEP
         </Link>
         , ce date verificăm înainte de modelare și ce fișiere poți primi la predare.
-      </p>
-      <p className="max-w-2xl text-base leading-relaxed text-foreground/80">
-        Administrezi o clădire și urmărești reviziile HVAC? Citește{" "}
-        <Link
-          to="/blog/$slug"
-          params={{ slug: "mentenanta-hvac-excel-sau-cmms" }}
-          className="font-medium underline underline-offset-4 hover:text-primary"
-        >
-          ghidul despre alegerea dintre Excel și CMMS
-        </Link>{" "}
-        pentru registrul de echipamente și ordinele de lucru.
       </p>
     </ServicePage>
   ),

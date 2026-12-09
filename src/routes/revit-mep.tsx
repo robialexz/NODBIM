@@ -12,9 +12,9 @@ import projSectiune640 from "@/assets/proj-sectiune-640.webp";
 import projSheet from "@/assets/proj-sheet.webp";
 import projSheet640 from "@/assets/proj-sheet-640.webp";
 
-const title = "Modelare 3D instalații în Revit MEP din DWG și PDF · NOD BIM";
+const title = "Modelare 3D instalații în Revit — orice tip de instalație · NOD BIM";
 const description =
-  "Transform planuri 2D DWG sau PDF în model Revit MEP 3D și planșe HVAC, după soluția proiectantului. Vezi mostre PDF și IFC demonstrative; cere o ofertă.";
+  "Modelez în 3D, în Revit, orice instalație: ventilare, termice, sanitare, electrice, sprinklere, gaze. Din planuri DWG sau PDF, cu planșe din model. Cere ofertă.";
 const url = canonicalUrl("/revit-mep");
 
 export const Route = createFileRoute("/revit-mep")({
@@ -32,12 +32,26 @@ export const Route = createFileRoute("/revit-mep")({
   }),
   component: () => (
     <ServicePage
-      label="Revit MEP"
+      label="Modelare 3D instalații"
       offers={["instalatii"]}
-      h1="Modelare 3D de instalații în Revit MEP din planuri 2D"
-      intro="Ai planurile de arhitectură și soluția tehnică, dar nu ai timp de modelare? Modelez instalațiile HVAC, termice sau electrice în Revit și pregătesc planșele convenite pentru predare."
-      lead="Discipline: HVAC, instalații termice și instalații electrice. Pornesc de la RVT, DWG sau PDF, inclusiv de la proiecte începute de altcineva. Soluția tehnică și semnătura rămân la proiectant; instalațiile sanitare nu sunt incluse."
+      h1="Modelare 3D în Revit pentru orice tip de instalație"
+      intro="Ai planurile și soluția tehnică, dar nu ai timp de modelare? Desenez în 3D, în Revit, orice instalație din clădire și scot din model planșele convenite pentru predare."
+      lead="Ventilare și climatizare, încălzire, sanitare și canalizare, electrice și curenți slabi, stingere incendiu, gaze, fotovoltaice. Pornesc de la RVT, DWG, PDF sau schițe, inclusiv de la proiecte începute de altcineva. Soluția tehnică și semnătura rămân la proiectant."
       sections={[
+        {
+          title: "Toate instalațiile, în același model",
+          body: "Modelez fiecare disciplină pe soluția primită și le țin în același model coordonat, ca suprapunerile dintre trasee, grinzi și tavanul fals să se vadă înainte de șantier.",
+          items: [
+            "ventilare, climatizare, desfumare",
+            "încălzire și răcire",
+            "apă rece, apă caldă, canalizare, pluviale",
+            "electrice, iluminat, curenți slabi",
+            "sprinklere și hidranți",
+            "gaze naturale",
+            "fotovoltaice și jgheaburi de cabluri",
+            "instalații tehnologice la cerere",
+          ],
+        },
         {
           title: "Ce pot realiza în Revit MEP",
           body: "Modelez trasee și echipamente pe baza planurilor de arhitectură și a informațiilor tehnice primite, apoi organizez documentația astfel încât planșele să poată fi citite și tipărite fără intervenții suplimentare.",
@@ -69,12 +83,12 @@ export const Route = createFileRoute("/revit-mep")({
         },
         {
           title: "Releveu de instalații existente (as-built)",
-          body: "Desenez instalațiile HVAC, termice și electrice existente, în AutoCAD sau Revit, pe baza măsurătorilor, fotografiilor și schițelor tale. Pentru birouri de proiectare și executanți.",
+          body: "Desenez instalațiile existente, de orice tip, în Revit sau AutoCAD, pe baza măsurătorilor, fotografiilor și schițelor tale. Pentru birouri de proiectare, executanți și administratori de clădiri.",
         },
         {
           title: "Formate de lucru și livrare",
           body: "Fișierele de intrare pot fi RVT, DWG, PDF sau schițe. Livrarea se stabilește înainte de începerea lucrării și poate include fișierul editabil.",
-          items: ["RVT", "DWG", "PDF", "capturi 3D pentru prezentare"],
+          items: ["RVT", "DWG", "PDF", "IFC", "capturi 3D pentru prezentare"],
         },
       ]}
       images={[
@@ -129,11 +143,21 @@ export const Route = createFileRoute("/revit-mep")({
           "Da. Desenez instalațiile existente în AutoCAD sau Revit, pe baza măsurătorilor, fotografiilor și schițelor pe care le trimiți.",
         ],
         [
-          "Faci și instalații sanitare?",
-          "Nu. Serviciile acoperă HVAC, instalații termice și instalații electrice.",
+          "Ce tipuri de instalații modelezi?",
+          "Orice instalație din clădire: ventilare și climatizare, încălzire, sanitare și canalizare, electrice și curenți slabi, stingere incendiu, gaze și fotovoltaice. Pentru instalații tehnologice spune-mi de la început ce echipamente intră în model.",
+        ],
+        [
+          "Lucrezi și pentru antreprenori și instalatori, nu doar pentru birouri?",
+          "Da. Pot face modelul 3D și planșele de execuție sau as-built după proiect și după modificările din șantier.",
         ],
       ]}
-      related={["/hvac", "/instalatii-termice", "/instalatii-electrice"]}
+      related={[
+        "/hvac",
+        "/instalatii-termice",
+        "/instalatii-sanitare",
+        "/instalatii-electrice",
+        "/instalatii-stingere-incendiu",
+      ]}
       note="Modelarea și desenarea se realizează pe baza temei și a informațiilor tehnice furnizate. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați."
     >
       <RevitPilot />

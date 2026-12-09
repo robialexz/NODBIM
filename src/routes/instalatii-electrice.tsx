@@ -4,9 +4,9 @@ import { canonicalUrl } from "@/lib/site-config";
 import projElectrice from "@/assets/proj-electrice.webp";
 import hero2d from "@/assets/hero-2d.webp";
 
-const title = "Planșe instalații electrice în AutoCAD și Revit · NOD BIM";
+const title = "Modelare 3D instalații electrice în Revit · planșe · NOD BIM";
 const description =
-  "Desenez planșe de instalații electrice în AutoCAD și Revit, pe proiectul tău: iluminat, prize, circuite. Ofertă de regulă în 1–2 zile lucrătoare.";
+  "Modelez în 3D, în Revit, instalații electrice și curenți slabi: iluminat, prize, jgheaburi de cabluri, tablouri. Planșe din model, RVT/DWG/PDF.";
 const url = canonicalUrl("/instalatii-electrice");
 
 export const Route = createFileRoute("/instalatii-electrice")({
@@ -25,8 +25,8 @@ export const Route = createFileRoute("/instalatii-electrice")({
   component: () => (
     <ServicePage
       label="Instalații electrice"
-      h1="Desenare și modelare tehnică pentru instalații electrice"
-      intro="Desenez și modelez după proiectul tău; nu fac proiect autorizat sau semnat. Amplasări, circuite, trasee și planșe organizate pentru instalații electrice, în AutoCAD și Revit."
+      h1="Modelare 3D în Revit pentru instalații electrice"
+      intro="Desenez și modelez după proiectul tău; nu fac proiect autorizat sau semnat. Iluminat, prize, jgheaburi de cabluri, tablouri și curenți slabi, modelate în Revit și coordonate cu celelalte instalații."
       sections={[
         {
           title: "Amplasări și consumatori",
@@ -99,7 +99,7 @@ export const Route = createFileRoute("/instalatii-electrice")({
           "În Revit când proiectul este modelat, în AutoCAD când documentația este strict 2D.",
         ],
       ]}
-      related={["/revit-mep", "/hvac", "/autocad-dwg"]}
+      related={["/revit-mep", "/hvac", "/instalatii-stingere-incendiu"]}
       note="Desenare și modelare tehnică pe baza temei și a informațiilor de proiect furnizate. Nu se oferă proiectare electrică autorizată sau semnătură de specialitate."
     />
   ),

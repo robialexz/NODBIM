@@ -30,8 +30,8 @@ import realHeating from "@/assets/real-anonymized-01.jpg";
 import realVentilation from "@/assets/real-anonymized-02.jpg";
 import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 
-const title = "Modelare Revit MEP pentru birouri și contractori · NOD BIM";
-const description = `Suport extern pentru vârfuri de lucru: modele și planșe Revit MEP pe standardul echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
+const title = "Modelare 3D instalații în Revit — orice instalație · NOD BIM";
+const description = `Desenăm în 3D, în Revit, orice instalație: ventilare, termice, sanitare, electrice, sprinklere, gaze. Planșe din model, RVT/DWG/PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
 const url = canonicalUrl("/");
 
 /** Întrebările afișate pe pagină; aceleași intră în FAQPage. */
@@ -124,7 +124,7 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "Service",
-              name: "Desenare tehnică în AutoCAD și Revit",
+              name: "Modelare 3D în Revit pentru orice tip de instalație",
               description,
               url,
               provider: { "@id": organizationId },
@@ -232,17 +232,25 @@ function Home() {
 
         {/* DOUĂ INTRĂRI */}
         <section id="servicii" className={`${wrap} ${sectionPad}`}>
-          <h2 className={h2}>Ai un plan de redesenat sau un proiect de modelat?</h2>
+          <h2 className={h2}>Orice instalație, modelată 3D în Revit</h2>
+          <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
+            Ventilare și climatizare, încălzire, sanitare și canalizare, electrice și curenți slabi,
+            stingere incendiu, gaze și fotovoltaice. Toate disciplinele în același model, cu
+            planșele scoase din model. Lucrez pe soluția proiectantului, pentru birouri de
+            proiectare, antreprenori și instalatori.
+          </p>
           <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-[1.45fr_0.85fr]">
             <Link to="/revit-mep" className="service-card service-card--primary group grid gap-4">
-              <p className="tech-label text-[#a9c4f5]">Capacitate Revit MEP</p>
-              <h3 className="text-2xl md:text-[1.7rem]">Suntem birou de proiectare</h3>
+              <p className="tech-label text-[#a9c4f5]">Modelare 3D în Revit</p>
+              <h3 className="text-2xl md:text-[1.7rem]">
+                Am nevoie de modelul 3D al instalațiilor
+              </h3>
               <p className="max-w-prose leading-relaxed text-muted-foreground">
-                Aveți soluția tehnică, dar nu și timp pentru modelare. Preiau modelarea și planșele,
-                pe șablonul (template-ul) și standardele biroului.
+                Ai planurile 2D și soluția tehnică, dar nu și timp pentru modelare. Preiau modelarea
+                tuturor instalațiilor și planșele, pe template-ul și standardele tale.
               </p>
               <span className="mt-auto inline-flex min-h-11 items-center font-medium text-[#b9cefb] underline decoration-[#b9cefb]/50 underline-offset-4">
-                Vezi cum lucrez cu birourile →
+                Vezi ce instalații modelez →
               </span>
             </Link>
             <Link
@@ -261,21 +269,31 @@ function Home() {
             </Link>
           </div>
           <nav aria-label="Servicii pe discipline" className="mt-8 border-t border-border pt-6">
-            <p className="tech-label text-muted-foreground">Servicii pe discipline</p>
+            <p className="tech-label text-muted-foreground">Modelare 3D pe discipline</p>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
               <li>
                 <Link to="/hvac" className={textLink}>
-                  Modelare HVAC în Revit
+                  Ventilare și climatizare
                 </Link>
               </li>
               <li>
                 <Link to="/instalatii-termice" className={textLink}>
-                  Planșe de instalații termice
+                  Instalații termice
+                </Link>
+              </li>
+              <li>
+                <Link to="/instalatii-sanitare" className={textLink}>
+                  Instalații sanitare și canalizare
                 </Link>
               </li>
               <li>
                 <Link to="/instalatii-electrice" className={textLink}>
-                  Planșe de instalații electrice
+                  Instalații electrice
+                </Link>
+              </li>
+              <li>
+                <Link to="/instalatii-stingere-incendiu" className={textLink}>
+                  Stingere incendiu
                 </Link>
               </li>
               <li>

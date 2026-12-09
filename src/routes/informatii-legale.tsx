@@ -59,7 +59,7 @@ function LegalInfoPage() {
         {
           title: "Despre servicii",
           body: [
-            "Serviciile prezentate constau în desenare tehnică, modelare BIM și pregătirea documentației pentru instalații (Revit MEP, HVAC, termice, electrice), precum și servicii complementare AutoCAD / DWG. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați.",
+            "Serviciile prezentate constau în desenare tehnică, modelare BIM și pregătirea documentației pentru orice tip de instalație (Revit MEP: ventilare, termice, sanitare, electrice, stingere incendiu, gaze), precum și servicii complementare AutoCAD / DWG. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați.",
           ],
         },
         {

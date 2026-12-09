@@ -15,31 +15,30 @@ describe("agent-content — negotiere markdown", () => {
   test("sitemap known paths sunt recunoscute", () => {
     expect(isKnownPath("/")).toBe(true);
     expect(isKnownPath("/en")).toBe(true);
-    expect(isKnownPath("/magazin")).toBe(true);
-    expect(isKnownPath("/recomandari")).toBe(true);
+    expect(isKnownPath("/instalatii-sanitare")).toBe(true);
+    expect(isKnownPath("/instalatii-stingere-incendiu")).toBe(true);
     expect(isKnownPath("/despre")).toBe(true);
     expect(isKnownPath("/en/about")).toBe(true);
     expect(isKnownPath("/en/portfolio")).toBe(true);
     expect(isKnownPath("/en/privacy")).toBe(true);
     expect(isKnownPath("/pdf-in-dwg")).toBe(true);
-    expect(isKnownPath("/cursuri-revit")).toBe(true);
+    for (const removed of ["/magazin", "/recomandari", "/cursuri-revit", "/modelare-revit"]) {
+      expect(isKnownPath(removed), removed).toBe(false);
+    }
     expect(isKnownPath("/n-avem-asa-ceva")).toBe(false);
   });
 
-  test("pagina cursurilor Revit este disponibilă pentru citire și indexarea AI", async () => {
-    const response = markdownResponseForPath("/cursuri-revit");
-    expect(response?.status).toBe(200);
-
-    const body = response ? await response.text() : "";
-    expect(body).toContain("Cursuri Revit");
-    expect(body).toContain("de la zero");
-    expect(body).toContain("Dynamo");
-    expect(llmsTxt()).toContain("https://nodbim.com/cursuri-revit");
-    expect(agentInstructionsTxt()).toContain("https://nodbim.com/cursuri-revit");
-    expect(agentInstructionsTxt()).not.toContain("Revit training courses.");
+  test("pagina principală prezintă modelarea 3D pentru toate tipurile de instalații", async () => {
+    const body = (await markdownResponseForPath("/")?.text()) ?? "";
+    for (const path of ["/instalatii-sanitare", "/instalatii-stingere-incendiu", "/revit-mep"]) {
+      expect(body).toContain(`https://nodbim.com${path}`);
+    }
+    expect(llmsTxt()).not.toContain("/cursuri-revit");
+    expect(llmsTxt()).not.toContain("/magazin");
+    expect(agentInstructionsTxt()).not.toContain("/cursuri-revit");
 
     const descriptor = JSON.parse(agentDescriptorJson()) as { resources?: string[] };
-    expect(descriptor.resources).toContain("https://nodbim.com/cursuri-revit");
+    expect(descriptor.resources).toContain("https://nodbim.com/revit-mep");
   });
 
   test("portofoliul distinge fragmentele reale, mostra PDF și ilustrațiile sintetice", async () => {
@@ -183,31 +182,6 @@ describe("agent-content — negotiere markdown", () => {
     expect(txt).toContain("https://nodbim.com/en/blog/mep-drawing-pricing");
   });
 
-  test("recomandările afiliate au pagină Markdown separată de magazin", async () => {
-    const markdown = await markdownResponseForPath("/recomandari")?.text();
-    const shop = await markdownResponseForPath("/magazin")?.text();
-    expect(markdown).toContain("FreeMaint CMMS");
-    expect(markdown).toContain("linkul afiliat");
-    expect(markdown).toContain("?via=bsx7y7fx2v58");
-    expect(markdown).toContain(
-      "https://freemaint.com/academy/implementing-a-cmms?via=nodbim-academy",
-    );
-    expect(markdown).toContain("10 lecții și aproximativ 90 de minute");
-    expect(shop).toContain("/recomandari");
-    expect(shop).not.toContain("?via=bsx7y7fx2v58");
-  });
-
-  test("ghidul CMMS este accesibil din HVAC și din jurnalul Markdown", async () => {
-    const guide = "/blog/mentenanta-hvac-excel-sau-cmms";
-    const hvac = await markdownResponseForPath("/hvac")?.text();
-    const revit = await markdownResponseForPath("/revit-mep")?.text();
-    const journal = await markdownResponseForPath("/blog")?.text();
-    expect(hvac).toContain(guide);
-    expect(revit).not.toContain(guide);
-    expect(journal).toContain(guide);
-    expect(journal).toContain("organizarea mentenanței");
-  });
-
   test("agent-instructions.txt conține ghidul când/cum să folosești site-ul", () => {
     const txt = agentInstructionsTxt();
     expect(txt).toContain("# Agent instructions");
@@ -218,7 +192,6 @@ describe("agent-content — negotiere markdown", () => {
   });
 
   const htmlOnly = [
-    "/modelare-revit",
     "/politica-de-confidentialitate",
     "/politica-cookies",
     "/termeni-si-conditii",
@@ -232,7 +205,9 @@ describe("agent-content — negotiere markdown", () => {
       "/revit-mep",
       "/hvac",
       "/instalatii-termice",
+      "/instalatii-sanitare",
       "/instalatii-electrice",
+      "/instalatii-stingere-incendiu",
       "/autocad-dwg",
       "/pdf-in-dwg",
       "/en/revit-mep-outsourcing",
@@ -258,22 +233,22 @@ describe("agent-content — negotiere markdown", () => {
       .filter((path) => path !== "/sitemap.xml");
     expect(linked).toContain("/en/autocad-drafting");
     expect(linked).toContain("/en/about");
-    expect(linked).toContain("/modelare-revit");
+    expect(linked).toContain("/instalatii-sanitare");
     expect(linked).toContain("/pdf-in-dwg");
     for (const path of linked) {
       expect(markdownResponseForPath(path) !== null || htmlOnly.includes(path), path).toBe(true);
     }
-    const claim = "/modelare-revit and the legal pages are HTML only.";
+    const claim = "The legal pages are HTML only.";
     expect(llmsTxt()).toContain(claim);
     expect(agentInstructionsTxt()).toContain(claim);
     expect(agentDescriptorJson()).toContain(claim);
   });
 
-  test("poziționarea: producție BIM externalizată, fără proiectare și fără sanitare", () => {
+  test("poziționarea: modelare 3D pentru orice instalație, fără proiectare sau semnătură", () => {
     for (const txt of [llmsTxt(), agentInstructionsTxt(), agentDescriptorJson()]) {
       expect(txt).not.toMatch(/freelance/i);
       expect(txt).not.toContain("mechanical, electrical, plumbing");
-      expect(txt).toContain("production outsourcing");
+      expect(txt).toContain("every building services discipline");
       expect(txt).toContain("sign-off stay with the client");
     }
   });

@@ -1660,7 +1660,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
         ],
@@ -2056,7 +2056,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
@@ -2205,7 +2205,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
@@ -2891,7 +2891,7 @@ export const articles: Article[] = [
           "Pentru o ofertă, trimite disciplina, numărul de foi, versiunea Revit, standardul CAD și termenul. NOD BIM poate pregăti modelarea și documentația pe baza soluției aprobate, cu livrabilele și reviziile convenite în scris.",
         ],
         links: [
-          { label: "Modelare Revit MEP pentru birouri", href: "/revit-mep" },
+          { label: "Modelare 3D instalații în Revit", href: "/revit-mep" },
           { label: "Corecturi și documentație AutoCAD", href: "/autocad-dwg" },
           { label: "Cere evaluarea fișierelor", href: "/contact" },
         ],
@@ -3019,7 +3019,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
@@ -3157,7 +3157,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
@@ -3393,7 +3393,7 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
@@ -3667,247 +3667,12 @@ export const articles: Article[] = [
         ],
         links: [
           {
-            label: "Modelare Revit MEP pentru birouri de proiectare",
+            label: "Modelare 3D instalații în Revit",
             href: "/revit-mep",
           },
           {
             label: "Ce fișiere trimiți pentru modelarea Revit MEP",
             href: "/blog/ce-fisiere-trimiti-pentru-modelare-mep",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "mentenanta-hvac-excel-sau-cmms",
-    title: "Mentenanța HVAC: Excel sau un CMMS?",
-    metaTitle: "Mentenanță HVAC: Excel sau CMMS?",
-    description:
-      "Află când ajunge un tabel pentru echipamente și revizii HVAC și când un CMMS ajută la ordine de lucru, scadențe, responsabili și istoric.",
-    date: "2026-10-12",
-    readingTime: 7,
-    tags: ["HVAC", "Mentenanță", "CMMS", "Excel", "Mentenanță preventivă"],
-    sections: [
-      {
-        paragraphs: [
-          "Pentru mentenanța HVAC, alegerea dintre Excel și un CMMS ține mai puțin de numărul de funcții și mai mult de felul în care sunt urmărite echipamentele, scadențele și intervențiile. Un tabel poate fi suficient dacă există puține active, un responsabil clar și un mod consecvent de a înregistra fiecare lucrare. Un CMMS devine util când lucrările recurente, mai mulți oameni sau mai multe locații fac dificilă păstrarea aceleiași imagini.",
-          "Un CMMS este un sistem de administrare a mentenanței. El poate centraliza activele, solicitările, ordinele de lucru și planurile preventive. Nu stabilește singur intervalul tehnic potrivit unui anumit echipament și nu înlocuiește documentația producătorului ori deciziile responsabilului de mentenanță.",
-        ],
-        links: [
-          {
-            label: "DOE/FEMP: Operations & Maintenance Best Practices Guide, Release 3.0",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-        ],
-      },
-      {
-        heading: "Când ajunge Excel și când merită un CMMS",
-        paragraphs: [
-          "Înainte să migrezi datele, descrie fluxul real: cine observă o problemă, cine aprobă lucrarea, cine o execută, cum afli că este terminată și unde rămân constatările. Ghidul DOE/FEMP recomandă evaluarea nevoilor și a funcțiilor necesare înaintea alegerii unui CMMS; avertizează și asupra funcțiilor prea complexe pentru ce poate administra echipa.",
-        ],
-        table: {
-          head: ["Situație", "Excel poate ajunge", "Un CMMS poate fi mai potrivit"],
-          rows: [
-            [
-              "Responsabili și locații",
-              "Un singur responsabil actualizează același registru, iar versiunea curentă este ușor de găsit.",
-              "Mai mulți tehnicieni sau administratori trebuie să vadă aceeași lucrare și să-i schimbe responsabilul ori starea.",
-            ],
-            [
-              "Scadențe",
-              "Revizuirea periodică a unei liste de termene este ușor de făcut și verificat.",
-              "Există multe lucrări recurente și este util ca planurile să genereze ordine de lucru și să apară într-un calendar.",
-            ],
-            [
-              "Istoric",
-              "Intervențiile pot fi adăugate ca rânduri noi fără să fie suprascris istoricul.",
-              "Trebuie căutate rapid lucrările, constatările și atașamentele pentru un echipament sau o locație.",
-            ],
-            [
-              "Complexitate",
-              "Procesul este stabil, iar formulele și câmpurile pot fi menținute fără automatizări fragile.",
-              "Urmărirea manuală produce sarcini dublate, date lipsă sau neclaritate privind ce este în lucru.",
-            ],
-          ],
-        },
-        links: [
-          {
-            label: "Ghidul DOE/FEMP despre evaluarea nevoii și funcțiile CMMS",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-        ],
-      },
-      {
-        heading: "Descarcă două registre pentru a începe în Excel",
-        paragraphs: [
-          "Poți începe fără un abonament: descarcă registrul de echipamente și registrul de ordine de lucru, apoi folosește același cod de echipament în ambele. Fișierele CSV sunt gratuite, cu separator punct și virgulă și diacritice UTF-8. În Excel, dacă datele apar într-o singură coloană, importă fișierul și selectează separatorul punct și virgulă.",
-          "Șterge rândul DEMO înainte de utilizare și completează numai datele verificate ale echipamentelor tale. Fiecare intervenție primește un rând nou în registrul de ordine de lucru, pentru a păstra istoricul. Sursa intervalului și scadențele se completează după documentația modelului și procedura aplicabilă.",
-        ],
-        note: "Sunt șabloane independente pentru organizarea datelor. Nu reprezintă un plan tehnic de mentenanță și nu este garantat importul lor direct în FreeMaint sau alt CMMS.",
-        links: [
-          {
-            label: "Descarcă registrul de echipamente HVAC (CSV pentru Excel)",
-            href: "/resurse/registru-echipamente-hvac.csv",
-          },
-          {
-            label: "Descarcă registrul de ordine de lucru HVAC (CSV pentru Excel)",
-            href: "/resurse/registru-ordine-de-lucru-hvac.csv",
-          },
-        ],
-      },
-      {
-        heading: "Începe cu un registru de echipamente folositor",
-        paragraphs: [
-          "Indiferent de instrument, registrul trebuie să lege fiecare intervenție de echipamentul corect. Folosește un identificator unic și păstrează informațiile utile pentru localizare, identificare și planificare. Nu completa după presupuneri câmpurile necunoscute; marchează-le pentru verificare la echipament sau în documentația existentă.",
-        ],
-        list: [
-          "Identificator stabil și denumire ușor de recunoscut, de exemplu CTA-01 sau Split-Oficiu-02.",
-          "Clădirea, nivelul și încăperea ori zona în care este montat echipamentul.",
-          "Tipul echipamentului, producătorul, modelul și seria, când sunt disponibile.",
-          "Linkul sau locația manualului potrivit modelului și reviziei echipamentului.",
-          "Planul sau procedura aplicabilă, cu sursa intervalului și persoana care validează revizia.",
-          "Data ultimei lucrări, lucrarea efectuată, responsabilul, starea și următoarea scadență.",
-        ],
-        links: [
-          {
-            label: "FreeMaint Docs: înregistrarea unui activ și câmpurile sale",
-            href: "https://freemaint.com/docs/assets/registering",
-          },
-        ],
-      },
-      {
-        heading: "Separă planul preventiv de ordinul de lucru",
-        paragraphs: [
-          "Un plan preventiv descrie ce lucrare se repetă și după ce regulă se planifică. Un ordin de lucru este intervenția concretă: ce trebuie făcut, pentru ce activ și locație, cine răspunde, care este termenul și ce documente sau constatări se atașează. O solicitare de intervenție poate porni, la rândul ei, o lucrare corectivă în afara calendarului preventiv.",
-          "În Excel, păstrează registrul activelor separat de istoricul lucrărilor sau folosește foi legate prin același identificator. Într-un CMMS, verifică dacă activul și locația sunt asociate ordinului, dacă poți atribui responsabilul și dacă stările reflectă fluxul folosit în realitate. Nu suprascrie rândul ultimei revizii cu o dată nouă: adaugă o înregistrare nouă pentru a păstra istoricul.",
-        ],
-        links: [
-          {
-            label: "FreeMaint Docs: ce conține și cum se urmărește o ordine de lucru",
-            href: "https://freemaint.com/docs/getting-started/create-work-order",
-          },
-          {
-            label: "DOE/FEMP: CMMS și istoricul lucrărilor",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-        ],
-      },
-      {
-        heading: "Intervalul se preia din documentația echipamentului",
-        paragraphs: [
-          "Înregistrează sursa intervalului, nu doar frecvența introdusă într-un calendar. Ghidul DOE/FEMP precizează că îndrumările sale generale nu înlocuiesc specificațiile și recomandările producătorului. Pentru un aparat HVAC, verifică manualul potrivit modelului și reviziei, apoi notează cerința și locul din document din care a fost preluată. Dacă intervalul trebuie adaptat condițiilor de exploatare, consemnează cine l-a verificat și pe ce bază.",
-          "Un plan calendaristic poate urmări o periodicitate exprimată în timp. Dacă sarcina depinde de ore de funcționare sau de alte citiri, verifică dacă instrumentul și planul ales pot folosi acel tip de declanșare. Software-ul poate calcula următoarea scadență după regula introdusă; nu validează că regula este corectă pentru echipament.",
-        ],
-        links: [
-          {
-            label: "DOE/FEMP: recomandările producătorului și programul preventiv",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-          {
-            label:
-              "FreeMaint Docs: programarea mentenanței pe timp și recomandarea de pornire de la intervalul producătorului",
-            href: "https://freemaint.com/docs/preventive-maintenance/optimizing",
-          },
-          {
-            label: "FreeMaint Docs: planuri preventive calendaristice",
-            href: "https://freemaint.com/docs/preventive-maintenance/time-based",
-          },
-        ],
-      },
-      {
-        heading: "Exemplu ipotetic: o clădire mică, un responsabil",
-        paragraphs: [
-          "Imaginează-ți o clădire cu o unitate rooftop și câteva aparate split, iar o singură persoană ține registrul și verifică termenele. Într-un tabel, fiecare echipament are un cod și o locație; manualul corect este atașat sau localizat; periodicitatea este introdusă numai după verificarea cerinței pentru modelul respectiv; fiecare intervenție se adaugă ca înregistrare nouă, cu dată, responsabil și observații.",
-          "Dacă aceeași persoană poate verifica lista la intervalul stabilit, tabelul poate rămâne suficient. Dacă lucrările ajung să fie împărțite între tehnicieni, locațiile se înmulțesc ori nimeni nu mai știe ce ordin este deschis, testează un CMMS pe câteva active reprezentative. Acesta este un exemplu de proces, nu o măsurare a economiilor sau a performanței.",
-        ],
-      },
-      {
-        heading: "Ce oferă FreeMaint la data verificării",
-        paragraphs: [
-          "La consultarea paginii oficiale de prețuri din 12 octombrie 2026, FreeMaint afișa Core la 0 USD și Starter de la 29 USD pe companie pe lună, cu taxele aplicabile calculate la checkout. Pagina listează în Core utilizatori, active și ordine de lucru nelimitate, planuri preventive calendaristice, solicitări și locații. Starter adaugă, între altele, contoare și declanșatoare preventive bazate pe citiri, plus export PDF/Excel. Prețul și funcțiile sunt un instantaneu al paginii consultate și trebuie reverificate înaintea unei decizii.",
-        ],
-        links: [
-          {
-            label: "FreeMaint: prețuri și comparația planurilor",
-            href: "https://freemaint.com/pricing",
-          },
-          {
-            label: "FreeMaint Docs: declanșatoare de mentenanță pe contoare",
-            href: "https://freemaint.com/docs/preventive-maintenance/meter-based",
-          },
-        ],
-      },
-      {
-        heading: "Testează exportul și planul înainte de migrare",
-        paragraphs: [
-          "Exportul merită verificat pe modulul, formatul și planul de care ai nevoie, nu doar printr-o afirmație generală că datele pot fi exportate. La verificarea read-only din 7 octombrie 2026, exportul Assets în format Excel/CSV din contul Core a afișat mesajul că funcția bulk export cere Starter. Pe 8 octombrie, arhiva JSON a workspace-ului existent s-a descărcat; testul respectiv a confirmat acea cale de arhivare, nu toate exporturile individuale.",
-          "La consultarea din 12 octombrie, tabelul de planuri FreeMaint pune exportul PDF/Excel în Starter, dar FAQ-ul menționează CSV import/export în Core, iar paginile de documentație despre export și portabilitate descriu exporturi CSV/Excel fără o limitare de plan. Aceste afirmații nu se potrivesc complet cu mesajul observat în modulul Assets. Înainte de a migra, verifică din contul propriu formatul exact, modulul, volumul și permisiunile necesare; păstrează separat o copie verificată a datelor.",
-        ],
-        links: [
-          {
-            label: "FreeMaint: comparația planurilor și FAQ-ul",
-            href: "https://freemaint.com/pricing",
-          },
-          {
-            label: "FreeMaint Docs: exportul din module",
-            href: "https://freemaint.com/docs/import-export/data-export",
-          },
-          {
-            label: "FreeMaint Docs: formate și portabilitatea datelor",
-            href: "https://freemaint.com/docs/import-export/data-portability",
-          },
-        ],
-      },
-      {
-        heading: "O verificare practică înainte să alegi",
-        list: [
-          "Numără echipamentele și locațiile, apoi identifică cine va administra registrul și cine va închide lucrările.",
-          "Ia câteva active diferite și confirmă că manualul, modelul și intervalul sunt asociați corect fiecăruia.",
-          "Încearcă un caz preventiv și unul corectiv: planificare, atribuire, stare, atașament și păstrarea istoricului.",
-          "Verifică dacă aplicația oferă calendarul sau declanșatorul cerut de procedură, fără să presupui că toate tipurile de plan sunt disponibile în fiecare abonament.",
-          "Exportă date de test din exact ecranul și formatul de care depinzi, apoi deschide fișierul și confirmă că identificatorii și câmpurile utile sunt păstrate.",
-          "Compară funcțiile cu nevoia reală și timpul disponibil pentru administrare; un CMMS folosit parțial poate lăsa același gol de evidență ca un tabel neactualizat.",
-        ],
-        links: [
-          {
-            label: "DOE/FEMP: evaluarea nevoii și a capacității de utilizare a unui CMMS",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-        ],
-      },
-      {
-        heading: "Transparență privind recomandarea",
-        paragraphs: [
-          "FreeMaint este un produs furnizat de FreeMaint, nu un serviciu de mentenanță HVAC livrat de NOD BIM. Pagina NOD BIM de recomandări conține linkul afiliat; dacă alegi oferta prin acea pagină, NOD BIM poate primi comision pentru plățile eligibile. Contul gratuit nu generează comision. Alegerea unui CMMS rămâne opțională: folosește instrumentul care permite echipei tale să păstreze corect registrul și istoricul.",
-        ],
-        links: [
-          {
-            label: "Vezi oferta FreeMaint și condițiile afișate de NOD BIM",
-            href: "/recomandari",
-          },
-          {
-            label: "FreeMaint: pagina oficială a programului de afiliere",
-            href: "https://freemaint.com/affiliates/kit",
-          },
-        ],
-      },
-      {
-        heading: "Surse primare consultate la 12 octombrie 2026",
-        paragraphs: [
-          "Pentru organizarea mentenanței am folosit ghidul DOE/FEMP Operations & Maintenance Best Practices Guide, Release 3.0. Pentru funcțiile și limitele produsului am verificat pagina FreeMaint de prețuri și documentația oficială despre active, ordine de lucru, planuri preventive și export. Capturile și notele interne consemnează testele read-only din 7–8 octombrie 2026.",
-        ],
-        links: [
-          {
-            label: "DOE/FEMP: Operations & Maintenance Best Practices Guide, Release 3.0",
-            href: "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf",
-          },
-          {
-            label: "FreeMaint: prețuri și funcții pe planuri",
-            href: "https://freemaint.com/pricing",
-          },
-          {
-            label: "FreeMaint Docs: active, ordine de lucru, planuri preventive și export",
-            href: "https://freemaint.com/docs",
           },
         ],
       },
@@ -5533,7 +5298,7 @@ export const articles: Article[] = [
           "Pentru o ofertă clară, trimite fișierul-sursă, revizia arhitecturală, tema și lista de livrabile. Poți vedea serviciile relevante pentru modelare MEP, instalații termice, electrice și HVAC.",
         ],
         links: [
-          { label: "Modelare Revit MEP pentru birouri de proiectare", href: "/revit-mep" },
+          { label: "Modelare 3D instalații în Revit", href: "/revit-mep" },
           { label: "Planșe și modelare pentru instalații termice", href: "/instalatii-termice" },
           {
             label: "Planșe de instalații electrice în Revit și DWG",

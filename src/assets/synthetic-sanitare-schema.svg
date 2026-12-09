@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Arial, Helvetica, sans-serif">
+  <title>Schemă explicativă instalații sanitare pe coloane — scenariu fictiv</title>
+  <rect width="1200" height="800" fill="#f7f6f2"/>
+  <g stroke="#d9d6cc" stroke-width="1">
+    <path d="M60 0V800M160 0V800M260 0V800M360 0V800M460 0V800M560 0V800M660 0V800M760 0V800M860 0V800M960 0V800M1060 0V800"/>
+    <path d="M0 60H1200M0 160H1200M0 260H1200M0 360H1200M0 460H1200M0 560H1200M0 660H1200M0 760H1200"/>
+  </g>
+  <!-- niveluri -->
+  <g stroke="#3b3a36" stroke-width="2.5">
+    <path d="M80 210H900M80 400H900M80 590H900"/>
+  </g>
+  <g font-size="18" fill="#3b3a36" font-weight="700">
+    <text x="84" y="200">ETAJ 2  +6.00</text>
+    <text x="84" y="390">ETAJ 1  +3.00</text>
+    <text x="84" y="580">PARTER  ±0.00</text>
+  </g>
+  <!-- coloana apa rece -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 700V150" stroke="#2f6fd6" stroke-width="6"/>
+    <path d="M330 300H560M560 300V340M330 490H560M560 490V530M330 680H560M560 680V720" stroke="#2f6fd6" stroke-width="4"/>
+    <!-- apa calda -->
+    <path d="M370 700V150" stroke="#d6452f" stroke-width="6"/>
+    <path d="M370 280H600M600 280V340M370 470H600M600 470V530M370 660H600M600 660V720" stroke="#d6452f" stroke-width="4"/>
+    <!-- recirculare -->
+    <path d="M405 700V180" stroke="#d6452f" stroke-width="3" stroke-dasharray="10 8"/>
+    <!-- canalizare -->
+    <path d="M760 120V760" stroke="#7a5230" stroke-width="10"/>
+    <path d="M760 360L640 345M760 550L640 535M760 740L640 725" stroke="#7a5230" stroke-width="6"/>
+    <path d="M760 120V90" stroke="#7a5230" stroke-width="6"/>
+  </g>
+  <!-- obiecte sanitare simplificate -->
+  <g fill="#ffffff" stroke="#3b3a36" stroke-width="2">
+    <rect x="540" y="340" width="80" height="46" rx="10"/>
+    <rect x="540" y="530" width="80" height="46" rx="10"/>
+    <rect x="540" y="720" width="80" height="46" rx="10"/>
+  </g>
+  <g font-size="15" fill="#3b3a36">
+    <text x="548" y="368">lavoar</text>
+    <text x="548" y="558">lavoar</text>
+    <text x="548" y="748">lavoar</text>
+    <text x="772" y="106">ventilație primară</text>
+    <text x="772" y="780">spre racord canalizare</text>
+    <text x="300" y="140">C1</text>
+    <text x="364" y="140">C2</text>
+  </g>
+  <!-- robineti -->
+  <g fill="#3b3a36">
+    <path d="M322 640l16 10-16 10zM338 640l-16 10 16 10z"/>
+    <path d="M362 640l16 10-16 10zM378 640l-16 10 16 10z"/>
+  </g>
+  <!-- legenda -->
+  <g>
+    <rect x="930" y="110" width="230" height="250" fill="#ffffff" stroke="#3b3a36" stroke-width="2"/>
+    <text x="948" y="142" font-size="18" font-weight="700" fill="#3b3a36">LEGENDĂ</text>
+    <path d="M948 175H1000" stroke="#2f6fd6" stroke-width="6"/>
+    <text x="1012" y="181" font-size="15" fill="#3b3a36">apă rece</text>
+    <path d="M948 215H1000" stroke="#d6452f" stroke-width="6"/>
+    <text x="1012" y="221" font-size="15" fill="#3b3a36">apă caldă</text>
+    <path d="M948 255H1000" stroke="#d6452f" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="1012" y="261" font-size="15" fill="#3b3a36">recirculare</text>
+    <path d="M948 295H1000" stroke="#7a5230" stroke-width="8"/>
+    <text x="1012" y="301" font-size="15" fill="#3b3a36">canalizare</text>
+    <text x="948" y="340" font-size="13" fill="#6b6960">schemă explicativă</text>
+  </g>
+  <g font-size="14" fill="#6b6960">
+    <text x="930" y="720">NOD BIM · schemă sintetică</text>
+    <text x="930" y="742">scenariu fictiv, fără date de client</text>
+  </g>
+</svg>

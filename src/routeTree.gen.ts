@@ -15,20 +15,18 @@ import { Route as AgentInstructionsDottxtRouteImport } from './routes/agent-inst
 import { Route as AgentDotjsonRouteImport } from './routes/agent[.]json'
 import { Route as AutocadDwgRouteImport } from './routes/autocad-dwg'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CursuriRevitRouteImport } from './routes/cursuri-revit'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as HvacRouteImport } from './routes/hvac'
 import { Route as InformatiiLegaleRouteImport } from './routes/informatii-legale'
 import { Route as InstalatiiElectriceRouteImport } from './routes/instalatii-electrice'
+import { Route as InstalatiiSanitareRouteImport } from './routes/instalatii-sanitare'
+import { Route as InstalatiiStingereIncendiuRouteImport } from './routes/instalatii-stingere-incendiu'
 import { Route as InstalatiiTermiceRouteImport } from './routes/instalatii-termice'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as MagazinRouteImport } from './routes/magazin'
-import { Route as ModelareRevitRouteImport } from './routes/modelare-revit'
 import { Route as PdfInDwgRouteImport } from './routes/pdf-in-dwg'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaDeConfidentialitateRouteImport } from './routes/politica-de-confidentialitate'
 import { Route as PortofoliuRouteImport } from './routes/portofoliu'
-import { Route as RecomandariRouteImport } from './routes/recomandari'
 import { Route as RevitMepRouteImport } from './routes/revit-mep'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -76,11 +74,6 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CursuriRevitRoute = CursuriRevitRouteImport.update({
-  id: '/cursuri-revit',
-  path: '/cursuri-revit',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DespreRoute = DespreRouteImport.update({
   id: '/despre',
   path: '/despre',
@@ -101,6 +94,17 @@ const InstalatiiElectriceRoute = InstalatiiElectriceRouteImport.update({
   path: '/instalatii-electrice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstalatiiSanitareRoute = InstalatiiSanitareRouteImport.update({
+  id: '/instalatii-sanitare',
+  path: '/instalatii-sanitare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstalatiiStingereIncendiuRoute =
+  InstalatiiStingereIncendiuRouteImport.update({
+    id: '/instalatii-stingere-incendiu',
+    path: '/instalatii-stingere-incendiu',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InstalatiiTermiceRoute = InstalatiiTermiceRouteImport.update({
   id: '/instalatii-termice',
   path: '/instalatii-termice',
@@ -109,16 +113,6 @@ const InstalatiiTermiceRoute = InstalatiiTermiceRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MagazinRoute = MagazinRouteImport.update({
-  id: '/magazin',
-  path: '/magazin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ModelareRevitRoute = ModelareRevitRouteImport.update({
-  id: '/modelare-revit',
-  path: '/modelare-revit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PdfInDwgRoute = PdfInDwgRouteImport.update({
@@ -140,11 +134,6 @@ const PoliticaDeConfidentialitateRoute =
 const PortofoliuRoute = PortofoliuRouteImport.update({
   id: '/portofoliu',
   path: '/portofoliu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecomandariRoute = RecomandariRouteImport.update({
-  id: '/recomandari',
-  path: '/recomandari',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RevitMepRoute = RevitMepRouteImport.update({
@@ -230,20 +219,18 @@ export interface FileRoutesByFullPath {
   '/agent.json': typeof AgentDotjsonRoute
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
-  '/cursuri-revit': typeof CursuriRevitRoute
   '/despre': typeof DespreRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
+  '/instalatii-sanitare': typeof InstalatiiSanitareRoute
+  '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/magazin': typeof MagazinRoute
-  '/modelare-revit': typeof ModelareRevitRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
-  '/recomandari': typeof RecomandariRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -267,20 +254,18 @@ export interface FileRoutesByTo {
   '/agent.json': typeof AgentDotjsonRoute
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
-  '/cursuri-revit': typeof CursuriRevitRoute
   '/despre': typeof DespreRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
+  '/instalatii-sanitare': typeof InstalatiiSanitareRoute
+  '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/magazin': typeof MagazinRoute
-  '/modelare-revit': typeof ModelareRevitRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
-  '/recomandari': typeof RecomandariRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -305,20 +290,18 @@ export interface FileRoutesById {
   '/agent.json': typeof AgentDotjsonRoute
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
-  '/cursuri-revit': typeof CursuriRevitRoute
   '/despre': typeof DespreRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
+  '/instalatii-sanitare': typeof InstalatiiSanitareRoute
+  '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/magazin': typeof MagazinRoute
-  '/modelare-revit': typeof ModelareRevitRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
-  '/recomandari': typeof RecomandariRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -344,20 +327,18 @@ export interface FileRouteTypes {
     | '/agent.json'
     | '/autocad-dwg'
     | '/contact'
-    | '/cursuri-revit'
     | '/despre'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
+    | '/instalatii-sanitare'
+    | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
-    | '/magazin'
-    | '/modelare-revit'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
-    | '/recomandari'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -381,20 +362,18 @@ export interface FileRouteTypes {
     | '/agent.json'
     | '/autocad-dwg'
     | '/contact'
-    | '/cursuri-revit'
     | '/despre'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
+    | '/instalatii-sanitare'
+    | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
-    | '/magazin'
-    | '/modelare-revit'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
-    | '/recomandari'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -418,20 +397,18 @@ export interface FileRouteTypes {
     | '/agent.json'
     | '/autocad-dwg'
     | '/contact'
-    | '/cursuri-revit'
     | '/despre'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
+    | '/instalatii-sanitare'
+    | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
-    | '/magazin'
-    | '/modelare-revit'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
-    | '/recomandari'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -456,20 +433,18 @@ export interface RootRouteChildren {
   AgentDotjsonRoute: typeof AgentDotjsonRoute
   AutocadDwgRoute: typeof AutocadDwgRoute
   ContactRoute: typeof ContactRoute
-  CursuriRevitRoute: typeof CursuriRevitRoute
   DespreRoute: typeof DespreRoute
   HvacRoute: typeof HvacRoute
   InformatiiLegaleRoute: typeof InformatiiLegaleRoute
   InstalatiiElectriceRoute: typeof InstalatiiElectriceRoute
+  InstalatiiSanitareRoute: typeof InstalatiiSanitareRoute
+  InstalatiiStingereIncendiuRoute: typeof InstalatiiStingereIncendiuRoute
   InstalatiiTermiceRoute: typeof InstalatiiTermiceRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  MagazinRoute: typeof MagazinRoute
-  ModelareRevitRoute: typeof ModelareRevitRoute
   PdfInDwgRoute: typeof PdfInDwgRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PoliticaDeConfidentialitateRoute: typeof PoliticaDeConfidentialitateRoute
   PortofoliuRoute: typeof PortofoliuRoute
-  RecomandariRoute: typeof RecomandariRoute
   RevitMepRoute: typeof RevitMepRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -531,13 +506,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cursuri-revit': {
-      id: '/cursuri-revit'
-      path: '/cursuri-revit'
-      fullPath: '/cursuri-revit'
-      preLoaderRoute: typeof CursuriRevitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/despre': {
       id: '/despre'
       path: '/despre'
@@ -566,6 +534,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstalatiiElectriceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instalatii-sanitare': {
+      id: '/instalatii-sanitare'
+      path: '/instalatii-sanitare'
+      fullPath: '/instalatii-sanitare'
+      preLoaderRoute: typeof InstalatiiSanitareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instalatii-stingere-incendiu': {
+      id: '/instalatii-stingere-incendiu'
+      path: '/instalatii-stingere-incendiu'
+      fullPath: '/instalatii-stingere-incendiu'
+      preLoaderRoute: typeof InstalatiiStingereIncendiuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/instalatii-termice': {
       id: '/instalatii-termice'
       path: '/instalatii-termice'
@@ -578,20 +560,6 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/magazin': {
-      id: '/magazin'
-      path: '/magazin'
-      fullPath: '/magazin'
-      preLoaderRoute: typeof MagazinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/modelare-revit': {
-      id: '/modelare-revit'
-      path: '/modelare-revit'
-      fullPath: '/modelare-revit'
-      preLoaderRoute: typeof ModelareRevitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pdf-in-dwg': {
@@ -620,13 +588,6 @@ declare module '@tanstack/react-router' {
       path: '/portofoliu'
       fullPath: '/portofoliu'
       preLoaderRoute: typeof PortofoliuRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recomandari': {
-      id: '/recomandari'
-      path: '/recomandari'
-      fullPath: '/recomandari'
-      preLoaderRoute: typeof RecomandariRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/revit-mep': {
@@ -745,20 +706,18 @@ const rootRouteChildren: RootRouteChildren = {
   AgentDotjsonRoute: AgentDotjsonRoute,
   AutocadDwgRoute: AutocadDwgRoute,
   ContactRoute: ContactRoute,
-  CursuriRevitRoute: CursuriRevitRoute,
   DespreRoute: DespreRoute,
   HvacRoute: HvacRoute,
   InformatiiLegaleRoute: InformatiiLegaleRoute,
   InstalatiiElectriceRoute: InstalatiiElectriceRoute,
+  InstalatiiSanitareRoute: InstalatiiSanitareRoute,
+  InstalatiiStingereIncendiuRoute: InstalatiiStingereIncendiuRoute,
   InstalatiiTermiceRoute: InstalatiiTermiceRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  MagazinRoute: MagazinRoute,
-  ModelareRevitRoute: ModelareRevitRoute,
   PdfInDwgRoute: PdfInDwgRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PoliticaDeConfidentialitateRoute: PoliticaDeConfidentialitateRoute,
   PortofoliuRoute: PortofoliuRoute,
-  RecomandariRoute: RecomandariRoute,
   RevitMepRoute: RevitMepRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

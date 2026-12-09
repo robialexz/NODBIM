@@ -12,10 +12,11 @@ export type ServiceItem = {
 
 export const services: ServiceItem[] = [
   {
-    title: "Modelare Revit MEP",
-    lead: "Modelare BIM și planșe de instalații pe tema biroului tău, livrate RVT / DWG / PDF.",
+    title: "Modelare 3D instalații în Revit",
+    lead: "Orice tip de instalație, modelat în 3D în același model Revit, cu planșe scoase din model și livrate RVT / DWG / PDF / IFC.",
     items: [
-      "modelare instalații",
+      "ventilare, termice, sanitare, electrice",
+      "stingere incendiu, gaze, fotovoltaice",
       "trasee MEP",
       "amplasare echipamente",
       "vederi",
@@ -27,8 +28,8 @@ export const services: ServiceItem[] = [
     ],
   },
   {
-    title: "Instalații HVAC",
-    lead: "Planșe și modele pentru instalații de ventilare și climatizare.",
+    title: "Ventilare și climatizare",
+    lead: "Model 3D și planșe pentru ventilare, climatizare și desfumare.",
     items: [
       "tubulaturi",
       "echipamente",
@@ -42,7 +43,7 @@ export const services: ServiceItem[] = [
   },
   {
     title: "Instalații termice",
-    lead: "Trasee, echipamente și planșe pentru instalații de încălzire.",
+    lead: "Model 3D, trasee, echipamente și planșe pentru instalații de încălzire.",
     items: [
       "conducte",
       "radiatoare",
@@ -55,8 +56,21 @@ export const services: ServiceItem[] = [
     ],
   },
   {
+    title: "Instalații sanitare",
+    lead: "Model 3D și planșe pentru alimentare cu apă și canalizare.",
+    items: [
+      "apă rece și apă caldă",
+      "recirculare",
+      "canalizare menajeră",
+      "canalizare pluvială",
+      "coloane și pante",
+      "scheme pe coloane",
+      "planuri și secțiuni",
+    ],
+  },
+  {
     title: "Instalații electrice",
-    lead: "Desenare și modelare tehnică pe baza temei și informațiilor de proiect furnizate.",
+    lead: "Model 3D și planșe pentru instalații electrice și curenți slabi.",
     items: [
       "corpuri de iluminat",
       "prize și consumatori",
@@ -66,6 +80,17 @@ export const services: ServiceItem[] = [
       "simboluri",
       "legende",
       "scheme",
+    ],
+  },
+  {
+    title: "Stingere incendiu",
+    lead: "Model 3D și planșe pentru sprinklere, hidranți și stații de pompare.",
+    items: [
+      "conducte principale și ramificații",
+      "capete sprinkler",
+      "hidranți interiori și exteriori",
+      "stații de pompare",
+      "coordonare cu ventilația și electricele",
     ],
   },
   {
@@ -130,6 +155,10 @@ export const process: ProcessStep[] = [
 /** Prima pagină afișează și marchează în FAQPage doar primele 6 întrebări. */
 export const faq: [string, string][] = [
   [
+    "Ce tipuri de instalații modelezi în 3D?",
+    "Orice instalație din clădire: ventilare și climatizare, încălzire, sanitare și canalizare, electrice și curenți slabi, stingere incendiu, gaze și fotovoltaice, toate în același model Revit.",
+  ],
+  [
     "Poți porni de la un PDF sau o poză?",
     "Da. Dacă originalul are cote lizibile, planul se redesenează la scară. Dacă lipsesc cote, îți spun înainte ce nu se poate garanta.",
   ],
@@ -162,12 +191,8 @@ export const faq: [string, string][] = [
     "Da. Pot prelua fișiere RVT, DWG sau documentații existente pentru corectări, completări și reorganizare.",
   ],
   [
-    "Realizezi instalații sanitare?",
-    "Nu. Serviciile sunt concentrate pe Revit MEP, HVAC, instalații termice și instalații electrice.",
-  ],
-  [
-    "Realizezi instalații electrice?",
-    "Da, pentru partea de desenare/modelare tehnică pe baza cerințelor și informațiilor de proiect furnizate.",
+    "Faci și proiectul sau calculele?",
+    "Nu. Modelez și desenez pe soluția și datele primite. Dimensionarea, verificarea și semnătura rămân la proiectantul autorizat.",
   ],
   [
     "Poți lucra în template-ul și cu familiile biroului nostru?",
@@ -185,10 +210,12 @@ export const faq: [string, string][] = [
 
 /** Linkuri interne crawlabile de la blocurile de servicii către paginile dedicate. */
 export const serviceHref: Record<string, ServicePath | undefined> = {
-  "Modelare Revit MEP": "/revit-mep",
-  "Instalații HVAC": "/hvac",
+  "Modelare 3D instalații în Revit": "/revit-mep",
+  "Ventilare și climatizare": "/hvac",
   "Instalații termice": "/instalatii-termice",
+  "Instalații sanitare": "/instalatii-sanitare",
   "Instalații electrice": "/instalatii-electrice",
+  "Stingere incendiu": "/instalatii-stingere-incendiu",
   "AutoCAD / DWG": "/autocad-dwg",
   "PDF în DWG": "/pdf-in-dwg",
 };

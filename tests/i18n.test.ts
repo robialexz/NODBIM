@@ -34,15 +34,15 @@ describe("limba paginii", () => {
     expect(alternatePath("/en/portfolio", "ro")).toBe("/portofoliu");
     expect(alternatePath("/en/privacy", "ro")).toBe("/politica-de-confidentialitate");
     expect(alternatePath("/pdf-in-dwg", "en")).toBe("/en/autocad-drafting");
-    expect(alternatePath("/cursuri-revit", "en")).toBe("/en/blog");
-    expect(alternatePath("/recomandari", "en")).toBe("/en/about");
+    expect(alternatePath("/instalatii-sanitare", "en")).toBe("/en/revit-mep-outsourcing");
+    expect(alternatePath("/instalatii-stingere-incendiu", "en")).toBe("/en/revit-mep-outsourcing");
     expect(alternatePath("/blog/no-en-translation", "en")).toBe("/en/blog");
     expect(alternatePath("/en/blog/no-ro-translation", "ro")).toBe("/blog");
     expect(alternatePath("/en/not-translated", "ro")).toBe("/");
     expect(hasLanguagePair("/en/about")).toBe(true);
     expect(hasLanguagePair("/portofoliu")).toBe(true);
     expect(hasLanguagePair("/en/portfolio")).toBe(true);
-    expect(hasLanguagePair("/cursuri-revit")).toBe(false);
+    expect(hasLanguagePair("/instalatii-sanitare")).toBe(false);
     expect(hreflangLinks("/pdf-in-dwg")).toEqual([]);
   });
 

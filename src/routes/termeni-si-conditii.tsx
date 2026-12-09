@@ -44,7 +44,7 @@ function TermsPage() {
         {
           title: "Natura serviciilor",
           body: [
-            "Serviciile constau în desenare tehnică, modelare BIM și pregătirea documentației, pe baza temei și a informațiilor furnizate de client. Serviciile acoperă în principal Revit MEP, instalații HVAC, termice și electrice; AutoCAD / DWG este disponibil complementar.",
+            "Serviciile constau în desenare tehnică, modelare BIM și pregătirea documentației, pe baza temei și a informațiilor furnizate de client. Serviciile acoperă modelarea 3D în Revit a oricărui tip de instalație (ventilare și climatizare, termice, sanitare, electrice, stingere incendiu, gaze); AutoCAD / DWG este disponibil complementar.",
           ],
         },
         {

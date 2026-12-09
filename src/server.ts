@@ -129,6 +129,11 @@ const removedPaths: Record<string, string> = {
   "/referinte": "/portofoliu",
   "/privacy": "/en/privacy",
   "/about": "/en/about",
+  "/modelare-revit": "/revit-mep",
+  "/magazin": "/revit-mep",
+  "/recomandari": "/revit-mep",
+  "/cursuri-revit": "/revit-mep",
+  "/blog/mentenanta-hvac-excel-sau-cmms": "/blog",
 };
 
 /**

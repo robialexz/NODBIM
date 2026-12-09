@@ -99,7 +99,7 @@ describe("Google Ads conversion payload", () => {
     }
   });
 
-  test("phone_click și affiliate_click respectă consimțământul fără conversie Ads", () => {
+  test("phone_click și portfolio_open respectă consimțământul fără conversie Ads", () => {
     const savedWindow = globalThis.window;
     const savedStorage = globalThis.localStorage;
     const store = new Map<string, string>();
@@ -120,11 +120,11 @@ describe("Google Ads conversion payload", () => {
 
     try {
       trackConversion("phone_click", { source: "header" });
-      track("affiliate_click", { partner: "freemaint", source: "recomandari" });
+      track("portfolio_open", { source: "home" });
       writeConsent("necessary");
       trackConversion("phone_click", { source: "header" });
-      track("affiliate_click", { partner: "freemaint", source: "recomandari" });
-      track("affiliate_click", { partner: "freemaint", source: "recomandari-academy" });
+      track("portfolio_open", { source: "home" });
+      track("portfolio_open", { source: "revit-mep" });
       expect(dataLayer).toEqual([]);
       expect(calls).toEqual([]);
 
@@ -132,17 +132,16 @@ describe("Google Ads conversion payload", () => {
       trackConversion("phone_click", { source: "header" });
       expect(dataLayer).toEqual([{ event: "phone_click", source: "header" }]);
       expect(calls).toEqual([["event", "phone_click", { source: "header" }]]);
-      track("affiliate_click", { partner: "freemaint", source: "recomandari" });
-      track("affiliate_click", { partner: "freemaint", source: "recomandari-academy" });
+      track("portfolio_open", { source: "home" });
+      track("portfolio_open", { source: "revit-mep" });
       expect(dataLayer.at(-1)).toEqual({
-        event: "affiliate_click",
-        partner: "freemaint",
-        source: "recomandari-academy",
+        event: "portfolio_open",
+        source: "revit-mep",
       });
       expect(calls).toEqual([
         ["event", "phone_click", { source: "header" }],
-        ["event", "affiliate_click", { partner: "freemaint", source: "recomandari" }],
-        ["event", "affiliate_click", { partner: "freemaint", source: "recomandari-academy" }],
+        ["event", "portfolio_open", { source: "home" }],
+        ["event", "portfolio_open", { source: "revit-mep" }],
       ]);
     } finally {
       mutableSite.gaMeasurementId = savedGa;

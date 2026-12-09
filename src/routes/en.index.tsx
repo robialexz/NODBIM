@@ -21,7 +21,7 @@ const description =
 const homeFaq: [string, string][] = [
   [
     "What kind of work can I request?",
-    "Revit MEP modelling and drawing documentation for HVAC, heating and electrical, plus AutoCAD drafting, PDF-to-DWG redrawing and drawing corrections.",
+    "3D Revit modelling and drawing documentation for any building services discipline — HVAC, heating, plumbing and drainage, electrical, fire protection and gas — plus AutoCAD drafting, PDF-to-DWG redrawing and drawing corrections.",
   ],
   [
     "Do you provide engineering design or calculations?",

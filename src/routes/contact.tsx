@@ -137,12 +137,12 @@ function ContactPage() {
                 <p className="tech-label text-accent">Servicii</p>
                 <ul className="mt-5 space-y-2 text-sm text-graphite-foreground/85">
                   {[
-                    "Desenare AutoCAD — planșe, corecturi, desene după schiță",
-                    "PDF în DWG — redesenare manuală",
-                    "Modelare Revit MEP",
-                    "Planșe HVAC, termice, electrice",
-                    "Vederi, secțiuni, sheet-uri",
-                    "Export RVT / DWG / PDF",
+                    "Modelare 3D în Revit pentru orice instalație",
+                    "Ventilare, termice, sanitare, electrice",
+                    "Stingere incendiu, gaze, fotovoltaice",
+                    "Vederi, secțiuni, sheet-uri din model",
+                    "Desenare AutoCAD și PDF în DWG",
+                    "Export RVT / DWG / PDF / IFC",
                   ].map((item) => (
                     <li key={item} className="border-b border-graphite-foreground/15 pb-2">
                       {item}

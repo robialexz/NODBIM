@@ -48,10 +48,10 @@ const jobDetails: Record<JobType, JobDetails> = {
     enWaName: "to update or correct",
   },
   instalatii: {
-    label: "Planșă completă de instalații (HVAC, termice, electrice)",
+    label: "Planșă completă de instalații (orice disciplină)",
     waName: "de instalații, de desenat",
     unit: "planșă completă",
-    enLabel: "Complete MEP drawing sheet (HVAC, heating and electrical)",
+    enLabel: "Complete MEP drawing sheet (any building services discipline)",
     enUnit: "complete MEP drawing sheet",
     quantityLabel: "Câte planșe complete de instalații?",
     enQuantityLabel: "How many complete MEP drawing sheets?",

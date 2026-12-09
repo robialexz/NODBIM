@@ -15,7 +15,7 @@ const configuredPublicEmail = envValue("VITE_PUBLIC_EMAIL");
 
 export const site = {
   businessName: "NOD BIM",
-  tagline: "DESENARE TEHNICĂ · AUTOCAD · REVIT MEP",
+  tagline: "MODELARE 3D INSTALAȚII · REVIT · AUTOCAD",
   whatsappNumber: envValue("VITE_WHATSAPP_NUMBER"),
   phone: envValue("VITE_PHONE_NUMBER"),
   // Căsuța office a fost suspendată. Publicăm doar o adresă de contact activă.
@@ -133,56 +133,52 @@ export const defaultWhatsappMessage =
 export const defaultWhatsappMessageEn =
   "Hello, I found NOD BIM online and would like to discuss a Revit MEP project. Can I send you the files for an estimate?";
 
+/** Paginile de discipline: formularul pornește de la „Planșe de instalații”. */
+const installationPaths = [
+  "/hvac",
+  "/instalatii-termice",
+  "/instalatii-sanitare",
+  "/instalatii-electrice",
+  "/instalatii-stingere-incendiu",
+];
+
 /** Același serviciu în formular și în primul mesaj, inclusiv pe paginile EN. */
 export function quoteContextForPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "");
-  const training = path === "/cursuri-revit";
   const pdf = path === "/pdf-in-dwg";
   const autocad = pdf || path === "/autocad-dwg" || path === "/en/autocad-drafting";
+  const installations = installationPaths.includes(path);
   if (
     !autocad &&
-    !training &&
+    !installations &&
     ![
-      "", // Rădăcina este normalizată fără slash; oferta principală este Revit MEP.
+      "", // Rădăcina este normalizată fără slash; oferta principală este modelarea 3D în Revit.
       "/revit-mep",
-      "/modelare-revit",
-      "/hvac",
-      "/instalatii-termice",
-      "/instalatii-electrice",
       "/en/revit-mep-outsourcing",
     ].includes(path)
   ) {
     return undefined;
   }
   const en = path.startsWith("/en/");
-  const installations = ["/hvac", "/instalatii-termice", "/instalatii-electrice"].includes(path);
   return {
-    isTraining: training,
-    projectType: training
-      ? "Cursuri Revit și Dynamo"
-      : autocad
-        ? en
-          ? "AutoCAD / PDF to DWG"
-          : "Redesenare / PDF în DWG"
-        : en
-          ? "Revit MEP modelling"
-          : installations
-            ? "Planșe de instalații"
-            : "Modelare Revit MEP",
+    projectType: autocad
+      ? en
+        ? "AutoCAD / PDF to DWG"
+        : "Redesenare / PDF în DWG"
+      : en
+        ? "Revit MEP modelling"
+        : installations
+          ? "Planșe de instalații"
+          : "Modelare 3D instalații în Revit",
     whatsappMessage: en
       ? `Hello, I found NOD BIM online and need ${autocad ? "AutoCAD drafting / PDF to DWG" : "Revit MEP modelling"}. Can I send you the files for an estimate?`
-      : training
-        ? "Salut! Mă interesează cursurile Revit și automatizările Dynamo. Îmi poți trimite detaliile și opțiunile disponibile?"
-        : pdf
-          ? "Salut! Am găsit NOD BIM pe site și am un plan PDF de redesenat în DWG. Pot să îți trimit fișierul pentru o ofertă?"
-          : autocad
-            ? "Salut! Am găsit NOD BIM pe site și am un plan de desenat în AutoCAD. Pot să îți trimit fișierele pentru o ofertă?"
-            : "Salut! Am găsit NOD BIM pe site și am nevoie de planșe de instalații sau modelare Revit MEP. Pot să îți trimit fișierele pentru o ofertă?",
+      : pdf
+        ? "Salut! Am găsit NOD BIM pe site și am un plan PDF de redesenat în DWG. Pot să îți trimit fișierul pentru o ofertă?"
+        : autocad
+          ? "Salut! Am găsit NOD BIM pe site și am un plan de desenat în AutoCAD. Pot să îți trimit fișierele pentru o ofertă?"
+          : "Salut! Am găsit NOD BIM pe site și am nevoie de modelare 3D în Revit pentru instalații. Pot să îți trimit fișierele pentru o ofertă?",
   };
 }
-
-export const trainingEvaluationWhatsappMessage =
-  "Salut! Aș dori să programăm o discuție scurtă de evaluare (15 minute pe Google Meet sau WhatsApp) pentru cursurile Revit / Dynamo. Ce doresc să învăț prioritar: ";
 
 export const disclaimer =
   "Serviciile constau în desenare tehnică, modelare BIM și pregătirea documentației. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați.";
@@ -199,7 +195,7 @@ export const organizationSchema = {
   url: canonicalUrl("/"),
   logo: canonicalUrl("/branding/nod-bim-mark.png"),
   description:
-    "Revit MEP modelling, MEP drawing production and AutoCAD drafting support for engineering offices and installation contractors.",
+    "3D Revit modelling for every building services discipline (HVAC, heating, plumbing and drainage, electrical, fire protection, gas) plus AutoCAD drafting for design offices and installation contractors.",
   ...(phoneHref ? { telephone: phoneHref.replace("tel:", "") } : {}),
   ...(hasEmail ? { email: site.email } : {}),
   areaServed: ["RO", "Europe"],

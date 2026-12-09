@@ -116,7 +116,7 @@ export const enOutsourcing = {
     ],
     [
       "Which disciplines do you cover?",
-      "HVAC, heating and electrical. Plumbing and drainage are not currently included.",
+      "All building services disciplines: HVAC and smoke extract, heating and cooling, plumbing and drainage, electrical and low-voltage, sprinklers and fire hydrants, gas and PV. Each is modelled from your engineer's design.",
     ],
     [
       "How is the work contracted?",

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Arial, Helvetica, sans-serif">
+  <title>Plan explicativ rețea de sprinklere — scenariu fictiv</title>
+  <rect width="1200" height="800" fill="#f7f6f2"/>
+  <!-- contur cladire -->
+  <rect x="70" y="70" width="820" height="660" fill="#ffffff" stroke="#3b3a36" stroke-width="10"/>
+  <g stroke="#3b3a36" stroke-width="5">
+    <path d="M480 70V330M480 410V730M70 400H330M410 400H480"/>
+  </g>
+  <!-- stalpi -->
+  <g fill="#3b3a36">
+    <rect x="262" y="222" width="22" height="22"/><rect x="672" y="222" width="22" height="22"/>
+    <rect x="262" y="552" width="22" height="22"/><rect x="672" y="552" width="22" height="22"/>
+  </g>
+  <!-- conducta principala -->
+  <g fill="none" stroke="#c8231c" stroke-linecap="round">
+    <path d="M40 730V500H880" stroke-width="9"/>
+    <path d="M160 500V130M300 500V130M440 500V130M580 500V130M720 500V130M860 500V130" stroke-width="5"/>
+    <path d="M160 500V690M300 500V690M440 500V690M580 500V690M720 500V690M860 500V690" stroke-width="5"/>
+  </g>
+  <!-- capete sprinkler -->
+  <g fill="#ffffff" stroke="#c8231c" stroke-width="3">
+    <g id="row">
+      <circle cx="160" cy="150" r="10"/><circle cx="300" cy="150" r="10"/><circle cx="440" cy="150" r="10"/><circle cx="580" cy="150" r="10"/><circle cx="720" cy="150" r="10"/><circle cx="860" cy="150" r="10"/>
+    </g>
+    <use href="#row" y="130"/>
+    <use href="#row" y="260"/>
+    <use href="#row" y="420"/>
+    <use href="#row" y="530"/>
+  </g>
+  <!-- hidrant -->
+  <g>
+    <rect x="502" y="600" width="44" height="60" fill="#ffffff" stroke="#c8231c" stroke-width="4"/>
+    <text x="510" y="638" font-size="20" font-weight="700" fill="#c8231c">H</text>
+  </g>
+  <!-- cote -->
+  <g stroke="#6b6960" stroke-width="1.5" fill="none">
+    <path d="M160 100H300M160 94V106M300 94V106"/>
+  </g>
+  <text x="200" y="92" font-size="14" fill="#6b6960">distanță</text>
+  <text x="40" y="760" font-size="14" fill="#3b3a36">de la stația de pompare</text>
+  <!-- legenda -->
+  <g>
+    <rect x="930" y="110" width="230" height="220" fill="#ffffff" stroke="#3b3a36" stroke-width="2"/>
+    <text x="948" y="142" font-size="18" font-weight="700" fill="#3b3a36">LEGENDĂ</text>
+    <path d="M948 178H1000" stroke="#c8231c" stroke-width="9"/>
+    <text x="1012" y="184" font-size="15" fill="#3b3a36">conductă principală</text>
+    <path d="M948 218H1000" stroke="#c8231c" stroke-width="5"/>
+    <text x="1012" y="224" font-size="15" fill="#3b3a36">ramificație</text>
+    <circle cx="974" cy="256" r="10" fill="#ffffff" stroke="#c8231c" stroke-width="3"/>
+    <text x="1012" y="262" font-size="15" fill="#3b3a36">cap sprinkler</text>
+    <rect x="962" y="282" width="24" height="30" fill="#ffffff" stroke="#c8231c" stroke-width="3"/>
+    <text x="1012" y="302" font-size="15" fill="#3b3a36">hidrant interior</text>
+  </g>
+  <g font-size="14" fill="#6b6960">
+    <text x="930" y="720">NOD BIM · plan sintetic</text>
+    <text x="930" y="742">scenariu fictiv, nu e dimensionare</text>
+  </g>
+</svg>

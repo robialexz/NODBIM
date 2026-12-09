@@ -17,9 +17,8 @@ describe("site-config", () => {
       ["/autocad-dwg", "Redesenare / PDF în DWG", "am un plan de desenat în AutoCAD"],
       ["/pdf-in-dwg", "Redesenare / PDF în DWG", "am un plan PDF de redesenat în DWG"],
       ["/en/autocad-drafting", "AutoCAD / PDF to DWG", "AutoCAD drafting / PDF to DWG"],
-      ["/revit-mep", "Modelare Revit MEP", "modelare Revit MEP"],
-      ["/", "Modelare Revit MEP", "modelare Revit MEP"],
-      ["/cursuri-revit", "Cursuri Revit și Dynamo", "cursurile Revit și automatizările Dynamo"],
+      ["/revit-mep", "Modelare 3D instalații în Revit", "modelare 3D în Revit pentru instalații"],
+      ["/", "Modelare 3D instalații în Revit", "modelare 3D în Revit pentru instalații"],
       ["/en/revit-mep-outsourcing", "Revit MEP modelling", "Revit MEP modelling"],
     ] as const) {
       const context = quoteContextForPath(path);
@@ -28,7 +27,7 @@ describe("site-config", () => {
       expect(quoteContextForPath(`${path}/`)).toEqual(context);
     }
     expect(quoteContextForPath("/revit-mep")?.whatsappMessage).toBe(
-      "Salut! Am găsit NOD BIM pe site și am nevoie de planșe de instalații sau modelare Revit MEP. Pot să îți trimit fișierele pentru o ofertă?",
+      "Salut! Am găsit NOD BIM pe site și am nevoie de modelare 3D în Revit pentru instalații. Pot să îți trimit fișierele pentru o ofertă?",
     );
     expect(quoteContextForPath("/en/autocad-drafting")?.whatsappMessage).toStartWith(
       "Hello, I found NOD BIM online and need ",
@@ -36,9 +35,16 @@ describe("site-config", () => {
     expect(quoteContextForPath("/en/revit-mep-outsourcing")?.whatsappMessage).toStartWith(
       "Hello, I found NOD BIM online and need ",
     );
-    expect(quoteContextForPath("/cursuri-revit")?.whatsappMessage).not.toContain("ofertă");
-    expect(quoteContextForPath("/modelare-revit")?.projectType).toBe("Modelare Revit MEP");
-    for (const path of ["/hvac", "/instalatii-termice", "/instalatii-electrice"]) {
+    for (const path of ["/cursuri-revit", "/modelare-revit", "/magazin"]) {
+      expect(quoteContextForPath(path)).toBeUndefined();
+    }
+    for (const path of [
+      "/hvac",
+      "/instalatii-termice",
+      "/instalatii-sanitare",
+      "/instalatii-electrice",
+      "/instalatii-stingere-incendiu",
+    ]) {
       expect(quoteContextForPath(path)?.projectType).toBe("Planșe de instalații");
     }
     expect(quoteContextForPath("/contact")).toBeUndefined();

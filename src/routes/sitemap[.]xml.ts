@@ -18,14 +18,19 @@ interface SitemapEntry {
 const LAST_MODIFIED = "2026-10-07";
 
 const entries: SitemapEntry[] = [
-  { path: "/", lastmod: "2026-11-23", changefreq: "weekly", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-09", changefreq: "weekly", priority: "1.0" },
   { path: "/en", lastmod: "2026-11-29", changefreq: "weekly", priority: "1.0" },
-  { path: "/revit-mep", lastmod: "2026-11-22", changefreq: "monthly", priority: "0.9" },
-  { path: "/cursuri-revit", lastmod: "2026-10-26", changefreq: "monthly", priority: "0.8" },
-  { path: "/modelare-revit", lastmod: LAST_MODIFIED, changefreq: "monthly", priority: "0.8" },
-  { path: "/hvac", lastmod: "2026-10-12", changefreq: "monthly", priority: "0.8" },
-  { path: "/instalatii-termice", lastmod: "2026-11-03", changefreq: "monthly", priority: "0.8" },
-  { path: "/instalatii-electrice", lastmod: LAST_MODIFIED, changefreq: "monthly", priority: "0.8" },
+  { path: "/revit-mep", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.9" },
+  { path: "/hvac", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
+  { path: "/instalatii-termice", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
+  { path: "/instalatii-sanitare", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
+  { path: "/instalatii-electrice", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
+  {
+    path: "/instalatii-stingere-incendiu",
+    lastmod: "2026-12-09",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
   { path: "/autocad-dwg", lastmod: "2026-11-22", changefreq: "monthly", priority: "0.7" },
   { path: "/pdf-in-dwg", lastmod: "2026-11-21", changefreq: "monthly", priority: "0.7" },
   {
@@ -38,7 +43,6 @@ const entries: SitemapEntry[] = [
   { path: "/en/about", lastmod: "2026-11-17", changefreq: "monthly", priority: "0.6" },
   { path: "/en/portfolio", lastmod: "2026-11-24", changefreq: "monthly", priority: "0.7" },
   { path: "/portofoliu", lastmod: "2026-11-23", changefreq: "monthly", priority: "0.8" },
-  { path: "/magazin", lastmod: "2026-10-08", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", lastmod: "2026-11-25", changefreq: "weekly", priority: "0.8" },
   { path: "/en/blog", lastmod: "2026-11-25", changefreq: "weekly", priority: "0.8" },
   ...articles
@@ -56,7 +60,7 @@ const entries: SitemapEntry[] = [
     priority: "0.6",
   })),
   { path: "/despre", lastmod: "2026-11-22", changefreq: "monthly", priority: "0.6" },
-  { path: "/contact", lastmod: LAST_MODIFIED, changefreq: "monthly", priority: "0.8" },
+  { path: "/contact", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
   { path: "/informatii-legale", lastmod: LAST_MODIFIED, changefreq: "yearly", priority: "0.3" },
   {
     path: "/politica-de-confidentialitate",

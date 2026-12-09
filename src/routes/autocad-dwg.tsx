@@ -100,7 +100,7 @@ export const Route = createFileRoute("/autocad-dwg")({
           "Pentru proiecte cu multe vederi și modificări, modelul reduce erorile între planșe. Pentru o planșă izolată, AutoCAD e adesea soluția potrivită.",
         ],
       ]}
-      related={["/pdf-in-dwg", "/revit-mep", "/modelare-revit"]}
+      related={["/pdf-in-dwg", "/revit-mep", "/instalatii-sanitare"]}
     />
   ),
 });

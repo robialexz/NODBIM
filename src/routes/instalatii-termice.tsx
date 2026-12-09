@@ -4,9 +4,9 @@ import { canonicalUrl } from "@/lib/site-config";
 import projTermice from "@/assets/proj-termice.webp";
 import projSheet from "@/assets/proj-sheet.webp";
 
-const title = "Planșe instalații termice în Revit și AutoCAD · NOD BIM";
+const title = "Modelare 3D instalații termice în Revit · planșe · NOD BIM";
 const description =
-  "Desenez planșe de instalații termice în Revit și AutoCAD, pe proiectul tău: trasee, radiatoare, centrală. Ofertă de regulă în 1–2 zile lucrătoare.";
+  "Modelez în 3D, în Revit, instalații termice: centrale, distribuitoare, conducte, radiatoare, încălzire în pardoseală. Planșe din model. Ofertă în 1–2 zile.";
 const url = canonicalUrl("/instalatii-termice");
 
 export const Route = createFileRoute("/instalatii-termice")({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/instalatii-termice")({
   component: () => (
     <ServicePage
       label="Instalații termice"
-      h1="Modelare Revit și planșe pentru instalații termice"
+      h1="Modelare 3D în Revit pentru instalații termice"
       intro="Desenez și modelez după proiectul tău; nu fac proiect autorizat sau semnat. Trasee, echipamente și planșe pentru instalații de încălzire, în Revit și AutoCAD."
       sections={[
         {
@@ -102,7 +102,7 @@ export const Route = createFileRoute("/instalatii-termice")({
           "Da, atunci când informațiile de proiect permit realizarea ei corectă.",
         ],
       ]}
-      related={["/revit-mep", "/hvac", "/autocad-dwg"]}
+      related={["/revit-mep", "/instalatii-sanitare", "/hvac"]}
       note={
         "Serviciul principal constă în modelare și desenare tehnică pe baza soluției și " +
         "informațiilor de proiect furnizate. Calculul hidraulic preliminar din caseta de mai sus " +

@@ -26,28 +26,24 @@ import { trackConversion } from "@/lib/analytics";
 
 export type ServicePath =
   | "/revit-mep"
-  | "/modelare-revit"
   | "/hvac"
   | "/instalatii-termice"
+  | "/instalatii-sanitare"
   | "/instalatii-electrice"
+  | "/instalatii-stingere-incendiu"
   | "/autocad-dwg"
   | "/pdf-in-dwg";
 
 const serviceLinks: { to: ServicePath; label: string; blurb: string }[] = [
   {
     to: "/revit-mep",
-    label: "Modelare Revit MEP pentru birouri de proiectare",
-    blurb: "Model și planșe HVAC, termice și electrice pe tema biroului tău.",
-  },
-  {
-    to: "/modelare-revit",
-    label: "Modelare Revit & desenare planșe",
-    blurb: "Modelare 3D și documentație Revit, de la schiță la planșe.",
+    label: "Modelare 3D în Revit pentru orice instalație",
+    blurb: "Toate disciplinele în același model, cu planșe scoase din model.",
   },
   {
     to: "/hvac",
-    label: "Instalații HVAC — ventilare și climatizare",
-    blurb: "Tubulaturi, echipamente, grile, anemostate, scheme.",
+    label: "Ventilare și climatizare",
+    blurb: "Tubulaturi, CTA, grile, anemostate, desfumare, scheme.",
   },
   {
     to: "/instalatii-termice",
@@ -55,9 +51,19 @@ const serviceLinks: { to: ServicePath; label: string; blurb: string }[] = [
     blurb: "Conducte, radiatoare, centrale, distribuitoare, pardoseală.",
   },
   {
+    to: "/instalatii-sanitare",
+    label: "Instalații sanitare și canalizare",
+    blurb: "Apă rece, apă caldă, recirculare, canalizare menajeră și pluvială.",
+  },
+  {
     to: "/instalatii-electrice",
-    label: "Instalații electrice — desenare tehnică",
-    blurb: "Iluminat, prize, circuite, trasee, tablouri, legende.",
+    label: "Instalații electrice și curenți slabi",
+    blurb: "Iluminat, prize, jgheaburi de cabluri, tablouri, legende.",
+  },
+  {
+    to: "/instalatii-stingere-incendiu",
+    label: "Instalații de stingere a incendiilor",
+    blurb: "Sprinklere, hidranți interiori și exteriori, stații de pompare.",
   },
   {
     to: "/autocad-dwg",

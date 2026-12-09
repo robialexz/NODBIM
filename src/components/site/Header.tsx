@@ -21,27 +21,37 @@ const copy = {
     services: "Servicii",
     serviceCategories: [
       {
-        title: "Revit MEP & Instalații",
+        title: "Modelare 3D în Revit",
         items: [
           {
-            label: "Modelare Revit MEP",
-            description: "Model 3D și planșe pentru birouri de proiectare",
+            label: "Toate instalațiile în 3D",
+            description: "Model Revit și planșe pentru orice disciplină",
             href: "/revit-mep",
           },
           {
-            label: "Instalații HVAC",
-            description: "Planșe și tubulaturi de ventilare/climatizare",
+            label: "Ventilare și climatizare",
+            description: "Tubulaturi, CTA, grile, desfumare",
             href: "/hvac",
           },
           {
             label: "Instalații termice",
-            description: "Centrale, distribuitoare, conducte și radiatoare",
+            description: "Centrale, distribuitoare, conducte, pardoseală",
             href: "/instalatii-termice",
           },
           {
+            label: "Instalații sanitare",
+            description: "Apă rece, apă caldă, canalizare, pluviale",
+            href: "/instalatii-sanitare",
+          },
+          {
             label: "Instalații electrice",
-            description: "Circuite, tablouri, iluminat și prize",
+            description: "Iluminat, prize, jgheaburi, tablouri, curenți slabi",
             href: "/instalatii-electrice",
+          },
+          {
+            label: "Stingere incendiu",
+            description: "Sprinklere, hidranți, stații de pompare",
+            href: "/instalatii-stingere-incendiu",
           },
         ],
       },
@@ -60,27 +70,11 @@ const copy = {
           },
         ],
       },
-      {
-        title: "Cursuri & Automatizări",
-        items: [
-          {
-            label: "Cursuri Revit de la zero",
-            description: "Sesiuni live pentru începători, până la planșă",
-            href: "/cursuri-revit",
-          },
-          {
-            label: "Automatizări Dynamo",
-            description: "Fluxuri repetitive automatizate la cerere",
-            href: "/cursuri-revit#automatizari-dynamo",
-          },
-        ],
-      },
     ] as ServiceCategory[],
     links: [
       { label: "Exemple", href: "/portofoliu" },
       { label: "Ghiduri", href: "/blog" },
       { label: "Prețuri", href: "/#preturi" },
-      { label: "Cursuri Revit", href: "/cursuri-revit" },
       { label: "Despre", href: "/despre" },
     ],
     cta: "Cere ofertă",
@@ -218,10 +212,10 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
             className="ml-auto hidden items-center gap-7 text-[0.95rem] xl:flex"
             aria-label={t.mainNav}
           >
-            {t.serviceCategories.length >= 3 &&
+            {t.serviceCategories.length >= 2 &&
               (() => {
-                const [mepCategory, cadCategory, trainingCategory] = t.serviceCategories;
-                if (!mepCategory || !cadCategory || !trainingCategory) return null;
+                const [mepCategory, cadCategory] = t.serviceCategories;
+                if (!mepCategory || !cadCategory) return null;
 
                 return (
                   <details
@@ -254,7 +248,7 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
                     </summary>
                     <div className="absolute left-[-2rem] top-[calc(100%+0.9rem)] w-[36rem] border border-border-strong bg-card p-4 shadow-xl">
                       <div className="grid grid-cols-2 gap-4">
-                        {/* Coloana 1: Revit MEP & Instalații */}
+                        {/* Coloana 1: modelare 3D pe discipline */}
                         <div>
                           <p className="tech-label px-3 py-1 text-xs uppercase tracking-wider text-primary">
                             {mepCategory.title}
@@ -277,7 +271,7 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
                           </ul>
                         </div>
 
-                        {/* Coloana 2: AutoCAD & Planșe + Cursuri & Automatizări */}
+                        {/* Coloana 2: AutoCAD & Planșe */}
                         <div className="flex flex-col justify-between">
                           <div>
                             <p className="tech-label px-3 py-1 text-xs uppercase tracking-wider text-primary">
@@ -296,41 +290,6 @@ export function Header({ ctaHref }: { ctaHref?: string }) {
                                       {s.description}
                                     </small>
                                   </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="mt-3 border-t border-border pt-3">
-                            <p className="tech-label px-3 py-1 text-xs uppercase tracking-wider text-primary">
-                              {trainingCategory.title}
-                            </p>
-                            <ul className="mt-1 space-y-0.5">
-                              {trainingCategory.items.map((s) => (
-                                <li key={s.href}>
-                                  {s.href.includes("#") ? (
-                                    <a
-                                      href={s.href}
-                                      onClick={closeAll}
-                                      className="grid gap-0.5 px-3 py-2 transition-colors hover:bg-background"
-                                    >
-                                      <span className="text-sm font-medium">{s.label}</span>
-                                      <small className="text-[0.78rem] text-muted-foreground">
-                                        {s.description}
-                                      </small>
-                                    </a>
-                                  ) : (
-                                    <Link
-                                      to={s.href}
-                                      onClick={closeAll}
-                                      className="grid gap-0.5 px-3 py-2 transition-colors hover:bg-background"
-                                    >
-                                      <span className="text-sm font-medium">{s.label}</span>
-                                      <small className="text-[0.78rem] text-muted-foreground">
-                                        {s.description}
-                                      </small>
-                                    </Link>
-                                  )}
                                 </li>
                               ))}
                             </ul>

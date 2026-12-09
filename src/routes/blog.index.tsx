@@ -8,9 +8,9 @@ import { canonicalUrl } from "@/lib/site-config";
 import { articles } from "@/lib/blog";
 import { hreflangLinks } from "@/lib/i18n";
 
-const title = "Ghiduri Revit MEP, AutoCAD și mentenanță · NOD BIM";
+const title = "Ghiduri pentru modelarea instalațiilor în Revit · NOD BIM";
 const description =
-  "Ghiduri practice pentru documentație Revit MEP, corecturi AutoCAD, PDF în DWG și organizarea mentenanței. Checklisturi, limite și surse tehnice.";
+  "Ghiduri practice pentru modelarea 3D a instalațiilor în Revit, planșe, corecturi AutoCAD și PDF în DWG. Checklisturi, limite și surse tehnice.";
 const url = canonicalUrl("/blog");
 
 export const Route = createFileRoute("/blog/")({
@@ -49,7 +49,7 @@ function BlogIndex() {
             <div>
               <p className="tech-label text-primary">Jurnal tehnic · Inginerie aplicată</p>
               <h1 className="display-xl mt-6 max-w-4xl text-[2.8rem] sm:text-6xl lg:text-7xl">
-                Ghiduri pentru documentație și mentenanță
+                Ghiduri pentru modelare și documentație
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80">
                 Ce pregătești pentru o lucrare Revit MEP sau AutoCAD, ce verifici înainte de predare

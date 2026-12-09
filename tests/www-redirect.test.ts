@@ -104,6 +104,15 @@ describe("redirect permanent pentru căi", () => {
     expect(redirectPathUrl("https://nodbim.com/referinte/")).toBe("https://nodbim.com/portofoliu");
   });
 
+  test("paginile eliminate duc la modelarea 3D a instalațiilor", () => {
+    for (const path of ["/magazin", "/recomandari", "/cursuri-revit", "/modelare-revit"]) {
+      expect(redirectPathUrl(`https://nodbim.com${path}`)).toBe("https://nodbim.com/revit-mep");
+    }
+    expect(redirectPathUrl("https://nodbim.com/blog/mentenanta-hvac-excel-sau-cmms")).toBe(
+      "https://nodbim.com/blog",
+    );
+  });
+
   test("căile canonice nu sunt redirecționate", () => {
     expect(redirectPathUrl("https://nodbim.com/")).toBeUndefined();
     expect(redirectPathUrl("https://nodbim.com/revit-mep")).toBeUndefined();

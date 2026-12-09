@@ -102,8 +102,9 @@ function RevitMepOutsourcing() {
                 </p>
               </div>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#b6c6db]">
-                HVAC, heating and electrical. Remote collaboration in English, with an NDA available
-                before you share files.
+                Any building services discipline: HVAC, heating, plumbing and drainage, electrical,
+                sprinklers and gas. Remote collaboration in English, with an NDA available before
+                you share files.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#estimate" className="btn btn-primary">

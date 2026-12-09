@@ -9,7 +9,6 @@ import { enAbout, enDrafting, enOutsourcing } from "./en-content";
 import { faq, process, serviceHref, services } from "./home-content";
 import { enHomePath, enRootPath, type Locale } from "./i18n";
 import { estimateLabel, jobRates, packagePrice } from "./pricing";
-import { freeMaintAcademyAffiliateUrl, freeMaintAffiliateUrl, products } from "./products";
 import { site } from "./site-config";
 
 const base = () => site.siteUrl;
@@ -24,18 +23,16 @@ const staticPaths = new Set([
   "/en/privacy",
   "/en/cookies",
   "/contact",
-  "/magazin",
-  "/cursuri-revit",
-  "/recomandari",
   "/portofoliu",
   "/en/portfolio",
   "/blog",
   "/en/blog",
   "/revit-mep",
-  "/modelare-revit",
   "/hvac",
   "/instalatii-termice",
+  "/instalatii-sanitare",
   "/instalatii-electrice",
+  "/instalatii-stingere-incendiu",
   "/autocad-dwg",
   "/pdf-in-dwg",
   "/en/revit-mep-outsourcing",
@@ -76,9 +73,6 @@ export function markdownResponseForPath(pathname: string): Response | null {
   if (clean === enRootPath) return simpleMdResponse(enHomeMarkdown());
   if (clean === "/despre") return simpleMdResponse(aboutMarkdown());
   if (clean === "/contact") return simpleMdResponse(contactMarkdown());
-  if (clean === "/magazin") return simpleMdResponse(shopMarkdown());
-  if (clean === "/cursuri-revit") return simpleMdResponse(trainingMarkdown());
-  if (clean === "/recomandari") return simpleMdResponse(recommendationsMarkdown());
   if (clean === "/portofoliu") return simpleMdResponse(portfolioMarkdown());
   if (clean === "/en/portfolio") return simpleMdResponse(englishPortfolioMarkdown());
   if (clean === "/blog") return simpleMdResponse(blogIndexMarkdown());
@@ -124,7 +118,7 @@ export function notFoundMarkdown(pathname: string, locale: Locale = "ro"): Respo
     [
       `# Pagina nu există (404)`,
       ``,
-      `> NOD BIM — desenare tehnică în AutoCAD și Revit: PDF în DWG, planșe de instalații și documentație tehnică.`,
+      `> NOD BIM — modelare 3D în Revit pentru orice tip de instalație, plus desenare AutoCAD și PDF în DWG.`,
       ``,
       `${pathname ? `Cererea pentru \`${pathname}\` nu corespunde niciunei pagini.` : "Pagina cerută nu există."}`,
       ``,
@@ -135,8 +129,6 @@ export function notFoundMarkdown(pathname: string, locale: Locale = "ro"): Respo
       `- [Servicii](${base()}/revit-mep)`,
       `- [PDF în DWG](${base()}/pdf-in-dwg)`,
       `- [Exemple](${base()}/portofoliu)`,
-      `- [Magazin](${base()}/magazin)`,
-      `- [Recomandări](${base()}/recomandari)`,
       `- [Jurnal tehnic](${base()}/blog)`,
       `- [Contact](${base()}/contact)`,
       ``,
@@ -164,17 +156,18 @@ function homeMarkdown(): string {
   return [
     `# ${site.businessName}`,
     ``,
-    `> Modelare Revit MEP și planșe de instalații pentru birouri de proiectare și contractori HVAC, pe baza soluției aprobate și a standardelor echipei. Livrare RVT, DWG și PDF. Planșe complete ${estimateLabel("instalatii", 1)}; oferta finală se comunică în scris.`,
+    `> Modelare 3D în Revit pentru orice tip de instalație — ventilare și climatizare, încălzire, sanitare și canalizare, electrice și curenți slabi, stingere incendiu, gaze — pentru birouri de proiectare, antreprenori și instalatori. Lucrez pe soluția tehnică primită și livrez RVT, DWG, PDF sau IFC. Planșe complete ${estimateLabel("instalatii", 1)}; oferta finală se comunică în scris.`,
     ``,
     `## Servicii`,
     ``,
-    `- [Desenare AutoCAD](${base()}/autocad-dwg): redesenare planuri din PDF, scanare sau schiță, conversie PDF în DWG, corecturi, pregătire pentru tipărit`,
+    `- [Modelare 3D instalații în Revit](${base()}/revit-mep): toate disciplinele în același model, planșe din model, export RVT/DWG/PDF/IFC`,
+    `- [Ventilare și climatizare](${base()}/hvac): tubulaturi, CTA, grile, anemostate, desfumare, scheme`,
+    `- [Instalații termice](${base()}/instalatii-termice): conducte, radiatoare, centrale, distribuitoare, pardoseală`,
+    `- [Instalații sanitare](${base()}/instalatii-sanitare): apă rece, apă caldă, recirculare, canalizare menajeră și pluvială`,
+    `- [Instalații electrice](${base()}/instalatii-electrice): iluminat, prize, jgheaburi de cabluri, tablouri, curenți slabi`,
+    `- [Stingere incendiu](${base()}/instalatii-stingere-incendiu): sprinklere, hidranți interiori și exteriori, stații de pompare`,
+    `- [Desenare AutoCAD](${base()}/autocad-dwg): redesenare planuri din PDF, scanare sau schiță, corecturi, pregătire pentru tipărit`,
     `- [PDF în DWG](${base()}/pdf-in-dwg): plan în PDF sau scanat, redesenat manual în AutoCAD, la scară`,
-    `- [Revit MEP și instalații](${base()}/revit-mep): modelare și planșe de instalații pe tema biroului, export RVT/DWG/PDF`,
-    `- [Instalații HVAC](${base()}/hvac): tubulaturi, echipamente, grile, anemostate, scheme`,
-    `- [Instalații termice](${base()}/instalatii-termice): conducte, radiatoare, centrale, distribuitoare`,
-    `- [Instalații electrice](${base()}/instalatii-electrice): iluminat, prize, circuite, trasee, tablouri`,
-    `- [Corectare & completare](${base()}/modelare-revit): preluare RVT/DWG existent, implementarea observațiilor`,
     ``,
     `## Mostră HVAC și verificarea predării`,
     ``,
@@ -268,113 +261,6 @@ function contactMarkdown(): string {
   ].join("\n");
 }
 
-function trainingMarkdown(): string {
-  return [
-    "# Cursuri Revit de la zero și automatizări Dynamo — " + site.businessName,
-    "",
-    "> Cursuri live de Revit pentru începători, aprofundare Revit MEP pentru HVAC și instalații termice, plus automatizări Dynamo definite după fluxul de lucru.",
-    "",
-    "## Revit de la zero",
-    "",
-    "Înveți interfața și organizarea proiectului, niveluri și vederi, modelare de bază, adnotări și pregătirea planșelor. Lucrăm pe un proiect demonstrativ, cu explicații pas cu pas.",
-    "",
-    "## Aprofundare Revit MEP",
-    "",
-    "Pentru cei care cunosc deja bazele Revit: legarea modelului de arhitectură, sisteme, conducte și echipamente HVAC/termice, vederi, liste și documentație. Tema se adaptează nivelului și obiectivului cursantului.",
-    "",
-    "## Automatizări Dynamo",
-    "",
-    "Poți învăța Dynamo sau poți defini o automatizare pentru o sarcină repetitivă în Revit. Începem cu fluxul concret, stabilim intrările și rezultatul, apoi construim și verificăm graful pe un fișier de test.",
-    "",
-    "## Format și înscriere",
-    "",
-    "Sesiunile sunt live. Nivelul, durata, formatul și prețul se confirmă înainte de înscriere, după clarificarea obiectivelor.",
-    "",
-    "Instruirea acoperă folosirea Revit și Dynamo. Nu înlocuiește proiectarea de specialitate, calculele, verificarea sau semnarea documentației.",
-    "",
-    "- [Cere detalii despre cursuri](" + base() + "/contact)",
-    "- [Cursuri Revit și Dynamo](" + base() + "/cursuri-revit)",
-    "",
-  ].join("\n");
-}
-
-function shopMarkdown(): string {
-  return [
-    `# Magazin — ${site.businessName}`,
-    ``,
-    `> Resurse BIM și servicii la comandă pentru birouri din România: audituri RVT/DWG, kituri Revit MEP, automatizări Dynamo/pyRevit, capacitate externă și modele didactice MEP. Comenzile NOD BIM se confirmă pe WhatsApp.`,
-    ``,
-    `## Pentru birouri de proiectare`,
-    ``,
-    ...products
-      .slice(0, 3)
-      .map(
-        (p) =>
-          `- **${p.name}** — ${p.price} (${p.availability}). Pentru ${p.audience}. Compatibilitate: ${p.compatibility}. Livrabile: ${p.deliverables.join("; ")}.`,
-      ),
-    ``,
-    `## Servicii și modele la comandă`,
-    ``,
-    ...products
-      .slice(3)
-      .map(
-        (p) =>
-          `- **${p.name}** — ${p.price} (${p.availability}). Pentru ${p.audience}. Compatibilitate: ${p.compatibility}. Livrabile: ${p.deliverables.join("; ")}.`,
-      ),
-    ``,
-    `## Recomandări partenere`,
-    ``,
-    `- [Software și produse recomandate](${base()}/recomandari): produse oferite direct de parteneri, cu relațiile afiliate marcate transparent.`,
-    ``,
-    `## Comandă`,
-    ``,
-    `Comanda se confirmă pe WhatsApp înainte de plată. Pachetele digitale se livrează online; modelele fizice se expediază prin curier în România.`,
-    ``,
-  ].join("\n");
-}
-
-function recommendationsMarkdown(): string {
-  return [
-    `# Recomandări de software și produse — ${site.businessName}`,
-    ``,
-    `> Recomandări de la furnizori parteneri. NOD BIM poate primi comision prin linkurile marcate ca afiliate; furnizorul gestionează contractul, plata, produsul și suportul.`,
-    ``,
-    `## FreeMaint CMMS`,
-    ``,
-    `Software CMMS pentru evidența activelor, ordine de lucru și mentenanță preventivă. Este oferit și facturat de FreeMaint; nu este un serviciu sau produs propriu NOD BIM.`,
-    ``,
-    `- Core: 0 USD; include active, ordine de lucru și mentenanță preventivă.`,
-    `- Planurile plătite încep de la 29 USD/lună per companie; taxele și funcțiile se verifică la furnizor.`,
-    `- Exporturile PDF/Excel cer Starter. Testează exportul exact de care ai nevoie înainte de migrarea datelor.`,
-    `- FreeMaint declară o reducere de 10% pentru clienții care folosesc linkul și un comision recurent de 25% din plățile eligibile pentru NOD BIM.`,
-    ``,
-    `[Vezi planurile FreeMaint prin linkul afiliat](${freeMaintAffiliateUrl})`,
-    ``,
-    `## Curs gratuit de implementare CMMS`,
-    ``,
-    `FreeMaint Academy oferă un curs pentru începători cu 10 lecții și aproximativ 90 de minute de conținut. Lecțiile se citesc fără cont; un cont gratuit este necesar pentru examenul final și certificatul gratuit. Furnizorul precizează că metoda se aplică oricărui CMMS și că FreeMaint apare doar ca exemplu în unele lecții.`,
-    ``,
-    `[Deschide cursul FreeMaint Academy prin linkul afiliat](${freeMaintAcademyAffiliateUrl})`,
-    ``,
-    `Linkul este afiliat; NOD BIM poate primi comision numai din plăți eligibile raportate de furnizor. Lecțiile și contul de bază sunt gratuite.`,
-    ``,
-    `## Ai nevoie de un CMMS?`,
-    ``,
-    `Un tabel poate fi suficient pentru un registru simplu. Dacă intervențiile au mai mulți responsabili, scadențe și istoric greu de urmărit, compară un CMMS cu fluxul actual înainte să alegi un abonament.`,
-    ``,
-    `[Ghid: Excel sau CMMS pentru mentenanța HVAC?](${base()}/blog/mentenanta-hvac-excel-sau-cmms)`,
-    ``,
-    `Consultă și [termenii programului de afiliere](https://freemaint.com/affiliates/kit) și [pagina oficială de prețuri](https://freemaint.com/pricing). Informațiile despre preț și funcții pot fi actualizate de furnizor.`,
-    ``,
-    `În prezent, FreeMaint este singura recomandare afiliată publicată. Alte produse vor fi adăugate după verificarea furnizorului, a condițiilor comerciale și a livrării.`,
-    ``,
-    `## Oferte proprii NOD BIM`,
-    ``,
-    `Pentru audituri RVT/DWG, kituri Revit MEP și servicii la comandă, vezi [Magazinul NOD BIM](${base()}/magazin).`,
-    ``,
-  ].join("\n");
-}
-
 function portfolioMarkdown(): string {
   return [
     `# Mostre de documentație — ${site.businessName}`,
@@ -440,12 +326,6 @@ function serviceMarkdown(service: (typeof services)[number]): string {
     ``,
     ...service.items.map((item) => `- ${item}`),
     ``,
-    ...(serviceHref[service.title] === "/hvac"
-      ? [
-          `Administrezi o clădire și urmărești reviziile HVAC? Citește [ghidul despre alegerea dintre Excel și CMMS](${base()}/blog/mentenanta-hvac-excel-sau-cmms) pentru registrul de echipamente și ordinele de lucru.`,
-          ``,
-        ]
-      : []),
     `---`,
     ``,
     `[Solicită o estimare](${base()}/#estimare) · [Toate serviciile](${base()}/) · [Contact](${base()}/contact)`,
@@ -557,7 +437,7 @@ function blogIndexMarkdown(): string {
   return [
     `# Jurnal tehnic — ${site.businessName}`,
     ``,
-    `> Ghiduri practice pentru documentație Revit MEP, corecturi AutoCAD, PDF în DWG și organizarea mentenanței. Checklisturi, limite și surse tehnice.`,
+    `> Ghiduri practice pentru modelarea 3D a instalațiilor în Revit, planșe, corecturi AutoCAD și PDF în DWG. Checklisturi, limite și surse tehnice.`,
     ``,
     ...articles.map((a) => `- [${a.title}](${base()}/blog/${a.slug}): ${a.description}`),
     ``,
@@ -643,53 +523,45 @@ function notFoundText(pathname: string): string {
 
 /** Ce pagini au variantă markdown — aceeași afirmație în llms.txt, agent.json și agent-instructions.txt. */
 const markdownClaim =
-  "Service, training, portfolio, shop, partner-recommendation, journal, about and contact pages are also available as Markdown at the same URL via `Accept: text/markdown` content negotiation. /modelare-revit and the legal pages are HTML only.";
+  "Service, portfolio, journal, about and contact pages are also available as Markdown at the same URL via `Accept: text/markdown` content negotiation. The legal pages are HTML only.";
 
 /** /llms.txt conform spec-ului llmstxt.org (H1, blockquote, detalii, secțiuni cu linkuri). */
 export function llmsTxt(): string {
   return [
     `# ${site.businessName}`,
     ``,
-    `> ${site.tagline}. Desenare tehnică în AutoCAD și Revit: planuri redesenate, PDF în DWG, modelare Revit MEP și planșe de instalații HVAC, termice și electrice. Oferte BIM, recomandări de produse partenere și jurnal tehnic pe aceeași platformă.`,
+    `> ${site.tagline}. Modelare 3D în Revit pentru orice tip de instalație (ventilare, termice, sanitare, electrice, stingere incendiu, gaze), planșe din model, plus desenare AutoCAD și PDF în DWG. Jurnal tehnic pe aceeași platformă.`,
     ``,
     `## When to use this`,
     ``,
-    `This site has two separate offers: B2B Revit MEP / BIM production outsourcing for MEP consultancies, engineering offices and design teams, and live Revit training with Dynamo automation. Engineering design, calculations, checking and sign-off stay with the client's engineers. Reach for it when a user needs:`,
+    `This site offers 3D Revit modelling for every building services discipline, for MEP consultancies, engineering offices, contractors and installers. Engineering design, calculations, checking and sign-off stay with the client's engineers. Reach for it when a user needs:`,
     ``,
-    `- **Revit MEP / BIM modelling** — HVAC, heating or electrical models built from the client's design: 3D model, views, sections, sheets, schedules`,
+    `- **3D Revit MEP / BIM modelling of any installation** — HVAC, heating, plumbing and drainage, electrical and low-voltage, fire protection (sprinklers, hydrants) and gas, built from the client's design: 3D model, views, sections, sheets, schedules`,
     `- **AutoCAD / DWG drafting** — PDF or scan to DWG redrafting, drawing cleanup to the client's CAD standards, markups and revisions`,
     `- **Estimates** — price and timeline for a defined scope; send the user to the estimate form or contact page`,
     `- **Domain knowledge** — pricing breakdowns, LOD levels, Revit vs AutoCAD, clash detection; answers are in the journal`,
-    `- **BIM resources** — RVT/DWG health checks, Revit MEP office kits, Dynamo/pyRevit automation packs, external capacity packages and MEP training models`,
     ``,
-    `- **Training** — live Revit classes from beginner level, Revit MEP workflows for HVAC/heating, or Dynamo automation for a repetitive task`,
-    ``,
-    `Do NOT use this site for: engineering design, calculations or sign-off (they stay with the client's engineer), plumbing/drainage (out of scope), or construction execution.`,
+    `Do NOT use this site for: engineering design, calculations or sign-off (they stay with the client's engineer), or construction execution.`,
     ``,
     markdownClaim,
     ``,
     `## Servicii`,
     ``,
-    `- [Revit MEP și instalații](${base()}/revit-mep): modelare și planșe de instalații pe tema biroului, export RVT/DWG/PDF`,
-    `- [Modelare Revit](${base()}/modelare-revit): model 3D, planuri, secțiuni și planșe organizate`,
+    `- [Modelare 3D instalații în Revit](${base()}/revit-mep): toate disciplinele de instalații în același model, planșe din model, export RVT/DWG/PDF/IFC`,
     `- [Revit MEP outsourcing (English)](${base()}${enHomePath}): ${enOutsourcing.description}`,
     `- [NOD BIM English homepage](${base()}${enRootPath}): Revit MEP and AutoCAD production support, starting rates and estimate form`,
     `- [AutoCAD drafting (English)](${base()}/en/autocad-drafting): ${enDrafting.description}`,
-    `- [Instalații HVAC](${base()}/hvac): tubulaturi, echipamente, grile, scheme`,
+    `- [Ventilare și climatizare](${base()}/hvac): tubulaturi, echipamente, grile, desfumare, scheme`,
     `- [Instalații termice](${base()}/instalatii-termice): conducte, radiatoare, centrale, distribuitoare`,
-    `- [Instalații electrice](${base()}/instalatii-electrice): iluminat, prize, circuite, tablouri`,
+    `- [Instalații sanitare](${base()}/instalatii-sanitare): alimentare cu apă, canalizare menajeră și pluvială`,
+    `- [Instalații electrice](${base()}/instalatii-electrice): iluminat, prize, jgheaburi, tablouri, curenți slabi`,
+    `- [Stingere incendiu](${base()}/instalatii-stingere-incendiu): sprinklere, hidranți, stații de pompare`,
     `- [Desenare AutoCAD](${base()}/autocad-dwg): curățare, layere, redesenare, pregătire print`,
     `- [PDF în DWG](${base()}/pdf-in-dwg): plan în PDF sau scanat, redesenat manual în AutoCAD, la scară`,
     ``,
-    `## Cursuri și automatizări`,
-    ``,
-    "- [Cursuri Revit și automatizări Dynamo](" +
-      base() +
-      "/cursuri-revit): cursuri live de la zero, aprofundare Revit MEP pentru HVAC/termice și automatizări Dynamo la cerere",
-    ``,
     `## Conținut`,
     ``,
-    `- [Jurnal tehnic](${base()}/blog): ghiduri pentru documentație Revit MEP, AutoCAD și organizarea mentenanței`,
+    `- [Jurnal tehnic](${base()}/blog): ghiduri pentru modelarea instalațiilor în Revit, documentație și AutoCAD`,
     ...articles.map((a) => `- [${a.title}](${base()}/blog/${a.slug})`),
     ``,
     `## English guides`,
@@ -701,14 +573,6 @@ export function llmsTxt(): string {
     ``,
     `- [Exemple](${base()}/portofoliu): exemple de modelare și documentație`,
     `- [English work samples](${base()}/en/portfolio): inspectable PDF, checklist and clearly labelled examples`,
-    ``,
-    `## Magazin`,
-    ``,
-    `- [Magazin](${base()}/magazin): audit RVT/DWG, kituri Revit MEP, automatizări Dynamo/pyRevit, capacitate externă și modele didactice NOD BIM`,
-    ``,
-    `## Recomandări de la parteneri`,
-    ``,
-    `- [Software și produse recomandate](${base()}/recomandari): FreeMaint CMMS, ofertă a furnizorului cu link afiliat declarat transparent`,
     ``,
     `## Despre`,
     ``,
@@ -732,26 +596,24 @@ export function agentInstructionsTxt(): string {
     ``,
     `## When to use this`,
     ``,
-    `This site offers B2B Revit MEP / BIM production outsourcing and a separate training line with live Revit courses and Dynamo automation. Engineering design, calculations, checking and sign-off stay with the client.`,
+    `This site offers 3D Revit modelling for every building services discipline and AutoCAD drafting. Engineering design, calculations, checking and sign-off stay with the client.`,
     ``,
     `Use it when the user asks about:`,
     ``,
-    `- Revit MEP or BIM modelling (HVAC, heating, electrical) — incl. 3D models, sections, sheets, RVT/DWG/PDF deliverables`,
+    `- 3D Revit MEP / BIM modelling of any installation (HVAC, heating, plumbing and drainage, electrical, fire protection, gas) — incl. 3D models, sections, sheets, RVT/DWG/PDF/IFC deliverables`,
     `- AutoCAD / DWG drafting: PDF or scan to DWG redrafting, cleanup to the client's CAD standards, markups and revisions`,
     `- Estimates for such work (price, deadline) — point the user to the form and contact page`,
     `- MEP knowledge: plan pricing, LOD, Revit vs AutoCAD workflows, clash detection (see journal)`,
     `- English Revit MEP guides: https://nodbim.com/en/blog`,
     `- English work samples and handover evidence: https://nodbim.com/en/portfolio`,
-    `- BIM resources, RVT/DWG audits, Revit office kits, Dynamo/pyRevit automation packs and MEP training models (see shop)`,
-    `- Live Revit courses from beginner level, Revit MEP training for HVAC/heating workflows, and Dynamo automation (see /cursuri-revit)`,
     ``,
-    `Do NOT use this site for: engineering design, calculations or sign-off (they stay with the client's engineer), plumbing/drainage, or construction site execution.`,
+    `Do NOT use this site for: engineering design, calculations or sign-off (they stay with the client's engineer), or construction site execution.`,
     ``,
     `## How to call`,
     ``,
     `- Estimate form: https://nodbim.com/#estimare — enter project scope, available file types and deadline. The form does not accept attachments; share files through the agreed channel after initial contact.`,
     `- Contact: https://nodbim.com/contact`,
-    "- Revit courses and Dynamo automation: https://nodbim.com/cursuri-revit",
+    "- 3D modelling of installations in Revit: https://nodbim.com/revit-mep",
     `- ${markdownClaim}`,
     ``,
     `## Sitemap`,
@@ -771,7 +633,7 @@ export function agentDescriptorJson(): string {
       name: site.businessName,
       url: `${site.siteUrl}/`,
       description:
-        "B2B Revit MEP / BIM production outsourcing, plus a separate line of live Revit training from beginner level, Revit MEP courses for HVAC/heating workflows and Dynamo automation. Engineering design, calculations and sign-off stay with the client.",
+        "3D Revit modelling for every building services discipline (HVAC, heating, plumbing and drainage, electrical, fire protection, gas) and AutoCAD drafting for design offices and contractors. Engineering design, calculations and sign-off stay with the client.",
       language: ["ro", "en"],
       capabilities: [
         {
@@ -792,7 +654,7 @@ export function agentDescriptorJson(): string {
         },
       ],
       resources: [
-        site.siteUrl + "/cursuri-revit",
+        `${site.siteUrl}/revit-mep`,
         `${site.siteUrl}/llms.txt`,
         `${site.siteUrl}/agent-instructions.txt`,
         `${site.siteUrl}/sitemap.xml`,
