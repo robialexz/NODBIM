@@ -268,10 +268,7 @@ describe("agent-content — negotiere markdown", () => {
 });
 
 test("ghidurile de preț nu contrazic tariful planșelor complete", () => {
-  for (const slug of [
-    "cat-costa-o-plansa-de-instalatii",
-    "cat-costa-modelarea-bim-pe-tip-de-cladire",
-  ]) {
+  for (const slug of ["cat-costa-o-plansa-de-instalatii"]) {
     const body = articleMarkdown(slug);
     expect(body).toContain("de la 400 RON");
     expect(body).not.toContain("de la 200 EUR");

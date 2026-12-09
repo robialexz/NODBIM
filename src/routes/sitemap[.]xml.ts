@@ -15,7 +15,6 @@ interface SitemapEntry {
  * Data ultimei modificări de conținut — actualizează manual când
  * modifici substanțial textele/paginile (Google o folosește la recrawl).
  */
-const LAST_MODIFIED = "2026-10-07";
 
 const entries: SitemapEntry[] = [
   { path: "/", lastmod: "2026-12-09", changefreq: "weekly", priority: "1.0" },
@@ -61,16 +60,6 @@ const entries: SitemapEntry[] = [
   })),
   { path: "/despre", lastmod: "2026-11-22", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
-  { path: "/informatii-legale", lastmod: LAST_MODIFIED, changefreq: "yearly", priority: "0.3" },
-  {
-    path: "/politica-de-confidentialitate",
-    changefreq: "yearly",
-    priority: "0.2",
-  },
-  { path: "/politica-cookies", changefreq: "yearly", priority: "0.2" },
-  { path: "/termeni-si-conditii", changefreq: "yearly", priority: "0.2" },
-  { path: "/en/privacy", changefreq: "yearly", priority: "0.2" },
-  { path: "/en/cookies", changefreq: "yearly", priority: "0.2" },
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

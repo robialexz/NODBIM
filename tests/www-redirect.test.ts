@@ -113,6 +113,18 @@ describe("redirect permanent pentru căi", () => {
     );
   });
 
+  test("articolele comasate duc la articolul sau serviciul cel mai apropiat", () => {
+    expect(
+      redirectPathUrl("https://nodbim.com/blog/cat-costa-modelarea-bim-pe-tip-de-cladire"),
+    ).toBe("https://nodbim.com/blog/cat-costa-o-plansa-de-instalatii");
+    expect(redirectPathUrl("https://nodbim.com/blog/xref-lipsa-autocad-preluare-dwg")).toBe(
+      "https://nodbim.com/autocad-dwg",
+    );
+    expect(
+      redirectPathUrl("https://nodbim.com/blog/revit-tubulatura-hvac-grinda-izolatie"),
+    ).toBeUndefined();
+  });
+
   test("căile canonice nu sunt redirecționate", () => {
     expect(redirectPathUrl("https://nodbim.com/")).toBeUndefined();
     expect(redirectPathUrl("https://nodbim.com/revit-mep")).toBeUndefined();

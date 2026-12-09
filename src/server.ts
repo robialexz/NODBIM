@@ -134,6 +134,56 @@ const removedPaths: Record<string, string> = {
   "/recomandari": "/revit-mep",
   "/cursuri-revit": "/revit-mep",
   "/blog/mentenanta-hvac-excel-sau-cmms": "/blog",
+  "/blog/grosimi-linii-autocad-pdf-ctb-stb": "/autocad-dwg",
+  "/blog/autocad-2027-1-pdfimport-pdfattach-probleme": "/pdf-in-dwg",
+  "/blog/comparatie-revizii-dwg-autocad": "/autocad-dwg",
+  "/blog/scara-viewporturilor-autocad-dwg-pdf": "/autocad-dwg",
+  "/blog/corectare-atribute-blocuri-autocad-dwg": "/autocad-dwg",
+  "/blog/xref-lipsa-autocad-preluare-dwg": "/autocad-dwg",
+  "/blog/corecturi-dwg-pdf-redline-layout-predare": "/autocad-dwg",
+  "/blog/export-revit-dwg-standard-birou": "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/izolatia-tubulaturii-hvac-revit-mep": "/blog/revit-tubulatura-hvac-grinda-izolatie",
+  "/blog/verificare-sisteme-tubulatura-revit-mep": "/blog/revit-tubulatura-hvac-grinda-izolatie",
+  "/blog/tubulatura-hvac-revit-mep-vizibilitate-plan":
+    "/blog/revit-tubulatura-hvac-grinda-izolatie",
+  "/blog/revit-mep-cote-conducte-nivel-offset-panta":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/simboluri-etichete-revit-mep-scara-planse":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/etichete-revit-mep-parametri-model-planse":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/revizii-revit-numere-planse": "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/revizii-revit-mep-observatii-predare-rvt-dwg-pdf":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/liste-cantitati-revit-mep-campuri-filtre-verificare":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/proprietati-revit-mep-blocate-view-template":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/afisare-link-revit-mep-planse": "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/dwg-legat-revit-mep-vizibilitate-straturi":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/faze-modele-revit-legate-mapare-planse-mep":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/predare-revit-mep-ifc-setari-export": "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/revit-2026-5-1-net10-checklist-addin-mep":
+    "/blog/revit-mep-model-planse-pdf-dwg-livrabile",
+  "/blog/model-ifc-revit-mep-referinta-inainte-de-modelare":
+    "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/etaje-tip-revit-mep-modelare-repetitiva": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/revit-2027-3-autodesk-assistant-dynamo": "/blog",
+  "/blog/spatii-mep-revit-incaperi-arhitectura": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/standarde-proiect-revit-mep-transfer": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/versiune-revit-preluare-model-mep": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/coordonate-linkuri-revit-mep-externalizare": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/predare-model-revit-mep-central-local-copie": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/familii-revit-mep-conectori-echipamente": "/blog/cum-verifici-un-model-revit-primit",
+  "/blog/circuit-electric-tablou-revit-mep-checklist": "/instalatii-electrice",
+  "/blog/instalatii-centre-de-date": "/blog",
+  "/blog/dimensionare-conducte-revit-mep-ipoteze-verificare": "/instalatii-termice",
+  "/blog/cat-costa-modelarea-bim-pe-tip-de-cladire": "/blog/cat-costa-o-plansa-de-instalatii",
+  "/blog/lod-explicat-practic": "/revit-mep",
+  "/blog/revit-vs-autocad-experiment": "/revit-mep",
+  "/blog/template-revit-mep-bun": "/blog/cum-verifici-un-model-revit-primit",
 };
 
 /**
