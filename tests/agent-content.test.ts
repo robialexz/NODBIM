@@ -22,7 +22,7 @@ describe("agent-content — negotiere markdown", () => {
     expect(isKnownPath("/en/portfolio")).toBe(true);
     expect(isKnownPath("/en/privacy")).toBe(true);
     expect(isKnownPath("/pdf-in-dwg")).toBe(true);
-    for (const removed of ["/magazin", "/recomandari", "/cursuri-revit", "/modelare-revit"]) {
+    for (const removed of ["/recomandari", "/cursuri-revit", "/modelare-revit"]) {
       expect(isKnownPath(removed), removed).toBe(false);
     }
     expect(isKnownPath("/n-avem-asa-ceva")).toBe(false);
@@ -34,7 +34,11 @@ describe("agent-content — negotiere markdown", () => {
       expect(body).toContain(`https://nodbim.com${path}`);
     }
     expect(llmsTxt()).not.toContain("/cursuri-revit");
-    expect(llmsTxt()).not.toContain("/magazin");
+    for (const path of ["/magazin", "/en/shop"]) {
+      expect(isKnownPath(path)).toBe(true);
+      expect(llmsTxt()).toContain(path);
+      expect(await markdownResponseForPath(path)?.text()).toContain("SheetCheck");
+    }
     expect(agentInstructionsTxt()).not.toContain("/cursuri-revit");
 
     const descriptor = JSON.parse(agentDescriptorJson()) as { resources?: string[] };

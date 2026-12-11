@@ -41,7 +41,7 @@ function PrivacyPage() {
       label="Privacy"
       h1="Privacy policy"
       intro={`This policy explains how ${operatorName} processes personal data when you use nodbim.com, in particular the project estimate form. NOD BIM is a trading brand, not a registered company.`}
-      updatedAt="28.09.2026"
+      updatedAt="12.12.2026"
       sections={[
         {
           title: "Data controller",
@@ -67,6 +67,7 @@ function PrivacyPage() {
         {
           title: "Recipients and processors",
           body: [
+            "Stripe collects card details on its hosted payment page. NOD BIM uses the Stripe session identifier to verify the product, amount and payment status before download. This site does not receive your full card number. Lists pasted into the offline application stay on your device.",
             "Data is stored and processed with the help of infrastructure providers: Cloudflare (hosting and security), Supabase (database where requests are saved) and Resend (internal notification of a new request). These providers act as processors and process data only to provide their services, under contractual confidentiality obligations.",
             "If you choose to continue the conversation on WhatsApp, the data you share there is processed under WhatsApp / Meta policies — only when you start that conversation.",
             "Personal data is not sold or rented to third parties.",

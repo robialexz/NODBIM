@@ -34,11 +34,12 @@ function TermsPage() {
       label="Termeni"
       h1="Termeni și condiții"
       intro={`Acești termeni descriu folosirea site-ului nodbim.com și cadrul general al serviciilor oferite de ${operatorName} (modelare Revit MEP / BIM și desenare tehnică).`}
-      updatedAt="13.08.2026"
+      updatedAt="12.12.2026"
       sections={[
         {
           title: "Scopul site-ului",
           body: [
+            "SheetCheck este un fișier HTML în limba română pentru compararea listelor de planșe. Prețul afișat este pentru o plată unică. Atunci când plata este disponibilă, descărcarea se face la revenirea de pe pagina Stripe, după confirmarea plății. Dacă ai plătit și nu poți descărca, scrie la contact@nodbim.com cu referința plății, fără date de card. Instrumentul nu verifică proiectul tehnic.",
             "Site-ul prezintă serviciile de modelare Revit MEP / BIM, desenare tehnică și documentație pentru instalații și permite trimiterea unei cereri de estimare. Conținutul are caracter informativ.",
           ],
         },

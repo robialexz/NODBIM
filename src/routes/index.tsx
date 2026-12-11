@@ -6,6 +6,7 @@ import { MobileCta } from "@/components/site/MobileCta";
 import { PhoneLink } from "@/components/site/PhoneLink";
 import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
+import WorkflowShowcase from "@/components/site/WorkflowShowcase";
 import { BimHomeScene } from "@/components/site/BimHomeScene";
 import {
   site,
@@ -169,6 +170,7 @@ function Home() {
       <Header />
       <main id="continut">
         <BimHomeScene />
+        <WorkflowShowcase en={false} />
 
         {/* DOVADĂ HVAC */}
         <section id="mostra-hvac" className="border-b border-border bg-sheet">

@@ -130,7 +130,6 @@ const removedPaths: Record<string, string> = {
   "/privacy": "/en/privacy",
   "/about": "/en/about",
   "/modelare-revit": "/revit-mep",
-  "/magazin": "/revit-mep",
   "/recomandari": "/revit-mep",
   "/cursuri-revit": "/revit-mep",
   "/blog/mentenanta-hvac-excel-sau-cmms": "/blog",
@@ -334,6 +333,23 @@ export default {
         redirectPath(request) ??
         redirectInternationalHomepageRequest(request);
       if (redirect) return withSecurityHeaders(redirect, request);
+
+      const path = new URL(request.url).pathname;
+      if (path === "/api/sheetcheck/status" && request.method === "GET") {
+        const available = Boolean(
+          process.env["STRIPE_SECRET_KEY"]?.trim().startsWith("sk_live_") &&
+          process.env["SHEETCHECK_HTML"]?.includes("compareLists"),
+        );
+        return withSecurityHeaders(
+          Response.json({ available }, { headers: { "Cache-Control": "no-store" } }),
+          request,
+        );
+      }
+      if (path === "/api/sheetcheck/checkout" || path === "/api/sheetcheck/download") {
+        const { handleSheetCheck } = await import("./lib/sheetcheck-checkout.server");
+        const result = await handleSheetCheck(request);
+        return withSecurityHeaders(result ?? new Response(null, { status: 404 }), request);
+      }
 
       // /.well-known/agent.json — calea well-known nu se potrivește prin
       // router (segment cu punct în subdirector), o servim direct.
