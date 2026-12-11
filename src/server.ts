@@ -338,7 +338,7 @@ export default {
       if (path === "/api/sheetcheck/status" && request.method === "GET") {
         const available = Boolean(
           process.env["STRIPE_SECRET_KEY"]?.trim().startsWith("sk_live_") &&
-            process.env["SHEETCHECK_HTML"]?.includes("compareLists"),
+          process.env["SHEETCHECK_HTML"]?.includes("compareLists"),
         );
         return withSecurityHeaders(
           Response.json({ available }, { headers: { "Cache-Control": "no-store" } }),

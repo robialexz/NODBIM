@@ -80,7 +80,9 @@ export function markdownResponseForPath(pathname: string): Response | null {
   if (clean === "/magazin" || clean === "/en/shop") {
     const { title, description, faq } = shopCopy(clean === "/en/shop");
     return simpleMdResponse(
-      [`# ${title}`, description, ...faq.map(([q, a]) => `## ${q}\n\n${a}`), base() + clean].join("\n\n"),
+      [`# ${title}`, description, ...faq.map(([q, a]) => `## ${q}\n\n${a}`), base() + clean].join(
+        "\n\n",
+      ),
     );
   }
   if (clean === "/despre") return simpleMdResponse(aboutMarkdown());

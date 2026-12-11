@@ -17,10 +17,28 @@ jobs:
           node-version: 24
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - name: Format changed source and report the resulting public files
-        run: |
-          files="src/components/site/Shop.tsx src/components/site/ShopCheckout.tsx src/components/site/WorkflowShowcase.tsx src/components/site/WorkflowShowcase.css src/lib/agent-content.ts src/lib/sheetcheck-checkout.server.ts src/server.ts tests/sheetcheck-payment.test.ts"
-          node_modules/.bin/prettier --write $files
-          node -e 'for(const f of process.argv.slice(1)){const s=require("fs").readFileSync(f,"utf8"); for(let i=0;i<s.length;i+=2000) console.log("SHOPFILE "+JSON.stringify([f,i,s.slice(i,i+2000)]))}' $files
       - run: npm run build
       - run: npm run typecheck && npm run lint && npm run deadcode && bun test
+      - name: Verify the public deployment
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 12 https://nodbim.com/magazin -o /tmp/store && grep -q 'SheetCheck' /tmp/store; then break; fi
+            sleep 15
+          done
+          grep -q 'SheetCheck' /tmp/store
+          curl -fsS https://nodbim.com/en/shop -o /tmp/enstore
+          grep -q 'SheetCheck' /tmp/enstore
+          curl -fsS https://nodbim.com/sitemap.xml -o /tmp/site
+          grep -F 'nodbim.com/magazin' /tmp/site
+          grep -F 'nodbim.com/en/shop' /tmp/site
+          curl -fsS https://nodbim.com/api/sheetcheck/status | head -c 100
+          echo
+      - name: Submit verified sitemap via IndexNow
+        run: bun scripts/indexnow-ping.mjs
+      - name: Verify the homepage and answer content
+        if: always()
+        run: |
+          curl -fsS https://nodbim.com/ -o /tmp/home
+          grep -q 'workflow-showcase' /tmp/home
+          curl -fsS -H 'Accept: text/markdown' https://nodbim.com/en/shop -o /tmp/markdown
+          grep -F '## What do I get' /tmp/markdown

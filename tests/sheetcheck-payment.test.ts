@@ -28,11 +28,22 @@ test("SheetCheck requires an exact paid session and rejects client prices", asyn
     expect((await handleSheetCheck(request("checkout", { locale: "ro" }))).status).toBe(503);
     process.env.STRIPE_SECRET_KEY = "sk_test_example";
     process.env.SHEETCHECK_HTML = "<html>compareLists</html>";
-    expect((await handleSheetCheck(request("checkout", { locale: "en", price: 1 }))).status).toBe(400);
+    expect((await handleSheetCheck(request("checkout", { locale: "en", price: 1 }))).status).toBe(
+      400,
+    );
     expect(stripe).not.toHaveBeenCalled();
-    stripe.mockResolvedValueOnce(Response.json({ livemode: false, url: "https://checkout.stripe.com/c/pay/test" }));
+    stripe.mockResolvedValueOnce(
+      Response.json({ livemode: false, url: "https://checkout.stripe.com/c/pay/test" }),
+    );
     expect((await handleSheetCheck(request("checkout", { locale: "en" }))).status).toBe(200);
-    for (const change of [{ payment_status: "unpaid" }, { amount_total: 1 }, { currency: "usd" }, { metadata: {} }, { livemode: true }, { id: "different" }]) {
+    for (const change of [
+      { payment_status: "unpaid" },
+      { amount_total: 1 },
+      { currency: "usd" },
+      { metadata: {} },
+      { livemode: true },
+      { id: "different" },
+    ]) {
       stripe.mockResolvedValueOnce(Response.json({ ...paid, ...change }));
       expect((await handleSheetCheck(request("download", { sessionId }))).status).toBe(403);
     }

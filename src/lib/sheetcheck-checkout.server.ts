@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 const checkoutInput = z.object({ locale: z.enum(["ro", "en"]) }).strict();
-const downloadInput = z.object({ sessionId: z.string().regex(/^cs_(live|test)_[a-zA-Z0-9]{10,180}$/) }).strict();
+const downloadInput = z
+  .object({ sessionId: z.string().regex(/^cs_(live|test)_[a-zA-Z0-9]{10,180}$/) })
+  .strict();
 const payment = z.object({
   id: z.string(),
   status: z.literal("complete"),
@@ -14,7 +16,10 @@ const payment = z.object({
 });
 
 function error(status: number) {
-  return Response.json({ error: "unavailable" }, { status, headers: { "Cache-Control": "no-store" } });
+  return Response.json(
+    { error: "unavailable" },
+    { status, headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function handleSheetCheck(request: Request): Promise<Response> {
@@ -56,9 +61,18 @@ export async function handleSheetCheck(request: Request): Promise<Response> {
       });
       const response = await fetch(endpoint, { method: "POST", headers, body, redirect: "error" });
       if (!response.ok) return error(502);
-      const session = z.object({ url: z.string().url(), livemode: z.boolean() }).parse(await response.json());
-      if (session.livemode !== live || new URL(session.url).origin !== "https://checkout.stripe.com") return error(502);
-      return Response.json({ checkoutUrl: session.url }, { headers: { "Cache-Control": "no-store" } });
+      const session = z
+        .object({ url: z.string().url(), livemode: z.boolean() })
+        .parse(await response.json());
+      if (
+        session.livemode !== live ||
+        new URL(session.url).origin !== "https://checkout.stripe.com"
+      )
+        return error(502);
+      return Response.json(
+        { checkoutUrl: session.url },
+        { headers: { "Cache-Control": "no-store" } },
+      );
     }
     if (pathname !== "/api/sheetcheck/download") return error(404);
     const parsed = downloadInput.safeParse(input);
@@ -67,7 +81,8 @@ export async function handleSheetCheck(request: Request): Promise<Response> {
     const response = await fetch(endpoint + "/" + sessionId, { headers, redirect: "error" });
     if (!response.ok) return error(403);
     const verified = payment.safeParse(await response.json());
-    if (!verified.success || verified.data.id !== sessionId || verified.data.livemode !== live) return error(403);
+    if (!verified.success || verified.data.id !== sessionId || verified.data.livemode !== live)
+      return error(403);
     return new Response(file, {
       headers: {
         "Content-Type": "application/octet-stream",
