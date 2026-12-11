@@ -10,6 +10,7 @@ import { guide, guideFaq, guidePath } from "./guide-proiectare-3d";
 import { faq, process, serviceHref, services } from "./home-content";
 import { enHomePath, enRootPath, type Locale } from "./i18n";
 import { estimateLabel, jobRates, packagePrice } from "./pricing";
+import { shopCopy } from "./shop-content";
 import { site } from "./site-config";
 
 const base = () => site.siteUrl;
@@ -18,6 +19,8 @@ const base = () => site.siteUrl;
 const staticPaths = new Set([
   "/",
   enRootPath,
+  "/magazin",
+  "/en/shop",
   "/despre",
   "/en/about",
   "/en/autocad-drafting",
@@ -74,6 +77,12 @@ export function markdownResponseForPath(pathname: string): Response | null {
   if (clean === "/") return simpleMdResponse(homeMarkdown());
   if (clean === enRootPath) return simpleMdResponse(enHomeMarkdown());
   if (clean === guidePath) return simpleMdResponse(guideMarkdown());
+  if (clean === "/magazin" || clean === "/en/shop") {
+    const { title, description, faq } = shopCopy(clean === "/en/shop");
+    return simpleMdResponse(
+      [`# ${title}`, description, ...faq.map(([q, a]) => `## ${q}\n\n${a}`), base() + clean].join("\n\n"),
+    );
+  }
   if (clean === "/despre") return simpleMdResponse(aboutMarkdown());
   if (clean === "/contact") return simpleMdResponse(contactMarkdown());
   if (clean === "/portofoliu") return simpleMdResponse(portfolioMarkdown());
@@ -586,6 +595,8 @@ export function llmsTxt(): string {
     ``,
     `## Exemple de planșe și modele`,
     ``,
+    `- [SheetCheck — verificarea listelor de planșe](${base()}/magazin)`,
+    `- [SheetCheck — offline drawing register comparison](${base()}/en/shop)`,
     `- [Exemple](${base()}/portofoliu): exemple de modelare și documentație`,
     `- [English work samples](${base()}/en/portfolio): inspectable PDF, checklist and clearly labelled examples`,
     ``,
@@ -669,6 +680,8 @@ export function agentDescriptorJson(): string {
         },
       ],
       resources: [
+        `${site.siteUrl}/magazin`,
+        `${site.siteUrl}/en/shop`,
         `${site.siteUrl}/revit-mep`,
         `${site.siteUrl}/llms.txt`,
         `${site.siteUrl}/agent-instructions.txt`,

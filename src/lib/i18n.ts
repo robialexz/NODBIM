@@ -13,6 +13,7 @@ export const enRootPath = "/en";
 /** Pagini echivalente RO ↔ EN, folosite pentru hreflang și comutatorul de limbă. */
 const pagePairs: { ro: string; en: string }[] = [
   { ro: "/", en: enRootPath },
+  { ro: "/magazin", en: "/en/shop" },
   { ro: "/revit-mep", en: "/en/revit-mep-outsourcing" },
   { ro: "/autocad-dwg", en: "/en/autocad-drafting" },
   { ro: "/portofoliu", en: "/en/portfolio" },

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Box, DraftingCompass } from "lucide-react";
+import WorkflowShowcase from "@/components/site/WorkflowShowcase";
 import { BimHomeScene } from "@/components/site/BimHomeScene";
 import { EnEstimate, EnFaq } from "@/components/site/EnSections";
 import { Footer } from "@/components/site/Footer";
@@ -84,6 +85,7 @@ function EnglishHome() {
       <Header />
       <main id="continut">
         <BimHomeScene locale="en" />
+        <WorkflowShowcase en={true} />
 
         <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
           <div className="max-w-3xl">

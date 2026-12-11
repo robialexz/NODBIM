@@ -72,6 +72,7 @@ const copy = {
       },
     ] as ServiceCategory[],
     links: [
+      { label: "Magazin", href: "/magazin" },
       { label: "Exemple", href: "/portofoliu" },
       { label: "Ghiduri", href: "/blog" },
       { label: "Prețuri", href: "/#preturi" },
@@ -92,6 +93,7 @@ const copy = {
     links: [
       { label: "Revit MEP", href: enHomePath },
       { label: "AutoCAD", href: "/en/autocad-drafting" },
+      { label: "Shop", href: "/en/shop" },
       { label: "Examples", href: "/en/portfolio" },
       { label: "Guides", href: "/en/blog" },
       { label: "About", href: "/en/about" },

@@ -104,8 +104,14 @@ describe("redirect permanent pentru căi", () => {
     expect(redirectPathUrl("https://nodbim.com/referinte/")).toBe("https://nodbim.com/portofoliu");
   });
 
+  test("shop pages do not redirect to services", () => {
+    for (const path of ["/magazin", "/en/shop"]) {
+      expect(redirectPathUrl("https://nodbim.com" + path)).toBeUndefined();
+    }
+  });
+
   test("paginile eliminate duc la modelarea 3D a instalațiilor", () => {
-    for (const path of ["/magazin", "/recomandari", "/cursuri-revit", "/modelare-revit"]) {
+    for (const path of ["/recomandari", "/cursuri-revit", "/modelare-revit"]) {
       expect(redirectPathUrl(`https://nodbim.com${path}`)).toBe("https://nodbim.com/revit-mep");
     }
     expect(redirectPathUrl("https://nodbim.com/blog/mentenanta-hvac-excel-sau-cmms")).toBe(

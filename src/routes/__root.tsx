@@ -51,9 +51,11 @@ const gtagConfigScript = [
 // dispar din DOM după hidratare. Le ținem în shell, unde rulează și rămân
 // disponibile pentru GTM pe toată durata paginii.
 const trackingInlineScript = [
+  'if (!location.hash.startsWith("#sheetcheck-session=")) {',
   consentModeBootstrapScript(),
   gtagConfigScript,
   deferredTagLoaderScript,
+  "}",
 ].join("");
 
 function NotFoundComponent() {

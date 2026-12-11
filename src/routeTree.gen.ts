@@ -16,6 +16,7 @@ import { Route as AgentDotjsonRouteImport } from './routes/agent[.]json'
 import { Route as AutocadDwgRouteImport } from './routes/autocad-dwg'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DespreRouteImport } from './routes/despre'
+import { Route as MagazinRouteImport } from './routes/magazin'
 import { Route as HvacRouteImport } from './routes/hvac'
 import { Route as InformatiiLegaleRouteImport } from './routes/informatii-legale'
 import { Route as InstalatiiElectriceRouteImport } from './routes/instalatii-electrice'
@@ -36,6 +37,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnShopRouteImport } from './routes/en.shop'
 import { Route as EnAutocadDraftingRouteImport } from './routes/en.autocad-drafting'
 import { Route as EnCookiesRouteImport } from './routes/en.cookies'
 import { Route as EnPortfolioRouteImport } from './routes/en.portfolio'
@@ -78,6 +80,11 @@ const ContactRoute = ContactRouteImport.update({
 const DespreRoute = DespreRouteImport.update({
   id: '/despre',
   path: '/despre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MagazinRoute = MagazinRouteImport.update({
+  id: '/magazin',
+  path: '/magazin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HvacRoute = HvacRouteImport.update({
@@ -183,6 +190,11 @@ const EnAboutRoute = EnAboutRouteImport.update({
   path: '/en/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnShopRoute = EnShopRouteImport.update({
+  id: '/en/shop',
+  path: '/en/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnAutocadDraftingRoute = EnAutocadDraftingRouteImport.update({
   id: '/en/autocad-drafting',
   path: '/en/autocad-drafting',
@@ -227,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/magazin': typeof MagazinRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -245,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
+  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
@@ -263,6 +277,7 @@ export interface FileRoutesByTo {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/magazin': typeof MagazinRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -281,6 +296,7 @@ export interface FileRoutesByTo {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
+  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
@@ -300,6 +316,7 @@ export interface FileRoutesById {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/magazin': typeof MagazinRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -318,6 +335,7 @@ export interface FileRoutesById {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
+  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
@@ -338,6 +356,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
+    | '/magazin'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -356,6 +375,7 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
+    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
@@ -374,6 +394,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
+    | '/magazin'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -392,6 +413,7 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
+    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
@@ -410,6 +432,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
+    | '/magazin'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -428,6 +451,7 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
+    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
@@ -447,6 +471,7 @@ export interface RootRouteChildren {
   AutocadDwgRoute: typeof AutocadDwgRoute
   ContactRoute: typeof ContactRoute
   DespreRoute: typeof DespreRoute
+  MagazinRoute: typeof MagazinRoute
   HvacRoute: typeof HvacRoute
   InformatiiLegaleRoute: typeof InformatiiLegaleRoute
   InstalatiiElectriceRoute: typeof InstalatiiElectriceRoute
@@ -465,6 +490,7 @@ export interface RootRouteChildren {
   TermeniSiConditiiRoute: typeof TermeniSiConditiiRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnAboutRoute: typeof EnAboutRoute
+  EnShopRoute: typeof EnShopRoute
   EnAutocadDraftingRoute: typeof EnAutocadDraftingRoute
   EnCookiesRoute: typeof EnCookiesRoute
   EnPortfolioRoute: typeof EnPortfolioRoute
@@ -525,6 +551,13 @@ declare module '@tanstack/react-router' {
       path: '/despre'
       fullPath: '/despre'
       preLoaderRoute: typeof DespreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/magazin': {
+      id: '/magazin'
+      path: '/magazin'
+      fullPath: '/magazin'
+      preLoaderRoute: typeof MagazinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hvac': {
@@ -667,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/shop': {
+      id: '/en/shop'
+      path: '/en/shop'
+      fullPath: '/en/shop'
+      preLoaderRoute: typeof EnShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/autocad-drafting': {
       id: '/en/autocad-drafting'
       path: '/en/autocad-drafting'
@@ -728,6 +768,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutocadDwgRoute: AutocadDwgRoute,
   ContactRoute: ContactRoute,
   DespreRoute: DespreRoute,
+  MagazinRoute: MagazinRoute,
   HvacRoute: HvacRoute,
   InformatiiLegaleRoute: InformatiiLegaleRoute,
   InstalatiiElectriceRoute: InstalatiiElectriceRoute,
@@ -746,6 +787,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermeniSiConditiiRoute: TermeniSiConditiiRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnAboutRoute: EnAboutRoute,
+  EnShopRoute: EnShopRoute,
   EnAutocadDraftingRoute: EnAutocadDraftingRoute,
   EnCookiesRoute: EnCookiesRoute,
   EnPortfolioRoute: EnPortfolioRoute,

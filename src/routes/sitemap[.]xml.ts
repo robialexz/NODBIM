@@ -17,8 +17,10 @@ interface SitemapEntry {
  */
 
 const entries: SitemapEntry[] = [
-  { path: "/", lastmod: "2026-12-09", changefreq: "weekly", priority: "1.0" },
-  { path: "/en", lastmod: "2026-11-29", changefreq: "weekly", priority: "1.0" },
+  { path: "/magazin", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.8" },
+  { path: "/en/shop", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.8" },
+  { path: "/", lastmod: "2026-12-12", changefreq: "weekly", priority: "1.0" },
+  { path: "/en", lastmod: "2026-12-12", changefreq: "weekly", priority: "1.0" },
   {
     path: "/proiectare-3d-instalatiilor",
     lastmod: "2026-12-11",

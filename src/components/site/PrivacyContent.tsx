@@ -23,7 +23,7 @@ export function PrivacyContent() {
       label="Confidențialitate"
       h1="Politica de confidențialitate"
       intro={`Această politică explică modul în care ${operatorName} prelucrează datele cu caracter personal atunci când folosești site-ul nodbim.com și, în special, formularul de estimare.`}
-      updatedAt="28.09.2026"
+      updatedAt="12.12.2026"
       sections={[
         {
           title: "Operatorul de date",
@@ -49,6 +49,7 @@ export function PrivacyContent() {
         {
           title: "Destinatari și procesatori",
           body: [
+            "Pentru plata cu cardul, Stripe colectează datele de plată pe pagina sa. NOD BIM folosește identificatorul sesiunii Stripe pentru a verifica produsul, suma și starea plății înainte de descărcare. Site-ul nu primește numărul complet al cardului. Listele din aplicația offline rămân pe dispozitiv.",
             "Datele sunt stocate și prelucrate cu ajutorul unor furnizori de infrastructură: Cloudflare (găzduire și securitate), Supabase (baza de date unde se salvează solicitările) și Resend (trimiterea notificării interne de solicitare nouă). Acești furnizori acționează ca împuterniciți (procesatori) și prelucrează datele doar în scopul furnizării serviciilor, în baza unor obligații contractuale de confidențialitate.",
             "Dacă alegi tu să continui conversația pe WhatsApp, datele pe care le transmiți acolo sunt prelucrate conform politicilor WhatsApp / Meta — doar atunci când inițiezi tu această comunicare.",
             "Nu vând și nu închiriez datele tale personale către terți.",
