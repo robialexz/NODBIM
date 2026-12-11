@@ -6,6 +6,7 @@
 import { articles, type Article } from "./blog";
 import { englishArticles, getEnglishArticle } from "./blog-en";
 import { enAbout, enDrafting, enOutsourcing } from "./en-content";
+import { guide, guideFaq, guidePath } from "./guide-proiectare-3d";
 import { faq, process, serviceHref, services } from "./home-content";
 import { enHomePath, enRootPath, type Locale } from "./i18n";
 import { estimateLabel, jobRates, packagePrice } from "./pricing";
@@ -27,6 +28,7 @@ const staticPaths = new Set([
   "/en/portfolio",
   "/blog",
   "/en/blog",
+  guidePath,
   "/revit-mep",
   "/hvac",
   "/instalatii-termice",
@@ -71,6 +73,7 @@ export function markdownResponseForPath(pathname: string): Response | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return simpleMdResponse(homeMarkdown());
   if (clean === enRootPath) return simpleMdResponse(enHomeMarkdown());
+  if (clean === guidePath) return simpleMdResponse(guideMarkdown());
   if (clean === "/despre") return simpleMdResponse(aboutMarkdown());
   if (clean === "/contact") return simpleMdResponse(contactMarkdown());
   if (clean === "/portofoliu") return simpleMdResponse(portfolioMarkdown());
@@ -507,6 +510,14 @@ function renderArticleMarkdown(article: Article, locale: Locale): string {
   return parts.join("\n");
 }
 
+/** Pagina pilon: același randament ca articolele, plus întrebările frecvente. */
+function guideMarkdown(): string {
+  return renderArticleMarkdown(guide, "ro").replace(
+    /\n---\n/,
+    ["", "## Întrebări frecvente", "", ...mdFaq(guideFaq), "---", ""].join("\n"),
+  );
+}
+
 export function articleMarkdown(slug: string, locale: Locale = "ro"): string {
   if (locale === "en") {
     const article = getEnglishArticle(slug);
@@ -544,6 +555,10 @@ export function llmsTxt(): string {
     `Do NOT use this site for: engineering design, calculations or sign-off (they stay with the client's engineer), or construction execution.`,
     ``,
     markdownClaim,
+    ``,
+    `## Ghid principal`,
+    ``,
+    `- [${guide.title}](${base()}${guidePath}): ${guide.description}`,
     ``,
     `## Servicii`,
     ``,

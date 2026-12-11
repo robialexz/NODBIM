@@ -276,3 +276,17 @@ test("ghidurile de preț nu contrazic tariful planșelor complete", () => {
     expect(body).not.toContain("800 – 1.500 lei");
   }
 });
+
+describe("pagina pilon proiectare 3D", () => {
+  test("este cunoscută, are Markdown cu definiția și FAQ și apare în llms.txt", async () => {
+    expect(isKnownPath("/proiectare-3d-instalatiilor")).toBe(true);
+    const response = markdownResponseForPath("/proiectare-3d-instalatiilor");
+    expect(response?.status).toBe(200);
+    const body = response ? await response.text() : "";
+    expect(body).toContain("Proiectarea 3D a instalațiilor este procesul");
+    expect(body).toContain("## Întrebări frecvente");
+    expect(body).toContain("400 RON");
+    expect(body).not.toContain("EUR");
+    expect(llmsTxt()).toContain("https://nodbim.com/proiectare-3d-instalatiilor");
+  });
+});

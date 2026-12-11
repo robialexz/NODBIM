@@ -27,6 +27,7 @@ import { Route as PdfInDwgRouteImport } from './routes/pdf-in-dwg'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaDeConfidentialitateRouteImport } from './routes/politica-de-confidentialitate'
 import { Route as PortofoliuRouteImport } from './routes/portofoliu'
+import { Route as Proiectare3dInstalatiilorRouteImport } from './routes/proiectare-3d-instalatiilor'
 import { Route as RevitMepRouteImport } from './routes/revit-mep'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -136,6 +137,12 @@ const PortofoliuRoute = PortofoliuRouteImport.update({
   path: '/portofoliu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Proiectare3dInstalatiilorRoute =
+  Proiectare3dInstalatiilorRouteImport.update({
+    id: '/proiectare-3d-instalatiilor',
+    path: '/proiectare-3d-instalatiilor',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RevitMepRoute = RevitMepRouteImport.update({
   id: '/revit-mep',
   path: '/revit-mep',
@@ -231,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
+  '/proiectare-3d-instalatiilor': typeof Proiectare3dInstalatiilorRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -266,6 +274,7 @@ export interface FileRoutesByTo {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
+  '/proiectare-3d-instalatiilor': typeof Proiectare3dInstalatiilorRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -302,6 +311,7 @@ export interface FileRoutesById {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
   '/portofoliu': typeof PortofoliuRoute
+  '/proiectare-3d-instalatiilor': typeof Proiectare3dInstalatiilorRoute
   '/revit-mep': typeof RevitMepRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
+    | '/proiectare-3d-instalatiilor'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
+    | '/proiectare-3d-instalatiilor'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -409,6 +421,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
     | '/portofoliu'
+    | '/proiectare-3d-instalatiilor'
     | '/revit-mep'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -445,6 +458,7 @@ export interface RootRouteChildren {
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PoliticaDeConfidentialitateRoute: typeof PoliticaDeConfidentialitateRoute
   PortofoliuRoute: typeof PortofoliuRoute
+  Proiectare3dInstalatiilorRoute: typeof Proiectare3dInstalatiilorRoute
   RevitMepRoute: typeof RevitMepRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -590,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortofoliuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/proiectare-3d-instalatiilor': {
+      id: '/proiectare-3d-instalatiilor'
+      path: '/proiectare-3d-instalatiilor'
+      fullPath: '/proiectare-3d-instalatiilor'
+      preLoaderRoute: typeof Proiectare3dInstalatiilorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/revit-mep': {
       id: '/revit-mep'
       path: '/revit-mep'
@@ -718,6 +739,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PoliticaDeConfidentialitateRoute: PoliticaDeConfidentialitateRoute,
   PortofoliuRoute: PortofoliuRoute,
+  Proiectare3dInstalatiilorRoute: Proiectare3dInstalatiilorRoute,
   RevitMepRoute: RevitMepRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

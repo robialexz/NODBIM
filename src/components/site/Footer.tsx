@@ -39,6 +39,7 @@ const copy = {
     siteTitle: "Site",
     site: [
       { label: "Exemple", href: "/portofoliu" },
+      { label: "Ghid proiectare 3D instalații", href: "/proiectare-3d-instalatiilor" },
       { label: "Jurnal tehnic", href: "/blog" },
       { label: "Despre", href: "/despre" },
       { label: "Contact", href: "/contact" },
