@@ -588,6 +588,7 @@ export function llmsTxt(): string {
     `- [Stingere incendiu](${base()}/instalatii-stingere-incendiu): sprinklere, hidranți, stații de pompare`,
     `- [Desenare AutoCAD](${base()}/autocad-dwg): curățare, layere, redesenare, pregătire print`,
     `- [PDF în DWG](${base()}/pdf-in-dwg): plan în PDF sau scanat, redesenat manual în AutoCAD, la scară`,
+    `- [Digitalizare firme de instalații](${base()}${digitalPath}): ${digital.description}`,
     ``,
     `## Conținut`,
     ``,
