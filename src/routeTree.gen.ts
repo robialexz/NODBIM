@@ -16,7 +16,7 @@ import { Route as AgentDotjsonRouteImport } from './routes/agent[.]json'
 import { Route as AutocadDwgRouteImport } from './routes/autocad-dwg'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DespreRouteImport } from './routes/despre'
-import { Route as MagazinRouteImport } from './routes/magazin'
+import { Route as DigitalizareFirmeInstalatiiRouteImport } from './routes/digitalizare-firme-instalatii'
 import { Route as HvacRouteImport } from './routes/hvac'
 import { Route as InformatiiLegaleRouteImport } from './routes/informatii-legale'
 import { Route as InstalatiiElectriceRouteImport } from './routes/instalatii-electrice'
@@ -24,6 +24,7 @@ import { Route as InstalatiiSanitareRouteImport } from './routes/instalatii-sani
 import { Route as InstalatiiStingereIncendiuRouteImport } from './routes/instalatii-stingere-incendiu'
 import { Route as InstalatiiTermiceRouteImport } from './routes/instalatii-termice'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as MagazinRouteImport } from './routes/magazin'
 import { Route as PdfInDwgRouteImport } from './routes/pdf-in-dwg'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaDeConfidentialitateRouteImport } from './routes/politica-de-confidentialitate'
@@ -37,12 +38,12 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAboutRouteImport } from './routes/en.about'
-import { Route as EnShopRouteImport } from './routes/en.shop'
 import { Route as EnAutocadDraftingRouteImport } from './routes/en.autocad-drafting'
 import { Route as EnCookiesRouteImport } from './routes/en.cookies'
 import { Route as EnPortfolioRouteImport } from './routes/en.portfolio'
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
 import { Route as EnRevitMepOutsourcingRouteImport } from './routes/en.revit-mep-outsourcing'
+import { Route as EnShopRouteImport } from './routes/en.shop'
 import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
 import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
 
@@ -82,11 +83,12 @@ const DespreRoute = DespreRouteImport.update({
   path: '/despre',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MagazinRoute = MagazinRouteImport.update({
-  id: '/magazin',
-  path: '/magazin',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const DigitalizareFirmeInstalatiiRoute =
+  DigitalizareFirmeInstalatiiRouteImport.update({
+    id: '/digitalizare-firme-instalatii',
+    path: '/digitalizare-firme-instalatii',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HvacRoute = HvacRouteImport.update({
   id: '/hvac',
   path: '/hvac',
@@ -121,6 +123,11 @@ const InstalatiiTermiceRoute = InstalatiiTermiceRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MagazinRoute = MagazinRouteImport.update({
+  id: '/magazin',
+  path: '/magazin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PdfInDwgRoute = PdfInDwgRouteImport.update({
@@ -190,11 +197,6 @@ const EnAboutRoute = EnAboutRouteImport.update({
   path: '/en/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnShopRoute = EnShopRouteImport.update({
-  id: '/en/shop',
-  path: '/en/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EnAutocadDraftingRoute = EnAutocadDraftingRouteImport.update({
   id: '/en/autocad-drafting',
   path: '/en/autocad-drafting',
@@ -220,6 +222,11 @@ const EnRevitMepOutsourcingRoute = EnRevitMepOutsourcingRouteImport.update({
   path: '/en/revit-mep-outsourcing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnShopRoute = EnShopRouteImport.update({
+  id: '/en/shop',
+  path: '/en/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBlogIndexRoute = EnBlogIndexRouteImport.update({
   id: '/en/blog/',
   path: '/en/blog/',
@@ -239,7 +246,7 @@ export interface FileRoutesByFullPath {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
-  '/magazin': typeof MagazinRoute
+  '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -247,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/magazin': typeof MagazinRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
@@ -258,12 +266,12 @@ export interface FileRoutesByFullPath {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
-  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
+  '/en/shop': typeof EnShopRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -277,7 +285,7 @@ export interface FileRoutesByTo {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
-  '/magazin': typeof MagazinRoute
+  '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -285,6 +293,7 @@ export interface FileRoutesByTo {
   '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/magazin': typeof MagazinRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
@@ -296,12 +305,12 @@ export interface FileRoutesByTo {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
-  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
+  '/en/shop': typeof EnShopRoute
   '/blog': typeof BlogIndexRoute
   '/en': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -316,7 +325,7 @@ export interface FileRoutesById {
   '/autocad-dwg': typeof AutocadDwgRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
-  '/magazin': typeof MagazinRoute
+  '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -324,6 +333,7 @@ export interface FileRoutesById {
   '/instalatii-stingere-incendiu': typeof InstalatiiStingereIncendiuRoute
   '/instalatii-termice': typeof InstalatiiTermiceRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/magazin': typeof MagazinRoute
   '/pdf-in-dwg': typeof PdfInDwgRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-de-confidentialitate': typeof PoliticaDeConfidentialitateRoute
@@ -335,12 +345,12 @@ export interface FileRoutesById {
   '/termeni-si-conditii': typeof TermeniSiConditiiRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
-  '/en/shop': typeof EnShopRoute
   '/en/autocad-drafting': typeof EnAutocadDraftingRoute
   '/en/cookies': typeof EnCookiesRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/revit-mep-outsourcing': typeof EnRevitMepOutsourcingRoute
+  '/en/shop': typeof EnShopRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -356,7 +366,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
-    | '/magazin'
+    | '/digitalizare-firme-instalatii'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
+    | '/magazin'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
@@ -375,12 +386,12 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
-    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
+    | '/en/shop'
     | '/blog/'
     | '/en/'
     | '/en/blog/$slug'
@@ -394,7 +405,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
-    | '/magazin'
+    | '/digitalizare-firme-instalatii'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
+    | '/magazin'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
@@ -413,12 +425,12 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
-    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
+    | '/en/shop'
     | '/blog'
     | '/en'
     | '/en/blog/$slug'
@@ -432,7 +444,7 @@ export interface FileRouteTypes {
     | '/autocad-dwg'
     | '/contact'
     | '/despre'
-    | '/magazin'
+    | '/digitalizare-firme-instalatii'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -440,6 +452,7 @@ export interface FileRouteTypes {
     | '/instalatii-stingere-incendiu'
     | '/instalatii-termice'
     | '/llms.txt'
+    | '/magazin'
     | '/pdf-in-dwg'
     | '/politica-cookies'
     | '/politica-de-confidentialitate'
@@ -451,12 +464,12 @@ export interface FileRouteTypes {
     | '/termeni-si-conditii'
     | '/blog/$slug'
     | '/en/about'
-    | '/en/shop'
     | '/en/autocad-drafting'
     | '/en/cookies'
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/revit-mep-outsourcing'
+    | '/en/shop'
     | '/blog/'
     | '/en/'
     | '/en/blog/$slug'
@@ -471,7 +484,7 @@ export interface RootRouteChildren {
   AutocadDwgRoute: typeof AutocadDwgRoute
   ContactRoute: typeof ContactRoute
   DespreRoute: typeof DespreRoute
-  MagazinRoute: typeof MagazinRoute
+  DigitalizareFirmeInstalatiiRoute: typeof DigitalizareFirmeInstalatiiRoute
   HvacRoute: typeof HvacRoute
   InformatiiLegaleRoute: typeof InformatiiLegaleRoute
   InstalatiiElectriceRoute: typeof InstalatiiElectriceRoute
@@ -479,6 +492,7 @@ export interface RootRouteChildren {
   InstalatiiStingereIncendiuRoute: typeof InstalatiiStingereIncendiuRoute
   InstalatiiTermiceRoute: typeof InstalatiiTermiceRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  MagazinRoute: typeof MagazinRoute
   PdfInDwgRoute: typeof PdfInDwgRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PoliticaDeConfidentialitateRoute: typeof PoliticaDeConfidentialitateRoute
@@ -490,12 +504,12 @@ export interface RootRouteChildren {
   TermeniSiConditiiRoute: typeof TermeniSiConditiiRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnAboutRoute: typeof EnAboutRoute
-  EnShopRoute: typeof EnShopRoute
   EnAutocadDraftingRoute: typeof EnAutocadDraftingRoute
   EnCookiesRoute: typeof EnCookiesRoute
   EnPortfolioRoute: typeof EnPortfolioRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnRevitMepOutsourcingRoute: typeof EnRevitMepOutsourcingRoute
+  EnShopRoute: typeof EnShopRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EnIndexRoute: typeof EnIndexRoute
   EnBlogSlugRoute: typeof EnBlogSlugRoute
@@ -553,11 +567,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DespreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/magazin': {
-      id: '/magazin'
-      path: '/magazin'
-      fullPath: '/magazin'
-      preLoaderRoute: typeof MagazinRouteImport
+    '/digitalizare-firme-instalatii': {
+      id: '/digitalizare-firme-instalatii'
+      path: '/digitalizare-firme-instalatii'
+      fullPath: '/digitalizare-firme-instalatii'
+      preLoaderRoute: typeof DigitalizareFirmeInstalatiiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hvac': {
@@ -607,6 +621,13 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/magazin': {
+      id: '/magazin'
+      path: '/magazin'
+      fullPath: '/magazin'
+      preLoaderRoute: typeof MagazinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pdf-in-dwg': {
@@ -700,13 +721,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en/shop': {
-      id: '/en/shop'
-      path: '/en/shop'
-      fullPath: '/en/shop'
-      preLoaderRoute: typeof EnShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/en/autocad-drafting': {
       id: '/en/autocad-drafting'
       path: '/en/autocad-drafting'
@@ -742,6 +756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnRevitMepOutsourcingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/shop': {
+      id: '/en/shop'
+      path: '/en/shop'
+      fullPath: '/en/shop'
+      preLoaderRoute: typeof EnShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/blog/': {
       id: '/en/blog/'
       path: '/en/blog'
@@ -768,7 +789,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutocadDwgRoute: AutocadDwgRoute,
   ContactRoute: ContactRoute,
   DespreRoute: DespreRoute,
-  MagazinRoute: MagazinRoute,
+  DigitalizareFirmeInstalatiiRoute: DigitalizareFirmeInstalatiiRoute,
   HvacRoute: HvacRoute,
   InformatiiLegaleRoute: InformatiiLegaleRoute,
   InstalatiiElectriceRoute: InstalatiiElectriceRoute,
@@ -776,6 +797,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstalatiiStingereIncendiuRoute: InstalatiiStingereIncendiuRoute,
   InstalatiiTermiceRoute: InstalatiiTermiceRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  MagazinRoute: MagazinRoute,
   PdfInDwgRoute: PdfInDwgRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PoliticaDeConfidentialitateRoute: PoliticaDeConfidentialitateRoute,
@@ -787,12 +809,12 @@ const rootRouteChildren: RootRouteChildren = {
   TermeniSiConditiiRoute: TermeniSiConditiiRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnAboutRoute: EnAboutRoute,
-  EnShopRoute: EnShopRoute,
   EnAutocadDraftingRoute: EnAutocadDraftingRoute,
   EnCookiesRoute: EnCookiesRoute,
   EnPortfolioRoute: EnPortfolioRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnRevitMepOutsourcingRoute: EnRevitMepOutsourcingRoute,
+  EnShopRoute: EnShopRoute,
   BlogIndexRoute: BlogIndexRoute,
   EnIndexRoute: EnIndexRoute,
   EnBlogSlugRoute: EnBlogSlugRoute,

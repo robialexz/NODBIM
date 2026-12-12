@@ -336,6 +336,25 @@ function Home() {
           </div>
         </section>
 
+        {/* DIGITALIZARE */}
+        <section className="blueprint-hero border-y border-border-strong">
+          <div className={`${wrap} ${sectionPad}`}>
+            <div className="blueprint-hero__copy max-w-3xl">
+              <p className="tech-label">Nou · Dalux · n8n · Claude AI</p>
+              <h2 className={`${h2} mt-4 text-graphite-foreground`}>
+                Firma ta de instalații încă merge pe hârtie și WhatsApp?
+              </h2>
+              <p className="mt-5 max-w-xl leading-relaxed text-graphite-foreground/80">
+                Pun șantierul în Dalux și biroul pe automat: de la cerere la ofertă și factură, cu
+                n8n și AI. Diagnosticul pornește de la 2.500 RON.
+              </p>
+              <Link to="/digitalizare-firme-instalatii" className="btn btn-primary mt-7">
+                Vezi pachetele de digitalizare
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* PREȚURI */}
         <section id="preturi" className="pricing-section border-y border-border">
           <div className={`${wrap} ${sectionPad}`}>

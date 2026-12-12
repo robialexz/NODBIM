@@ -7,6 +7,7 @@ import { articles, type Article } from "./blog";
 import { englishArticles, getEnglishArticle } from "./blog-en";
 import { enAbout, enDrafting, enOutsourcing } from "./en-content";
 import { guide, guideFaq, guidePath } from "./guide-proiectare-3d";
+import { digital, digitalFaq, digitalPackages, digitalPath } from "./digitalizare-content";
 import { faq, process, serviceHref, services } from "./home-content";
 import { enHomePath, enRootPath, type Locale } from "./i18n";
 import { estimateLabel, jobRates, packagePrice } from "./pricing";
@@ -32,6 +33,7 @@ const staticPaths = new Set([
   "/blog",
   "/en/blog",
   guidePath,
+  digitalPath,
   "/revit-mep",
   "/hvac",
   "/instalatii-termice",
@@ -77,6 +79,7 @@ export function markdownResponseForPath(pathname: string): Response | null {
   if (clean === "/") return simpleMdResponse(homeMarkdown());
   if (clean === enRootPath) return simpleMdResponse(enHomeMarkdown());
   if (clean === guidePath) return simpleMdResponse(guideMarkdown());
+  if (clean === digitalPath) return simpleMdResponse(digitalMarkdown());
   if (clean === "/magazin" || clean === "/en/shop") {
     const { title, description, faq } = shopCopy(clean === "/en/shop");
     return simpleMdResponse(
@@ -182,6 +185,7 @@ function homeMarkdown(): string {
     `- [Stingere incendiu](${base()}/instalatii-stingere-incendiu): sprinklere, hidranți interiori și exteriori, stații de pompare`,
     `- [Desenare AutoCAD](${base()}/autocad-dwg): redesenare planuri din PDF, scanare sau schiță, corecturi, pregătire pentru tipărit`,
     `- [PDF în DWG](${base()}/pdf-in-dwg): plan în PDF sau scanat, redesenat manual în AutoCAD, la scară`,
+    `- [Digitalizare firme de instalații](${base()}${digitalPath}): ${digital.description}`,
     ``,
     `## Mostră HVAC și verificarea predării`,
     ``,
@@ -695,4 +699,19 @@ export function agentDescriptorJson(): string {
     null,
     2,
   );
+}
+
+function digitalMarkdown(): string {
+  return [
+    `# ${digital.title}`,
+    digital.description,
+    `## Pachete și prețuri`,
+    ...digitalPackages.map(
+      (p) =>
+        `### ${p.name}: ${p.price} (${p.unit})\n\n${p.tagline} ${p.note}\n\n${p.items.map((i) => `- ${i}`).join("\n")}`,
+    ),
+    `## Întrebări frecvente`,
+    ...digitalFaq.map(([q, a]) => `### ${q}\n\n${a}`),
+    base() + digitalPath,
+  ].join("\n\n");
 }

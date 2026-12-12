@@ -72,6 +72,7 @@ const copy = {
       },
     ] as ServiceCategory[],
     links: [
+      { label: "Digitalizare", href: "/digitalizare-firme-instalatii" },
       { label: "Magazin", href: "/magazin" },
       { label: "Exemple", href: "/portofoliu" },
       { label: "Ghiduri", href: "/blog" },

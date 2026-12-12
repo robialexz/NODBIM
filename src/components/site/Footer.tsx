@@ -35,6 +35,7 @@ const copy = {
       { label: "Stingere incendiu", href: "/instalatii-stingere-incendiu" },
       { label: "Desenare AutoCAD", href: "/autocad-dwg" },
       { label: "PDF în DWG", href: "/pdf-in-dwg" },
+      { label: "Digitalizare firme de instalații", href: "/digitalizare-firme-instalatii" },
     ],
     siteTitle: "Site",
     site: [
