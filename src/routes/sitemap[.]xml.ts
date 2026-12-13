@@ -35,7 +35,7 @@ const entries: SitemapEntry[] = [
   },
   { path: "/revit-mep", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.9" },
   { path: "/hvac", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
-  { path: "/instalatii-termice", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
+  { path: "/instalatii-termice", lastmod: "2026-12-13", changefreq: "monthly", priority: "0.8" },
   { path: "/instalatii-sanitare", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
   { path: "/instalatii-electrice", lastmod: "2026-12-09", changefreq: "monthly", priority: "0.8" },
   {
