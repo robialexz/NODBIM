@@ -1240,9 +1240,11 @@ export function mountBimViewer(root, locale = "ro") {
       const scale = fit * zoom;
       const originX = width * 0.5 - dot(focus, right) * scale;
       const originY = height * 0.5 - dot(focus, down) * scale;
-      const project = (point) => [
-        originX + dot(point, right) * scale,
-        originY + dot(point, down) * scale,
+      const [rx, ry] = right.map((v) => v * scale);
+      const [ux, uy, uz] = down.map((v) => v * scale);
+      const project = ([x, y, z]) => [
+        originX + x * rx + y * ry,
+        originY + x * ux + y * uy + z * uz,
       ];
       const pan = (x, y) => plus(mul(right, x / scale), mul(down, y / scale));
       return { camera, project, scale, pan };
@@ -1277,6 +1279,19 @@ export function mountBimViewer(root, locale = "ro") {
       return sign !== 0;
     }
 
+    const fillColors = new WeakMap();
+    /** Culoarea unei fețe, calculată o singură dată pentru fiecare stare. */
+    function fillColor(fill, dim, inside) {
+      let colors = fillColors.get(fill);
+      if (!colors) fillColors.set(fill, (colors = []));
+      const blend = dim ? 0.55 : 0;
+      const shade = inside ? 0.62 : 1;
+      return (colors[(dim ? 2 : 0) + (inside ? 1 : 0)] ??=
+        "rgb(" +
+        fill.map((v, i) => Math.round(v * shade * (1 - blend) + [223, 226, 222][i] * blend)) +
+        ")");
+    }
+
     function drawPolygon(polygon, view) {
       const { ctx, project, camera, progress, selection, cut, width, height, hits, lines } = view;
       const open = cut < CUT_OFF && !polygon.ground;
@@ -1302,30 +1317,29 @@ export function mountBimViewer(root, locale = "ro") {
         if (!polygon) return;
       }
       const points = polygon.vertices.map(project);
-      if (
-        points.every((p) => p[0] < 0) ||
-        points.every((p) => p[0] > width) ||
-        points.every((p) => p[1] < 0) ||
-        points.every((p) => p[1] > height)
-      )
-        return;
+      let left = Infinity,
+        right = -Infinity,
+        top = Infinity,
+        bottom = -Infinity;
+      for (const [x, y] of points) {
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+      if (right < 0 || left > width || bottom < 0 || top > height) return;
       if (fade === 1) hits.push({ polygon, points });
-      const [r, g, b] = polygon.fill;
       const active = selection === polygon.group;
       const dim = selection && !active && polygon.group !== "structure";
-      const blend = dim ? 0.55 : 0;
-      const shade = inside ? 0.62 : 1;
-      const fill = [r, g, b].map((v, i) =>
-        Math.round(v * shade * (1 - blend) + [223, 226, 222][i] * blend),
-      );
+      const color = fillColor(polygon.fill, dim, inside);
       ctx.globalAlpha = fade;
-      ctx.fillStyle = "rgb(" + fill.join(",") + ")";
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.moveTo(...points[0]);
-      for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
+      ctx.moveTo(points[0][0], points[0][1]);
+      for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = ctx.fillStyle;
+      ctx.strokeStyle = color;
       ctx.lineWidth = 0.34;
       ctx.stroke();
       if (!polygon.stroke || inside) return;
@@ -1334,8 +1348,9 @@ export function mountBimViewer(root, locale = "ro") {
       ctx.beginPath();
       for (let i = 0; i < points.length; i++) {
         if (polygon.edges && !polygon.edges[i]) continue;
-        ctx.moveTo(...points[i]);
-        ctx.lineTo(...points[(i + 1) % points.length]);
+        const next = points[(i + 1) % points.length];
+        ctx.moveTo(points[i][0], points[i][1]);
+        ctx.lineTo(next[0], next[1]);
       }
       ctx.stroke();
     }
@@ -2243,11 +2258,12 @@ function mountControls(root, locale, listen, listeners, drawBim) {
     }
     tool("plus").disabled = goal.zoom >= MAX_ZOOM;
     tool("minus").disabled = goal.zoom <= MIN_ZOOM;
-    if (moving || (flowing && onScreen)) request();
+    if (moving || flowing) request();
   }
 
+  // În afara ecranului nu se desenează; observatorul reia desenul la revenire.
   function request() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame && onScreen) frame = requestAnimationFrame(draw);
   }
 
   function schedule() {

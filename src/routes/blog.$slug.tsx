@@ -6,57 +6,22 @@ import { MobileCta } from "@/components/site/MobileCta";
 import { CtaSection } from "@/components/site/CtaSection";
 import { ArticleSections } from "@/components/site/ArticleSections";
 import { canonicalUrl, site } from "@/lib/site-config";
-import { articles, getArticle, isArticleIndexed, type Article } from "@/lib/blog";
 import { hreflangLinks } from "@/lib/i18n";
 
 const organizationId = `${canonicalUrl("/")}#org`;
-const broadRelatedTags = new Set([
-  "revit mep",
-  "autocad",
-  "bim",
-  "hvac",
-  "dwg",
-  "pdf",
-  "documentație",
-  "documentație tehnică",
-]);
-const articleTagFrequency = articles.reduce((counts, article) => {
-  for (const tag of article.tags) {
-    const normalizedTag = tag.toLowerCase();
-    counts.set(normalizedTag, (counts.get(normalizedTag) ?? 0) + 1);
-  }
-  return counts;
-}, new Map<string, number>());
-
-function getRelatedArticles(article: Article): Article[] {
-  const topicTags = article.tags
-    .map((tag) => tag.toLowerCase())
-    .filter((tag) => !broadRelatedTags.has(tag) && (articleTagFrequency.get(tag) ?? 0) <= 3);
-  const topicTagSet = new Set(topicTags);
-
-  return articles
-    .filter((candidate) => candidate.slug !== article.slug)
-    .map((candidate) => ({
-      article: candidate,
-      overlap: candidate.tags.filter((tag) => topicTagSet.has(tag.toLowerCase())).length,
-    }))
-    .filter(({ overlap }) => overlap > 0)
-    .sort(
-      (left, right) =>
-        right.overlap - left.overlap ||
-        (right.article.updatedAt ?? right.article.date).localeCompare(
-          left.article.updatedAt ?? left.article.date,
-        ),
-    )
-    .slice(0, 3)
-    .map(({ article: relatedArticle }) => relatedArticle);
-}
-
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
+  // Textele ghidurilor se încarcă numai aici, nu în scriptul comun al site-ului.
+  loader: async ({ params }) => {
+    const { getArticle, getRelatedArticles, isArticleIndexed } = await import("@/lib/blog");
     const article = getArticle(params.slug);
     if (!article) throw notFound();
-    return { article };
+    return {
+      article,
+      indexed: isArticleIndexed(article.slug),
+      relatedArticles: getRelatedArticles(article).map(
+        ({ slug, title, description, readingTime }) => ({ slug, title, description, readingTime }),
+      ),
+    };
   },
   head: ({ loaderData }) => {
     const article = loaderData?.article;
@@ -87,7 +52,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: article.title },
         { name: "twitter:description", content: article.description },
-        ...(isArticleIndexed(article.slug) ? [] : [{ name: "robots", content: "noindex, follow" }]),
+        ...(loaderData.indexed ? [] : [{ name: "robots", content: "noindex, follow" }]),
       ],
       links: [
         { rel: "canonical", href: canonicalUrl(`/blog/${article.slug}`) },
@@ -188,8 +153,7 @@ const mepOfferByArticle: Record<string, string> = {
 };
 
 function ArticlePage() {
-  const { article } = Route.useLoaderData();
-  const relatedArticles = getRelatedArticles(article);
+  const { article, relatedArticles } = Route.useLoaderData();
   const mepOffer = mepOfferByArticle[article.slug];
 
   return (

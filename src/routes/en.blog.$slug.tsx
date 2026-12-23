@@ -6,13 +6,13 @@ import { Header } from "@/components/site/Header";
 import { MobileCta } from "@/components/site/MobileCta";
 import { canonicalUrl, site } from "@/lib/site-config";
 import { hreflangLinks } from "@/lib/i18n";
-import { getEnglishArticle } from "@/lib/blog-en";
 import { trackArticleInternalLinkClick } from "@/lib/analytics";
 
 const organizationId = `${canonicalUrl("/")}#org`;
 
 export const Route = createFileRoute("/en/blog/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getEnglishArticle } = await import("@/lib/blog-en");
     const article = getEnglishArticle(params.slug);
     if (!article) throw notFound();
     return { article };
