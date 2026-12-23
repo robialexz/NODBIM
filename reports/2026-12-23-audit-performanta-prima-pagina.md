@@ -26,6 +26,6 @@ Desktop had no late frames in any version; the main thread was busy 34% / 49% / 
 
 On a 390 × 844 phone the page is 18,724 px, about 22 screens. The quote form starts at 15,667 px. The prices start at about 9,500 px, the real anonymised sheets at 10,600 px and the section about the person doing the work at 13,900 px. The model chapters take the first four screens. The HVAC sample is presented twice and the main heading is repeated as a section heading. The hero uses green buttons and the header blue ones.
 
-Proposal, pending owner approval: hero with starting price and reply time; real sheets; services; price; who does the work; short form. Keep the 3D model but shorten its chapters, and move the Revit workflow, guides and digitalisation detail to their own pages.
+Proposal, declined by the owner on 23 December 2026 (the page keeps its current structure): hero with starting price and reply time; real sheets; services; price; who does the work; short form. Keep the 3D model but shorten its chapters, and move the Revit workflow, guides and digitalisation detail to their own pages.
 
 Traffic is a separate problem. The 13 December Search Console snapshot recorded 2 indexed pages, 10 clicks in 90 days and no external links. That volume is too small to measure page conversion.
