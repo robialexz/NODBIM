@@ -1075,3 +1075,45 @@ export function isArticleIndexed(slug: string): boolean {
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
+
+const broadRelatedTags = new Set([
+  "revit mep",
+  "autocad",
+  "bim",
+  "hvac",
+  "dwg",
+  "pdf",
+  "documentație",
+  "documentație tehnică",
+]);
+const articleTagFrequency = articles.reduce((counts, article) => {
+  for (const tag of article.tags) {
+    const normalizedTag = tag.toLowerCase();
+    counts.set(normalizedTag, (counts.get(normalizedTag) ?? 0) + 1);
+  }
+  return counts;
+}, new Map<string, number>());
+
+export function getRelatedArticles(article: Article): Article[] {
+  const topicTags = article.tags
+    .map((tag) => tag.toLowerCase())
+    .filter((tag) => !broadRelatedTags.has(tag) && (articleTagFrequency.get(tag) ?? 0) <= 3);
+  const topicTagSet = new Set(topicTags);
+
+  return articles
+    .filter((candidate) => candidate.slug !== article.slug)
+    .map((candidate) => ({
+      article: candidate,
+      overlap: candidate.tags.filter((tag) => topicTagSet.has(tag.toLowerCase())).length,
+    }))
+    .filter(({ overlap }) => overlap > 0)
+    .sort(
+      (left, right) =>
+        right.overlap - left.overlap ||
+        (right.article.updatedAt ?? right.article.date).localeCompare(
+          left.article.updatedAt ?? left.article.date,
+        ),
+    )
+    .slice(0, 3)
+    .map(({ article: relatedArticle }) => relatedArticle);
+}
