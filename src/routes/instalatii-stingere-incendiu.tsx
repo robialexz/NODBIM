@@ -1,10 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
-import sprinklerePlan from "@/assets/synthetic-sprinklere-plan.svg";
-import hero3d from "@/assets/hero-3d.webp";
-import hero3d640 from "@/assets/hero-3d-640.webp";
-import hero3d960 from "@/assets/hero-3d-960.webp";
 
 const title = "Modelare 3D instalații de stingere incendiu în Revit · NOD BIM";
 const description =
@@ -63,21 +60,7 @@ export const Route = createFileRoute("/instalatii-stingere-incendiu")({
           body: "Rețeaua de sprinklere se întâlnește cu tubulatura de ventilare, jgheaburile de cabluri și grinzile. În modelul comun, suprapunerile se văd în secțiune și se pot rezolva înainte de montaj.",
         },
       ]}
-      images={[
-        {
-          src: sprinklerePlan,
-          alt: "Plan explicativ cu rețea de sprinklere, conductă principală, ramificații și hidrant interior, scenariu fictiv",
-          caption: "Plan sprinklere · ilustrativ",
-          meta: "PSI-01",
-        },
-        {
-          src: hero3d,
-          srcSet: `${hero3d640} 640w, ${hero3d960} 960w, ${hero3d} 1200w`,
-          alt: "Ilustrație 3D: instalații din mai multe discipline în același model",
-          caption: "Ilustrație · model multi-disciplinar",
-          meta: "MEP-3D",
-        },
-      ]}
+      images={serviceImages("si-01")}
       deliverables={[
         "model 3D Revit al rețelelor de stingere (RVT)",
         "planuri de nivel sprinklere și hidranți",

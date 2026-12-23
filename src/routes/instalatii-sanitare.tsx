@@ -1,10 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
-import sanitareSchema from "@/assets/synthetic-sanitare-schema.svg";
-import hero3d from "@/assets/hero-3d.webp";
-import hero3d640 from "@/assets/hero-3d-640.webp";
-import hero3d960 from "@/assets/hero-3d-960.webp";
 
 const title = "Modelare 3D instalații sanitare și canalizare în Revit · NOD BIM";
 const description =
@@ -71,21 +68,7 @@ export const Route = createFileRoute("/instalatii-sanitare")({
           body: "Canalizarea cu pantă are cea mai mică libertate de traseu. Când toate instalațiile sunt în același model, conflictele cu ventilația, încălzirea sau structura se văd în secțiune înainte de șantier.",
         },
       ]}
-      images={[
-        {
-          src: sanitareSchema,
-          alt: "Schemă explicativă pe coloane: apă rece, apă caldă, recirculare și canalizare pe trei niveluri, scenariu fictiv",
-          caption: "Schemă pe coloane · ilustrativ",
-          meta: "SAN-01",
-        },
-        {
-          src: hero3d,
-          srcSet: `${hero3d640} 640w, ${hero3d960} 960w, ${hero3d} 1200w`,
-          alt: "Ilustrație 3D: instalații din mai multe discipline în același model",
-          caption: "Ilustrație · model multi-disciplinar",
-          meta: "MEP-3D",
-        },
-      ]}
+      images={serviceImages("is-01")}
       deliverables={[
         "model 3D Revit al rețelelor sanitare (RVT)",
         "planuri de nivel apă și canalizare",

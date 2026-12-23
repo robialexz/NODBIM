@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
-import projTermice from "@/assets/proj-termice.webp";
-import projSheet from "@/assets/proj-sheet.webp";
 
 const title = "Proiect instalații termice și încălzire: planșe în Revit · NOD BIM";
 const description =
@@ -105,20 +104,7 @@ export const Route = createFileRoute("/instalatii-termice")({
           items: ["planuri de nivel", "secțiuni", "schemă coloane", "legende", "note tehnice"],
         },
       ]}
-      images={[
-        {
-          src: projTermice,
-          alt: "Plan nivel instalații termice realizat în Revit, cu trasee de conducte, radiatoare și distribuitoare",
-          caption: "Termice · Plan nivel",
-          meta: "Revit MEP",
-        },
-        {
-          src: projSheet,
-          alt: "Planșă tehnică de instalații termice cu legendă, indicator și note",
-          caption: "Planșă cu indicator",
-          meta: "SH-T01",
-        },
-      ]}
+      images={serviceImages("it-01")}
       deliverables={[
         "planuri de încălzire pe niveluri",
         "schemă a instalației, pe baza datelor furnizate",

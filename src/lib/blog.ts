@@ -96,7 +96,7 @@ export const articles: Article[] = [
             label: "Autodesk Revit: adăugarea izolației pe tubulatură",
             href: "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-BB1F39AE-1736-4E18-8916-3ADCFB03EF83.htm",
           },
-          { label: "Vezi mostra HVAC și checklistul de planșe", href: "/portofoliu" },
+          { label: "Vezi planșele demonstrative și checklistul de planșe", href: "/portofoliu" },
           { label: "Solicită o ofertă pentru planșe Revit MEP", href: "/#estimare" },
         ],
       },
@@ -596,11 +596,11 @@ export const articles: Article[] = [
     date: "2026-08-21",
     updatedAt: "2026-11-23",
     image: {
-      src: "/resurse/nodbim-hvac-sample-preview.webp",
-      socialSrc: "/resurse/nodbim-hvac-sample-preview.png",
-      alt: "Mostră demonstrativă NOD BIM cu plan HVAC, tabel de echipamente și legendă",
+      src: "/resurse/plansa-hv-01-ro-960.webp",
+      socialSrc: "/resurse/plansa-hv-01-ro-960.webp",
+      alt: "Planșă de ventilare din setul demonstrativ NOD BIM, cu canale dimensionate, debite și tabele",
       caption:
-        "Mostră PDF sintetică pentru prezentarea livrabilelor. Nu este proiect de client și nu se folosește la execuție.",
+        "Planșă demonstrativă, clădire fictivă. Nu este proiect de client și nu se folosește la execuție.",
       width: 960,
       height: 679,
     },
@@ -672,7 +672,10 @@ export const articles: Article[] = [
         ],
         links: [
           { label: "Modelare Revit MEP și planșe de instalații", href: "/revit-mep" },
-          { label: "Descarcă mostra HVAC PDF", href: "/resurse/nodbim-hvac-plant-room-sample.pdf" },
+          {
+            label: "Descarcă setul demonstrativ (PDF)",
+            href: "/resurse/nodbim-set-demonstrativ-ro.pdf",
+          },
           {
             label: "Vezi checklistul de predare a planșelor",
             href: "/resurse/revit-mep-sheet-issue-checklist-ro.csv",
@@ -768,11 +771,11 @@ export const articles: Article[] = [
     date: "2026-08-21",
     updatedAt: "2026-11-30",
     image: {
-      src: "/resurse/nodbim-hvac-sample-preview.webp",
-      socialSrc: "/resurse/nodbim-hvac-sample-preview.png",
-      alt: "Previzualizare a unui PDF vectorial demonstrativ cu plan HVAC, tabel de echipamente și legendă",
+      src: "/resurse/plansa-is-01-ro-960.webp",
+      socialSrc: "/resurse/plansa-is-01-ro-960.webp",
+      alt: "Planșă de instalații sanitare din setul demonstrativ NOD BIM, cu obiecte sanitare, conducte și coloane",
       caption:
-        "Exemplu sintetic de PDF pentru revizuirea conținutului și a formatului. Nu este proiect de client și nu se folosește la execuție.",
+        "Planșă demonstrativă, clădire fictivă. Nu este proiect de client și nu se folosește la execuție.",
       width: 960,
       height: 679,
     },
@@ -843,8 +846,8 @@ export const articles: Article[] = [
             href: "/revit-mep#modelare-din-planuri",
           },
           {
-            label: "Descarcă mostra PDF pentru camera tehnică HVAC",
-            href: "/resurse/nodbim-hvac-plant-room-sample.pdf",
+            label: "Descarcă setul demonstrativ de planșe (PDF)",
+            href: "/resurse/nodbim-set-demonstrativ-ro.pdf",
           },
           {
             label: "Descarcă checklistul de predare a planșelor",

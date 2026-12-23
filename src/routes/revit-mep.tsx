@@ -2,15 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { RevitPilot } from "@/components/site/RevitPilot";
 import { estimateLabel } from "@/lib/pricing";
+import { serviceImages, sheetDetail, sheetFull, sheetImage } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
 import { hreflangLinks } from "@/lib/i18n";
-import hero3d from "@/assets/hero-3d.webp";
-import hero3d640 from "@/assets/hero-3d-640.webp";
-import hero3d960 from "@/assets/hero-3d-960.webp";
-import projSectiune from "@/assets/proj-sectiune.webp";
-import projSectiune640 from "@/assets/proj-sectiune-640.webp";
-import projSheet from "@/assets/proj-sheet.webp";
-import projSheet640 from "@/assets/proj-sheet-640.webp";
 
 const title = "Modelare 3D instalații în Revit — orice tip de instalație · NOD BIM";
 const description =
@@ -93,26 +87,22 @@ export const Route = createFileRoute("/revit-mep")({
       ]}
       images={[
         {
-          src: hero3d,
-          srcSet: `${hero3d640} 640w, ${hero3d960} 960w, ${hero3d} 1200w`,
-          alt: "Model 3D Revit MEP cu trasee de ventilare, conducte și echipamente de instalații",
-          caption: "Model 3D Revit MEP",
-          meta: "MEP-3D-01",
+          src: "/resurse/model-etaj-1200.webp",
+          alt: "Model 3D al unui etaj demonstrativ cu ventilare, încălzire, sanitare, electrice și sprinklere",
+          width: 1200,
+          height: 800,
+          caption: "Model 3D · etaj demonstrativ",
+          meta: "5 discipline",
         },
         {
-          src: projSectiune,
-          srcSet: `${projSectiune640} 640w, ${projSectiune} 1200w`,
-          alt: "Secțiune printr-un model Revit MEP cu tubulaturi, conducte și susțineri",
-          caption: "Secțiune din model",
-          meta: "SEC-01",
+          src: "/resurse/model-hol-1200.webp",
+          alt: "Secțiune prin modelul 3D: canalele trec pe sub grindă, iar ramurile de sprinklere pe deasupra lor",
+          width: 1200,
+          height: 800,
+          caption: "Secțiune prin hol",
+          meta: "Model 3D",
         },
-        {
-          src: projSheet,
-          srcSet: `${projSheet640} 640w, ${projSheet} 1600w`,
-          alt: "Sheet Revit cu vederi, secțiuni, legende și indicator pentru instalații",
-          caption: "Sheet organizat",
-          meta: "SH-01",
-        },
+        ...serviceImages("co-01").slice(1),
       ]}
       deliverables={[
         "fișier RVT editabil, când face parte din scopul lucrării",
@@ -200,65 +190,60 @@ export const Route = createFileRoute("/revit-mep")({
             </ol>
             <p className="mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
               Formatul IFC se stabilește în ofertă, dacă este necesar pentru schimbul de model.
-              PDF-ul și IFC-ul de mai jos sunt exemple sintetice separate, nu exporturi pereche din
-              același RVT și nu reprezintă un proiect de client.
+              PDF-ul și IFC-ul de mai jos descriu același etaj fictiv și sunt generate din aceleași
+              date. Nu sunt exportate dintr-un RVT și nu reprezintă un proiect de client.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#estimare" className="btn btn-primary">
                 Cere ofertă pentru planurile tale
               </a>
               <a
-                href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+                href="/resurse/nodbim-set-demonstrativ-ro.pdf"
                 className="btn"
                 target="_blank"
                 rel="noreferrer"
               >
-                Deschide mostra HVAC (PDF)
+                Deschide setul de planșe (PDF)
               </a>
-              <a href="/resurse/nodbim-mep-demo.ifc" className="btn" download>
+              <a href="/resurse/nodbim-etaj-demonstrativ.ifc" className="btn" download>
                 Descarcă modelul demonstrativ (IFC)
               </a>
             </div>
           </div>
           <figure className="min-w-0 overflow-hidden border border-border-strong bg-white">
             <img
-              src="/resurse/nodbim-hvac-sample-preview.webp"
-              alt="Previzualizare a planșei HVAC demonstrative: plan de cameră tehnică, echipamente, legendă și notă de proiect"
-              width={960}
-              height={679}
+              {...sheetImage("hv-01", "ro")}
+              sizes="(min-width: 1024px) 480px, calc(100vw - 80px)"
+              alt="Plan de ventilare al etajului demonstrativ, cu canale dimensionate, difuzoare și debite"
               loading="lazy"
               decoding="async"
               className="block h-auto w-full"
             />
             <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-              <strong>Proveniență:</strong> fișierele sunt create pentru prezentare, cu date
-              sintetice. PDF-ul este o schemă grafică și precizează că nu a fost modelat sau validat
-              în Revit. IFC-ul este un model HVAC separat, cu centrală de tratare a aerului,
-              tubulaturi, conducte și suporturi; nu este conversia planșei PDF și nici un livrabil
-              validat pentru execuție.
+              <strong>Proveniență:</strong> planșa face parte dintr-un set de șase, desenat pentru
+              prezentare. Clădirea este fictivă, iar documentele nu se folosesc la execuție.
             </figcaption>
           </figure>
         </div>
       </section>
       <section aria-labelledby="hvac-traversare-heading" className="my-10">
         <h2 id="hvac-traversare-heading" className="text-2xl md:text-3xl">
-          Plan, vedere 3D și secțiune pentru același traseu HVAC
+          Un canal care nu încăpea sub grindă
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground/80">
-          Compară traseul în plan cu trecerea pe sub grindă. Secțiunea arată cotele tubulaturii și
-          spațiul disponibil pentru izolație și suporturi.
+          Canalul de 400×250 din varianta inițială cere 350 mm, cu izolație și suport. Sub grindă
+          sunt 300 mm. La 160 mm înălțime canalul încape: pornește cu 600×160 și ajunge la grindă cu
+          500×160, la aproape aceeași viteză a aerului. Proiectantul decide și confirmă calculul.
         </p>
         <img
-          src="/resurse/nodbim-hvac-traversare-grinda.png"
-          alt="Plan 2D, vedere axonometrică și secțiune printr-o tubulatură de ventilare care trece sub grindă"
-          width={1123}
-          height={793}
+          {...sheetDetail("co-01", "ro")}
+          alt="Secțiune cotată prin hol: canalul de ventilare izolat trece pe sub grindă, lângă jgheabul de cabluri și conducta de sprinklere"
           loading="lazy"
           decoding="async"
           className="mt-5 h-auto w-full max-w-4xl border border-border-strong"
         />
-        <a href="/resurse/nodbim-hvac-traversare-grinda.pdf" className="btn mt-4" download>
-          Descarcă planșa HVAC V-01 (PDF)
+        <a href={sheetFull("co-01", "ro")} className="btn mt-4" target="_blank" rel="noreferrer">
+          Deschide planșa CO-01
         </a>
       </section>
       <section aria-labelledby="pregatire-model-heading" className="my-10">

@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Box, DraftingCompass } from "lucide-react";
-import WorkflowShowcase from "@/components/site/WorkflowShowcase";
+import CoordinationDemo from "@/components/site/CoordinationDemo";
 import { BimHomeScene } from "@/components/site/BimHomeScene";
 import { EnEstimate, EnFaq } from "@/components/site/EnSections";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { MobileCta } from "@/components/site/MobileCta";
+import { SheetGallery } from "@/components/site/SheetGallery";
 import { Reveal } from "@/components/site/Reveal";
 import { englishArticles } from "@/lib/blog-en";
 import { enDrafting, enOutsourcing } from "@/lib/en-content";
@@ -85,7 +86,7 @@ function EnglishHome() {
       <Header />
       <main id="continut">
         <BimHomeScene locale="en" />
-        <WorkflowShowcase en={true} />
+        <CoordinationDemo locale="en" />
 
         <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
           <div className="max-w-3xl">
@@ -194,19 +195,20 @@ function EnglishHome() {
         <section className="border-y border-border-strong bg-sheet">
           <div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
             <Reveal>
-              <p className="tech-label text-primary">Work samples</p>
-              <h2 className="mt-4 text-3xl md:text-4xl">See what the published samples show</h2>
+              <h2 className="text-3xl md:text-4xl">The same floor, drawn by discipline</h2>
               <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-                Review anonymised fragments from one real drawing set, a sample HVAC PDF and a sheet
-                issue checklist. Synthetic illustrations are labelled separately, with clear limits
-                on what each example demonstrates.
+                Sheets of the fictional floor in the 3D model above, drawn to scale. Each one opens
+                in full.
               </p>
             </Reveal>
+            <div className="mt-10">
+              <SheetGallery locale="en" codes={["hv-01", "it-01", "si-01"]} />
+            </div>
             <Link
               to="/en/portfolio"
               className="tech-label mt-6 inline-flex min-h-11 items-center gap-2 text-primary hover:underline"
             >
-              Review samples and evidence <ArrowUpRight aria-hidden="true" className="size-4" />
+              See all sheets <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </section>

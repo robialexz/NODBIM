@@ -1,0 +1,481 @@
+.coord-frame {
+  --supply: var(--primary);
+  --extract: #a8641a;
+  --fire: #b3261e;
+  --bad: #b42318;
+  --warn: #8a5a00;
+  --good: #1b6e45;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--sheet);
+}
+
+.coord-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-strong);
+}
+.coord-option {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0.7rem 1.25rem;
+  cursor: pointer;
+  line-height: 1.35;
+  box-shadow: inset 0 -3px 0 transparent;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.coord-option + .coord-option {
+  border-left: 1px solid var(--border);
+}
+.coord-option strong {
+  font-weight: 600;
+}
+.coord-option span {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.coord-option:hover {
+  background: var(--paper);
+}
+.coord-option:has(:checked) {
+  background: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--primary);
+}
+.coord-option:has(:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: -4px;
+}
+
+.coord-caption {
+  padding: 0.75rem 1.25rem 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.coord-section {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  stroke-linejoin: round;
+}
+.coord-section--wide {
+  padding: 0.35rem 0;
+}
+.coord-section--narrow {
+  display: none;
+}
+
+/* Straturi care se schimbă între secțiunea la grindă și cea dintre grinzi */
+.coord-layer {
+  transition: opacity 320ms ease;
+}
+.coord-layer[data-off="true"] {
+  opacity: 0;
+}
+
+.coord-hatch-concrete rect {
+  fill: #e9eef4;
+}
+.coord-hatch-concrete path {
+  stroke: #a9b7c7;
+  stroke-width: 5;
+}
+.coord-hatch-concrete circle {
+  fill: #a9b7c7;
+}
+.coord-hatch-wall rect {
+  fill: #f6f8fb;
+}
+.coord-hatch-wall path {
+  stroke: #b9c5d3;
+  stroke-width: 4;
+}
+.coord-hatch-wool rect {
+  fill: none;
+}
+.coord-hatch-wool path {
+  stroke: #8fa9cf;
+  stroke-width: 4;
+}
+.coord-hatch-clash rect {
+  fill: rgb(180 35 24 / 22%);
+}
+.coord-hatch-clash path {
+  stroke: var(--bad);
+  stroke-width: 9;
+}
+
+.coord-concrete,
+.coord-wall {
+  stroke: var(--foreground);
+  stroke-width: 9;
+}
+.coord-wall {
+  stroke-width: 6;
+}
+.coord-hidden {
+  fill: none;
+  stroke: #71859c;
+  stroke-width: 3;
+  stroke-dasharray: 24 14;
+}
+.coord-break {
+  stroke: var(--sheet);
+  stroke-width: 14;
+}
+.coord-beyond {
+  fill: #f6f8fb;
+  stroke: #c3cedb;
+  stroke-width: 3;
+}
+.coord-center {
+  fill: none;
+  stroke: #71859c;
+  stroke-width: 2.5;
+  stroke-dasharray: 40 10 8 10;
+}
+.coord-steel rect {
+  fill: #cfd8e3;
+  stroke: #435468;
+  stroke-width: 3;
+}
+.coord-rod {
+  fill: none;
+  stroke: #435468;
+  stroke-width: 8;
+}
+.coord-nut {
+  stroke: #435468;
+  stroke-width: 10;
+}
+.coord-supply {
+  fill: #e3ecfa;
+  stroke: var(--supply);
+  stroke-width: 4;
+}
+.coord-extract {
+  fill: #f8eddd;
+  stroke: var(--extract);
+  stroke-width: 4;
+}
+.coord-cut {
+  stroke-width: 8;
+}
+.coord-diagonal {
+  fill: none;
+  stroke: var(--supply);
+  stroke-width: 2.5;
+  opacity: 0.6;
+}
+.coord-diagonal--extract {
+  stroke: var(--extract);
+}
+.coord-wool {
+  fill: #f2f6fc;
+  stroke: #6d8dbd;
+  stroke-width: 3;
+}
+.coord-sprinkler-pipe {
+  fill: none;
+  stroke: var(--fire);
+  stroke-width: 26;
+}
+.coord-sprinkler-head {
+  fill: var(--sheet);
+  stroke: var(--fire);
+  stroke-width: 5;
+}
+.coord-main {
+  fill: var(--fire);
+}
+.coord-bore {
+  fill: var(--sheet);
+}
+.coord-clamp {
+  fill: var(--sheet);
+  stroke: #435468;
+  stroke-width: 5;
+}
+.coord-tray {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 7;
+}
+.coord-cable {
+  fill: #dfe6ee;
+  stroke: #435468;
+  stroke-width: 3;
+}
+.coord-ceiling rect {
+  fill: #dfe6ee;
+  stroke: #71859c;
+  stroke-width: 3;
+}
+.coord-ceiling path {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 5;
+}
+.coord-ceiling .coord-ceiling-line {
+  stroke: #71859c;
+  stroke-width: 3;
+  stroke-dasharray: 24 14;
+}
+.coord-gap {
+  fill: rgb(27 110 69 / 20%);
+}
+.coord-gap.is-warn {
+  fill: rgb(200 130 0 / 45%);
+}
+.coord-overlap {
+  stroke: var(--bad);
+  stroke-width: 7;
+}
+.coord-limit {
+  fill: none;
+  stroke-width: 9;
+}
+.coord-limit.is-good {
+  stroke: var(--good);
+}
+.coord-limit.is-warn {
+  stroke: var(--warn);
+}
+.coord-limit.is-bad {
+  stroke: var(--bad);
+}
+
+.coord-section text {
+  fill: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+/* Fond alb în jurul literelor, ca hașura să nu le taie */
+.coord-text text {
+  paint-order: stroke;
+  stroke: var(--sheet);
+  stroke-width: 0.42em;
+}
+.coord-section .is-sub {
+  fill: var(--muted-foreground);
+}
+.coord-section .is-strong {
+  font-weight: 600;
+}
+.coord-section text.is-supply {
+  fill: #0f3f94;
+  stroke: #e3ecfa;
+}
+.coord-section .is-callout {
+  font-size: 1.2em;
+}
+.coord-section text.is-bad,
+.coord-section .is-bad text {
+  fill: var(--bad);
+  font-weight: 600;
+}
+.coord-section text.is-warn,
+.coord-section .is-warn text {
+  fill: var(--warn);
+  font-weight: 600;
+}
+.coord-section text.is-good,
+.coord-section .is-good text {
+  fill: var(--good);
+  font-weight: 600;
+}
+.coord-leader {
+  fill: none;
+  stroke: #71859c;
+  stroke-width: 3;
+}
+.coord-dot {
+  fill: var(--foreground);
+}
+.coord-dims path {
+  fill: none;
+  stroke: #435468;
+  stroke-width: 3;
+}
+.coord-dims .is-bad path {
+  stroke: var(--bad);
+}
+.coord-dims .is-good path {
+  stroke: var(--good);
+}
+.coord-dims .is-warn path {
+  stroke: var(--warn);
+}
+.coord-dims .coord-ext {
+  stroke: #b6c4d5;
+  stroke-width: 2.5;
+}
+.coord-dims .coord-tick {
+  stroke-width: 6;
+}
+.coord-dims .coord-triangle {
+  fill: #435468;
+}
+.coord-dims .coord-axis {
+  stroke: #71859c;
+  stroke-width: 2.5;
+  stroke-dasharray: 60 14 10 14;
+}
+.coord-bubble {
+  fill: var(--sheet);
+  stroke: #435468;
+  stroke-width: 4;
+}
+
+.coord-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  border-top: 1px solid var(--border-strong);
+}
+.coord-control {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.25rem;
+}
+.coord-control label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.coord-control output {
+  font-variant-numeric: tabular-nums;
+}
+.coord-control input {
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.coord-control p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.coord-verdict {
+  display: flex;
+  align-items: center;
+  min-height: 5.75rem;
+  padding: 1rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--bad);
+  background: #fdf1ef;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+.coord-verdict[data-status="ok"] {
+  color: var(--good);
+  background: #edf6f1;
+}
+.coord-verdict[data-status="tight"] {
+  color: var(--warn);
+  background: #fdf5e4;
+}
+
+.coord-readings {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--border);
+}
+.coord-readings > div {
+  padding: 0.85rem 1.25rem;
+}
+.coord-readings > div + div {
+  border-left: 1px solid var(--border);
+}
+.coord-readings dt {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.coord-readings dd {
+  margin-top: 0.15rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.coord-readings dd[data-bad="true"] {
+  color: var(--bad);
+}
+
+@media (max-width: 899px) {
+  .coord-section--wide {
+    display: none;
+  }
+  .coord-section--narrow {
+    display: block;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+  .coord-caption {
+    padding-bottom: 0.6rem;
+  }
+  .coord-panel {
+    grid-template-columns: 1fr;
+  }
+  .coord-readings {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .coord-readings > div {
+    border-top: 1px solid var(--border);
+    margin-top: -1px;
+  }
+  .coord-readings > div:nth-child(odd) {
+    border-left: 0;
+  }
+  .coord-readings > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .coord-options {
+    grid-template-columns: 1fr;
+  }
+  .coord-option {
+    padding: 0.7rem 1rem;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+  .coord-option + .coord-option {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+  .coord-option:has(:checked) {
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+  .coord-caption,
+  .coord-control,
+  .coord-readings > div {
+    padding-inline: 1rem;
+  }
+  .coord-readings dd {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .coord-verdict {
+    min-height: 7.5rem;
+    padding: 0.9rem 1rem;
+    align-items: flex-start;
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coord-layer,
+  .coord-option,
+  .coord-verdict {
+    transition: none;
+  }
+}

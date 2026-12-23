@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
-import projElectrice from "@/assets/proj-electrice.webp";
-import hero2d from "@/assets/hero-2d.webp";
 
 const title = "Modelare 3D instalații electrice în Revit · planșe · NOD BIM";
 const description =
@@ -64,20 +63,7 @@ export const Route = createFileRoute("/instalatii-electrice")({
           body: "Lucrarea acoperă desenarea și modelarea documentației. Dimensionările, verificările și avizele care necesită competență autorizată rămân în sarcina specialiștilor cu drept de semnătură.",
         },
       ]}
-      images={[
-        {
-          src: projElectrice,
-          alt: "Planșă de instalații electrice cu circuite de iluminat, prize, simboluri și legendă",
-          caption: "Electrice · Plan nivel",
-          meta: "EL-101",
-        },
-        {
-          src: hero2d,
-          alt: "Detaliu de planșă tehnică cu legendă de simboluri și note pentru instalații electrice",
-          caption: "Legendă și simboluri",
-          meta: "EL-LEG",
-        },
-      ]}
+      images={serviceImages("ie-01")}
       deliverables={[
         "planuri de iluminat și prize",
         "marcarea circuitelor și traseelor",

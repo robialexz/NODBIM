@@ -10,7 +10,7 @@
       </p>
       <div class="actions">
         <a class="button-link" href="/#estimare">Cere o ofertă <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
+        <a class="text-link" href="/resurse/nodbim-set-demonstrativ-ro.pdf"
           >Vezi mostra HVAC <span aria-hidden="true">↗</span></a
         >
       </div>
@@ -37,7 +37,7 @@
               >
                 <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" /></svg
             ></span>
-            Cameră tehnică · model MEP
+            Etaj de birouri · model MEP
           </div>
           <span class="viewer-subtitle" id="viewer-stage">Model complet</span>
         </div>
@@ -45,14 +45,15 @@
           <canvas
             id="bim-canvas"
             tabindex="0"
-            aria-label="Model 3D al instalațiilor. Săgețile stânga și dreapta rotesc modelul, iar Shift cu sus sau jos îl înclină. Tastele plus și minus controlează mărirea, iar 0 restabilește vederea."
+            aria-label="Model 3D al unui etaj demonstrativ de birouri, cu toate instalațiile. Săgețile stânga și dreapta rotesc modelul, iar Shift cu sus sau jos îl înclină. Tastele plus și minus controlează mărirea, iar 0 restabilește vederea."
           ></canvas>
           <p class="canvas-message" id="canvas-unavailable" hidden>
-            Vizualizarea 3D nu este disponibilă. <a href="#predare">Vezi planșa HVAC.</a>
+            Vizualizarea 3D nu este disponibilă. <a href="#predare">Vezi planșa de coordonare.</a>
           </p>
           <noscript
             ><p class="canvas-message">
-              Vizualizarea interactivă necesită JavaScript. <a href="#predare">Vezi planșa HVAC.</a>
+              Vizualizarea interactivă necesită JavaScript.
+              <a href="#predare">Vezi planșa de coordonare.</a>
             </p></noscript
           >
           <span class="axis-label" aria-hidden="true">Axonometrie</span>
@@ -227,11 +228,7 @@
             </button>
           </div>
         </div>
-        <div
-          class="layer-bar"
-          role="group"
-          aria-label="Inspectează un sistem sau un element din model"
-        >
+        <div class="layer-bar" role="group" aria-label="Evidențiază un sistem din model">
           <button class="layer" type="button" data-layer="architecture" aria-pressed="false">
             <span class="swatch"></span>Arhitectură
           </button>
@@ -239,40 +236,52 @@
             <span class="swatch"></span>Introducere
           </button>
           <button class="layer" type="button" data-layer="return" aria-pressed="false">
-            <span class="swatch"></span>Retur aer
-          </button>
-          <button class="layer" type="button" data-layer="hydronic" aria-pressed="false">
-            <span class="swatch"></span>Tur–retur apă
+            <span class="swatch"></span>Evacuare
           </button>
           <button class="layer" type="button" data-layer="ahu" aria-pressed="false">
-            <span class="swatch"></span>CTA</button
-          ><button class="layer" type="button" data-layer="fire" aria-pressed="false">
-            <span class="swatch"></span>Sprinklere</button
-          ><button class="layer" type="button" data-layer="electric" aria-pressed="false">
+            <span class="swatch"></span>CTA
+          </button>
+          <button class="layer" type="button" data-layer="heating" aria-pressed="false">
+            <span class="swatch"></span>Încălzire
+          </button>
+          <button class="layer" type="button" data-layer="plumbing" aria-pressed="false">
+            <span class="swatch"></span>Sanitare
+          </button>
+          <button class="layer" type="button" data-layer="fire" aria-pressed="false">
+            <span class="swatch"></span>Sprinklere
+          </button>
+          <button class="layer" type="button" data-layer="electric" aria-pressed="false">
             <span class="swatch"></span>Electrice
           </button>
         </div>
         <div class="detail-bar" role="group" aria-label="Privește de aproape">
-          <span class="detail-label" aria-hidden="true">Privește de aproape</span
-          ><button class="detail" type="button" data-detail="ahu-inside" aria-pressed="false">
-            Interior CTA</button
-          ><button class="detail" type="button" data-detail="valve" aria-pressed="false">
-            Vane</button
-          ><button class="detail" type="button" data-detail="diffuser" aria-pressed="false">
-            Difuzor</button
-          ><button class="detail" type="button" data-detail="flange" aria-pressed="false">
-            Îmbinare</button
-          ><button class="detail" type="button" data-detail="hanger" aria-pressed="false">
-            Suport</button
-          ><button class="detail" type="button" data-detail="sprinkler" aria-pressed="false">
-            Cap sprinkler</button
-          ><button class="detail" type="button" data-detail="panel" aria-pressed="false">
-            Tablou electric
+          <span class="detail-label" aria-hidden="true">Privește de aproape</span>
+          <button class="detail" type="button" data-detail="beam-section" aria-pressed="false">
+            Sub grinda 2
+          </button>
+          <button class="detail" type="button" data-detail="crossing" aria-pressed="false">
+            Sprinkler, canal
+          </button>
+          <button class="detail" type="button" data-detail="ahu-inside" aria-pressed="false">
+            CTA
+          </button>
+          <button class="detail" type="button" data-detail="manifold" aria-pressed="false">
+            Distribuitor
+          </button>
+          <button class="detail" type="button" data-detail="diffuser" aria-pressed="false">
+            Difuzor
+          </button>
+          <button class="detail" type="button" data-detail="wc" aria-pressed="false">
+            Perete WC
+          </button>
+          <button class="detail" type="button" data-detail="panel" aria-pressed="false">
+            Tablou
           </button>
         </div>
         <div class="inspector" id="inspector" aria-live="polite">
           <p class="property-hint" id="property-hint">
-            Selectează un element din model sau din legendă pentru a-i vedea proprietățile.
+            Apasă pe orice canal, conductă, radiator sau grindă ca să îi vezi dimensiunile și
+            cotele.
           </p>
           <div class="property-set" id="property-set" hidden>
             <div>
@@ -286,14 +295,14 @@
       <nav class="stage-nav" aria-label="Etapele modelului">
         <button type="button" data-stage="0"><span>01</span> Arhitectură</button>
         <button type="button" data-stage="1"><span>02</span> Ventilație</button>
-        <button type="button" data-stage="2"><span>03</span> Hidronică</button>
+        <button type="button" data-stage="2"><span>03</span> Încălzire, sanitare</button>
         <button type="button" data-stage="3"><span>04</span> Stingere, electrice</button>
         <button type="button" data-stage="4" aria-current="step">
           <span>05</span> Model complet
         </button>
       </nav>
       <figcaption class="model-description" id="model-description">
-        Model demonstrativ<span>
+        Etaj demonstrativ, clădire fictivă<span>
           · Trage pentru rotire. Dublu clic pe o piesă, ciupește sau folosește Ctrl și rotița pentru
           zoom.</span
         >
@@ -303,14 +312,15 @@
       <section class="beat" id="arhitectura" data-beat="0">
         <div class="beat-inner">
           <span class="beat-index">01 / ARHITECTURĂ</span>
-          <h2>Spațiul disponibil.</h2>
+          <h2>Etajul și grinzile.</h2>
           <p>
-            Planșeul, stâlpii și grinzile stabilesc gabaritul instalațiilor. Poziționăm traseele în
-            spațiul liber sub grinzi și lăsăm acces la echipamente.
+            Opt încăperi între axele 1–4 și A–D, pe 18 × 12 m. Tavanul fals este la +2,60 m, iar
+            fața de jos a grinzilor la +2,95 m. Canalele principale, jgheabul și conducta de
+            sprinklere trebuie să treacă prin cei 350 mm dintre ele.
           </p>
           <ul class="beat-details">
-            <li>Planșeu, stâlpi și grinzi</li>
-            <li>Spațiu liber sub grinzi</li>
+            <li>Grinzi de 300 × 550 mm la fiecare 6 m</li>
+            <li>Pereți secționați la 1,10 m, ca să se vadă încăperile</li>
           </ul>
           <button class="text-link beat-jump" type="button" data-open-stage="0">
             Arată în model ↑
@@ -320,14 +330,15 @@
       <section class="beat" id="ventilatie" data-beat="1">
         <div class="beat-inner">
           <span class="beat-index">02 / VENTILAȚIE</span>
-          <h2>Traseele de aer.</h2>
+          <h2>Aerul, pe sub grinzi.</h2>
           <p>
-            Introducerea și returul sunt urmărite de la centrala de tratare a aerului până la piese
-            terminale. Secțiunile arată gabaritul tubulaturii și poziția racordurilor.
+            Centrala din camera tehnică introduce 1400 m³/h. Canalul pleacă la 600 × 160 mm și
+            ajunge la 200 × 160 mm în capătul holului. Cu izolația de 30 mm, până la grindă rămân 40
+            mm.
           </p>
           <ul class="beat-details">
-            <li>Tubulatură de introducere în ocru</li>
-            <li>Tubulatură de retur în albastru-gri</li>
+            <li>Introducere în albastru, evacuare în ocru</li>
+            <li>8 difuzoare, 4 grile și 2 valve de evacuare</li>
           </ul>
           <button class="text-link beat-jump" type="button" data-open-stage="1">
             Arată în model ↑
@@ -336,15 +347,16 @@
       </section>
       <section class="beat" id="hidronica" data-beat="2">
         <div class="beat-inner">
-          <span class="beat-index">03 / HIDRONICĂ</span>
-          <h2>Tur și retur.</h2>
+          <span class="beat-index">03 / ÎNCĂLZIRE ȘI SANITARE</span>
+          <h2>Câte un circuit de radiator.</h2>
           <p>
-            Perechea de conducte și racordurile bateriei de la centrala de tratare a aerului apar în
-            același model cu tubulatura de ventilație.
+            Din distribuitorul aflat în camera tehnică pleacă 10 circuite Ø16 × 2, tur și retur,
+            până la fiecare radiator. La grupul sanitar, colectorul Ø110 coboară cu 2% spre coloană,
+            în peretele din spatele vaselor.
           </p>
           <ul class="beat-details">
-            <li>Conducte în verde petrol</li>
-            <li>Vane, racorduri și echipamente</li>
+            <li>Tur în roșu, retur în albastru</li>
+            <li>Apă rece Ø25, apă caldă Ø20</li>
           </ul>
           <button class="text-link beat-jump" type="button" data-open-stage="2">
             Arată în model ↑
@@ -353,15 +365,16 @@
       </section>
       <section class="beat" id="stingere-electrice" data-beat="3">
         <div class="beat-inner">
-          <span class="beat-index">04 / STINGERE ȘI ELECTRICE</span>
-          <h2>Loc pentru toate.</h2>
+          <span class="beat-index">04 / SPRINKLERE ȘI ELECTRICE</span>
+          <h2>Pe deasupra, printre grinzi.</h2>
           <p>
-            Sprinklerele trec printre canale, sub grinzi, iar jgheabul de cabluri ajunge la tablou
-            pe sub tubulatură. Fiecare traseu își păstrează culoarea și sistemul în model.
+            Conducta principală DN50 merge prin hol la +2,87 m. Ramurile DN25 urcă la +3,15 m și
+            trec peste canale, printre grinzi. Jgheabul de 200 × 60 mm pleacă din tabloul electric
+            și rămâne la +2,70 m.
           </p>
           <ul class="beat-details">
-            <li>Coloană, ramuri și capete de sprinkler</li>
-            <li>Tablou, jgheab de cabluri și iluminat</li>
+            <li>29 de capete de sprinkler</li>
+            <li>36 de corpuri de iluminat în plăci de 600 × 600 mm</li>
           </ul>
           <button class="text-link beat-jump" type="button" data-open-stage="3">
             Arată în model ↑
@@ -371,11 +384,16 @@
       <section class="beat" id="coordonare" data-beat="4">
         <div class="beat-inner">
           <span class="beat-index">05 / MODEL COMPLET</span>
-          <h2>Instalațiile în același model.</h2>
+          <h2>Totul încape sub grindă.</h2>
           <p>
-            Cu traseele și echipamentele laolaltă se pot verifica în secțiune trecerile între
-            discipline, cotele și spațiul disponibil pentru montaj.
+            Un canal de 400 × 250 mm ar cere 350 mm cu izolație și suport, iar deasupra tavanului
+            sunt 300 mm. La 600 × 160 mm încape, cu 40 mm rezervă. O asemenea schimbare o arăt în
+            model și o trimit proiectantului spre confirmare.
           </p>
+          <ul class="beat-details">
+            <li>Mută planul de secțiune ca să vezi golul de sub grinzi</li>
+            <li>Apasă pe un element ca să îi vezi cotele</li>
+          </ul>
           <a class="text-link" href="#predare"
             >Vezi ce se predă <span aria-hidden="true">↓</span></a
           >
@@ -388,31 +406,37 @@
   </div>
   <section class="delivery" id="predare" aria-labelledby="titlu-predare">
     <div>
-      <p class="eyebrow">Mostră de predare HVAC</p>
+      <p class="eyebrow">Set demonstrativ de planșe</p>
       <h2 id="titlu-predare">Planșe pentru proiect.</h2>
       <p>
-        Vezi cum sunt prezentate traseele, racordurile și cotele într-un exemplu de cameră tehnică.
-        Predarea poate include modelul RVT și planșele în DWG sau PDF.
+        Același etaj, pus pe planșe. Planșa de coordonare are secțiunea 1:10 pe sub grinda din axa
+        2, cu gabaritele și cotele traseelor din hol. Predarea poate include modelul RVT și planșele
+        în DWG sau PDF.
       </p>
       <div class="actions">
-        <a class="button-link" href="/resurse/nodbim-hvac-plant-room-sample.pdf"
-          >Deschide mostra PDF <span aria-hidden="true">↗</span></a
-        ><a class="text-link" href="/resurse/nodbim-mep-demo.ifc" download>
+        <a class="button-link" href="/resurse/nodbim-set-demonstrativ-ro.pdf"
+          >Deschide setul PDF <span aria-hidden="true">↗</span></a
+        ><a class="text-link" href="/resurse/nodbim-etaj-demonstrativ.ifc" download>
           Descarcă modelul IFC <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
     <figure>
-      <a href="/resurse/nodbim-hvac-plant-room-sample.pdf" aria-label="Deschide planșa HVAC în PDF">
+      <a
+        href="/resurse/nodbim-set-demonstrativ-ro.pdf"
+        aria-label="Deschide setul demonstrativ de planșe în PDF"
+      >
         <img
-          src="__BIM_SAMPLE__"
+          src="/resurse/plansa-co-01-ro-960.webp"
           width="960"
           height="679"
-          alt="Previzualizare a planșei demonstrative pentru camera tehnică HVAC NODBIM"
+          alt="Planșă de coordonare NOD BIM pentru etajul demonstrativ, cu secțiunea 1:10 pe sub grinda din axa 2"
           loading="lazy"
         />
       </a>
-      <figcaption>Mostră NODBIM · Cameră tehnică HVAC</figcaption>
+      <figcaption>
+        Planșă de coordonare · Secțiune 1:10 sub grinda din axa 2 · Clădire fictivă
+      </figcaption>
     </figure>
   </section>
 </div>

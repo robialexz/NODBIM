@@ -1,9 +1,7 @@
 import { useId, useState } from "react";
 import { ArrowDown, FileDown } from "lucide-react";
-import samplePreview from "@/assets/nodbim-hvac-sample-preview.webp";
+import { demoSet, sheetDetail } from "@/lib/demo-sheets";
 import { buildProjectBrief, type ProjectBriefInput } from "@/lib/project-brief";
-
-const sampleUrl = "/resurse/nodbim-hvac-plant-room-sample.pdf";
 
 const copy = {
   ro: {
@@ -15,7 +13,7 @@ const copy = {
     repeat:
       "După predare, poți rezerva capacitate pentru următoarea etapă sau pentru un volum lunar.",
     quote: "Cere ofertă pentru o zonă",
-    sample: "Descarcă mostra HVAC (PDF)",
+    sample: "Descarcă setul demonstrativ (PDF)",
     checklist: "Descarcă lista de verificare a planșelor (CSV)",
     builderTitle: "Construiește un brief pentru cererea de ofertă",
     builderIntro:
@@ -46,8 +44,8 @@ const copy = {
     requestLink: "Mergi la formularul de ofertă",
     scopeNote:
       "Folosește referințe aprobate și marchează deciziile încă deschise; soluția și aprobarea tehnică rămân la proiectantul responsabil.",
-    alt: "Planul schematic al camerei tehnice HVAC din mostra NOD BIM",
-    caption: "Exemplu schematic de predare cu plan, secțiune și verificări. Pentru prezentare.",
+    alt: "Detaliu din planul de încălzire al etajului demonstrativ",
+    caption: "Detaliu din setul demonstrativ de șase planșe. Clădire fictivă.",
   },
   en: {
     title: "Start with one area of your project",
@@ -58,7 +56,7 @@ const copy = {
       "We agree the RVT model, PDF or DWG sheets, delivery date and included revision in writing.",
     repeat: "After handover, you can reserve capacity for the next stage or a monthly workload.",
     quote: "Request a quote for one area",
-    sample: "Download the HVAC sample (PDF)",
+    sample: "Download the sample sheet set (PDF)",
     checklist: "Download the sheet issue checklist (CSV)",
     builderTitle: "Build a project brief for your quote request",
     builderIntro:
@@ -89,8 +87,8 @@ const copy = {
     requestLink: "Go to the quote form",
     scopeNote:
       "Use approved references and flag open decisions; the responsible engineer retains design and technical approval.",
-    alt: "Illustrative HVAC plant room plan from the NOD BIM sample",
-    caption: "Illustrative handover with a plan, section and checks. For demonstration only.",
+    alt: "Detail of the heating plan of the demonstration floor",
+    caption: "Detail from the six-sheet demonstration set. Fictional building.",
   },
 };
 
@@ -307,7 +305,7 @@ export function RevitPilot({ lang = "ro" }: { lang?: "ro" | "en" }) {
           <a href={lang === "en" ? "#estimate" : "#estimare"} className="btn btn-primary">
             {t.quote} <ArrowDown aria-hidden="true" className="size-4" />
           </a>
-          <a href={sampleUrl} download className="btn">
+          <a href={demoSet[lang]} download className="btn">
             <FileDown aria-hidden="true" className="size-4" /> {t.sample}
           </a>
           <a
@@ -321,10 +319,8 @@ export function RevitPilot({ lang = "ro" }: { lang?: "ro" | "en" }) {
       </div>
       <figure>
         <img
-          src={samplePreview}
+          {...sheetDetail("it-01", lang)}
           alt={t.alt}
-          width={960}
-          height={679}
           loading="lazy"
           decoding="async"
           className="h-auto w-full border border-border"

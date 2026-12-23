@@ -45,15 +45,15 @@ describe("agent-content — negotiere markdown", () => {
     expect(descriptor.resources).toContain("https://nodbim.com/revit-mep");
   });
 
-  test("portofoliul distinge fragmentele reale, mostra PDF și ilustrațiile sintetice", async () => {
+  test("portofoliul distinge fragmentele reale, de setul demonstrativ", async () => {
     const response = markdownResponseForPath("/portofoliu");
     expect(response).not.toBeNull();
     const body = await response!.text();
     expect(body).toContain("același set de planuri reale");
     expect(body).toContain("Textul a fost eliminat");
-    expect(body).toContain("ilustrații generate cu AI pentru scenarii HVAC fictive");
-    expect(body).toContain("Niciun model Autodesk Revit nu a fost creat, deschis sau validat");
-    expect(body).toContain("/resurse/nodbim-hvac-plant-room-sample.pdf");
+    expect(body).toContain("Nu sunt exportate dintr-un model Autodesk Revit");
+    expect(body).toContain("/resurse/nodbim-set-demonstrativ-ro.pdf");
+    expect(body).toContain("/resurse/plansa-co-01-ro-2400.webp");
     expect(body).not.toContain("Toate imaginile au fost create de la zero");
   });
 
@@ -63,7 +63,7 @@ describe("agent-content — negotiere markdown", () => {
     expect(response?.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
     const body = response ? await response.text() : "";
     expect(body).toContain("same real drawing set");
-    expect(body).toContain("No Autodesk Revit model was created or validated");
+    expect(body).toContain("not exported from an Autodesk Revit model");
     expect(body).toContain("/resurse/revit-mep-sheet-issue-checklist-en.csv");
     expect(body).toContain("/en/revit-mep-outsourcing#estimate");
     expect(body).toContain("200 EUR per drawing sheet");
