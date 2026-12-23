@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { ProjectScope, phaseNote } from "@/components/site/ProjectScope";
 import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
 
@@ -146,71 +147,14 @@ export const Route = createFileRoute("/instalatii-termice")({
       }
     >
       <div className="grid gap-12">
-        <div>
-          <h2 className="text-3xl md:text-4xl">Proiect de instalații termice: cine ce face</h2>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-foreground/80 md:text-base">
-            Un proiect de încălzire are două părți distincte: soluția tehnică, asumată de un
-            proiectant autorizat, și documentația desenată care o descrie. Eu preiau a doua parte,
-            ca să poată proiectantul să se ocupe de calcule și de verificări.
-          </p>
-          <div className="mt-8 grid gap-px bg-border-strong md:grid-cols-2">
-            {roles.map(([who, tasks]) => (
-              <div key={who} className="bg-background p-6">
-                <h3 className="tech-label text-muted-foreground">{who}</h3>
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-foreground/80">
-                  {tasks.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="grid gap-10 md:grid-cols-2">
-          <div>
-            <h2 className="text-2xl md:text-3xl">Ce planșe intră de obicei</h2>
-            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/80">
-              {sheetTypes.map((t) => (
-                <li key={t} className="border-b border-border pb-2">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Conținutul exact pe fiecare fază îl stabilește proiectantul. Diferențele dintre faze
-              sunt explicate în{" "}
-              <Link
-                to="/blog/$slug"
-                params={{ slug: "documentatie-instalatii-dtac-pt" }}
-                className="underline underline-offset-4 hover:text-primary"
-              >
-                articolul despre documentația de instalații pentru DTAC și PT
-              </Link>
-              .
-            </p>
-          </div>
-          <div>
-            <h2 className="text-2xl md:text-3xl">Ce îmi trimiți</h2>
-            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/80">
-              {inputs.map((t) => (
-                <li key={t} className="border-b border-border pb-2">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Lista completă de fișiere este în{" "}
-              <Link
-                to="/blog/$slug"
-                params={{ slug: "ce-fisiere-trimiti-pentru-modelare-mep" }}
-                className="underline underline-offset-4 hover:text-primary"
-              >
-                ghidul despre ce trimiți pentru modelare MEP
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        <ProjectScope
+          heading="Proiect de instalații termice: cine ce face"
+          intro="Un proiect de încălzire are două părți distincte: soluția tehnică, asumată de un proiectant autorizat, și documentația desenată care o descrie. Eu preiau a doua parte, ca să poată proiectantul să se ocupe de calcule și de verificări."
+          roles={roles}
+          sheetTypes={sheetTypes}
+          sheetsNote={phaseNote}
+          inputs={inputs}
+        />
         <aside
           aria-labelledby="olx-sizing-heading"
           className="grid gap-6 border border-border-strong bg-background p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8"

@@ -1,11 +1,49 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { ProjectScope, phaseNote } from "@/components/site/ProjectScope";
 import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
 
-const title = "Modelare 3D instalații electrice în Revit · planșe · NOD BIM";
+const title = "Proiect instalații electrice interioare: planșe Revit · NOD BIM";
 const description =
-  "Modelez în 3D, în Revit, instalații electrice și curenți slabi: iluminat, prize, jgheaburi de cabluri, tablouri. Planșe din model, RVT/DWG/PDF.";
+  "Planșele proiectului de instalații electrice interioare, desenate în Revit sau AutoCAD după soluția proiectantului: iluminat, prize, tablouri, trasee. De la 400 RON pe planșă completă.";
+
+const roles: [string, string[]][] = [
+  [
+    "Proiectantul de instalații electrice (autorizat)",
+    [
+      "bilanțul de putere și calculul circuitelor",
+      "dimensionarea cablurilor și a protecțiilor",
+      "alegerea soluției: tablouri, iluminat, împământare, paratrăsnet",
+      "memoriul tehnic, verificarea și semnătura",
+    ],
+  ],
+  [
+    "NOD BIM",
+    [
+      "amplasarea consumatorilor și a tablourilor, după soluția primită",
+      "planuri de iluminat și prize, cu circuitele și traseele marcate",
+      "scheme monofilare și tabele de circuite, pe baza datelor primite",
+      "actualizarea planșelor la fiecare revizie a proiectului",
+    ],
+  ],
+];
+
+const sheetTypes = [
+  "planuri de iluminat pe niveluri, cu circuitele marcate",
+  "planuri de prize și consumatori dedicați",
+  "planuri de trasee: jgheaburi de cabluri, tuburi, treceri",
+  "scheme monofilare ale tablourilor, pe baza datelor primite",
+  "planuri de curenți slabi (date, voce, alarmă), când fac parte din temă",
+  "legende de simboluri, tabele de circuite și indicator",
+];
+
+const inputs = [
+  "planurile de arhitectură, în DWG sau RVT (PDF doar dacă nu există altceva)",
+  "soluția sau tema: consumatorii, poziția tablourilor, tipurile de corpuri de iluminat",
+  "schemele sau calculele existente (circuite, secțiuni de cablu, protecții)",
+  "simbolurile și indicatorul tău, dacă vrei planșele în formatul biroului",
+];
 const url = canonicalUrl("/instalatii-electrice");
 
 export const Route = createFileRoute("/instalatii-electrice")({
@@ -24,8 +62,9 @@ export const Route = createFileRoute("/instalatii-electrice")({
   component: () => (
     <ServicePage
       label="Instalații electrice"
-      h1="Modelare 3D în Revit pentru instalații electrice"
-      intro="Desenez și modelez după proiectul tău; nu fac proiect autorizat sau semnat. Iluminat, prize, jgheaburi de cabluri, tablouri și curenți slabi, modelate în Revit și coordonate cu celelalte instalații."
+      h1="Planșele proiectului de instalații electrice, desenate în Revit"
+      intro="Proiectantul stabilește soluția și semnează. Eu desenez instalația electrică interioară în Revit sau AutoCAD și scot planșele: iluminat, prize, trasee, tablouri și curenți slabi, coordonate cu celelalte instalații. Lucrez după proiectul sau tema ta; nu fac proiect autorizat sau semnat."
+      offers={["instalatii"]}
       sections={[
         {
           title: "Amplasări și consumatori",
@@ -73,6 +112,14 @@ export const Route = createFileRoute("/instalatii-electrice")({
       ]}
       faq={[
         [
+          "Faci proiect de instalații electrice complet, cu semnătură?",
+          "Nu. Nu fac calculele, nu dimensionez cablurile și protecțiile și nu semnez. Lucrez împreună cu proiectantul tău: el stabilește soluția, eu fac modelul și planșele. Dacă nu ai încă un proiectant autorizat, de acolo trebuie pornit.",
+        ],
+        [
+          "Cât costă planșele pentru un proiect de instalații electrice?",
+          "De la 400 RON pe planșă completă. Numărul de planșe depinde de niveluri, de câte sisteme intră în temă și de câte scheme cere proiectul. Costul exact îl primești în ofertă, după ce văd fișierele.",
+        ],
+        [
           "Semnezi documentația electrică?",
           "Nu. Ofer desenare și modelare tehnică pe baza informațiilor de proiect furnizate. Documentațiile care necesită verificare sau semnătură se validează de profesioniști autorizați.",
         ],
@@ -87,6 +134,15 @@ export const Route = createFileRoute("/instalatii-electrice")({
       ]}
       related={["/revit-mep", "/hvac", "/instalatii-stingere-incendiu"]}
       note="Desenare și modelare tehnică pe baza temei și a informațiilor de proiect furnizate. Nu se oferă proiectare electrică autorizată sau semnătură de specialitate."
-    />
+    >
+      <ProjectScope
+        heading="Proiect de instalații electrice: cine ce face"
+        intro="Un proiect de instalații electrice interioare are două părți distincte: soluția tehnică, asumată de un proiectant autorizat, și documentația desenată care o descrie. Eu preiau a doua parte, ca să poată proiectantul să se ocupe de calcule și de verificări."
+        roles={roles}
+        sheetTypes={sheetTypes}
+        sheetsNote={phaseNote}
+        inputs={inputs}
+      />
+    </ServicePage>
   ),
 });

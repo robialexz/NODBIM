@@ -1,11 +1,49 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { ProjectScope, phaseNote } from "@/components/site/ProjectScope";
 import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
 
-const title = "Modelare 3D ventilare și climatizare în Revit · NOD BIM";
+const title = "Proiect ventilație și climatizare: planșe în Revit · NOD BIM";
 const description =
-  "Modelez în 3D, în Revit, ventilare, climatizare și desfumare: tubulaturi, CTA, grile, secțiuni. Planșe din model pentru birouri și antreprenori.";
+  "Planșele proiectului de instalații de ventilare și climatizare, modelate în Revit după soluția proiectantului: tubulaturi, CTA, grile, secțiuni. De la 400 RON pe planșă completă.";
+
+const roles: [string, string[]][] = [
+  [
+    "Proiectantul de instalații (autorizat)",
+    [
+      "calculul debitelor de aer și al sarcinilor termice",
+      "dimensionarea tubulaturilor și alegerea echipamentelor",
+      "alegerea soluției: CTA, recuperatoare, sistem de climatizare, desfumare",
+      "memoriul tehnic, verificarea și semnătura",
+    ],
+  ],
+  [
+    "NOD BIM",
+    [
+      "modelul 3D al tubulaturilor și echipamentelor, după soluția primită",
+      "planuri de ventilare pe niveluri, secțiuni prin plafon, detalii de racord",
+      "verificarea interferențelor cu structura și cu celelalte instalații",
+      "actualizarea planșelor la fiecare revizie a proiectului",
+    ],
+  ],
+];
+
+const sheetTypes = [
+  "planuri de ventilare pe niveluri: introducere și evacuare",
+  "planuri de climatizare, cu unitățile interioare și traseele frigorifice",
+  "plan cameră tehnică sau terasă, cu CTA și echipamente",
+  "secțiuni prin zonele aglomerate din plafon",
+  "scheme de principiu ale rețelelor de aer",
+  "legende, note și indicator în formatul biroului tău",
+];
+
+const inputs = [
+  "planurile de arhitectură, în DWG sau RVT (PDF doar dacă nu există altceva)",
+  "soluția sau tema: echipamentele, debitele pe încăperi, tipul de climatizare",
+  "dimensiunile tubulaturilor, dacă sunt deja calculate",
+  "înălțimile libere și plafoanele false, dacă nu reies din arhitectură",
+];
 const url = canonicalUrl("/hvac");
 
 export const Route = createFileRoute("/hvac")({
@@ -24,8 +62,9 @@ export const Route = createFileRoute("/hvac")({
   component: () => (
     <ServicePage
       label="Instalații HVAC"
-      h1="Modelare 3D în Revit pentru ventilare și climatizare"
-      intro="Modelare și desenare pentru instalații de ventilare și climatizare, realizate în Revit MEP, cu planșe scoase direct din model."
+      h1="Planșele proiectului de ventilare și climatizare, modelate în Revit"
+      intro="Proiectantul stabilește soluția și semnează. Eu modelez instalația de ventilare și climatizare în Revit și scot planșele: planuri pe niveluri, secțiuni, scheme. Lucrez după proiectul sau tema ta; nu fac proiect autorizat sau semnat."
+      offers={["instalatii"]}
       sections={[
         {
           title: "Ventilare și climatizare",
@@ -78,6 +117,14 @@ export const Route = createFileRoute("/hvac")({
       ]}
       faq={[
         [
+          "Faci proiect de ventilație și climatizare complet, cu semnătură?",
+          "Nu. Nu fac calculele de debite și sarcini și nu semnez. Lucrez împreună cu proiectantul tău: el stabilește soluția, eu fac modelul și planșele. Dacă nu ai încă un proiectant autorizat, de acolo trebuie pornit.",
+        ],
+        [
+          "Cât costă planșele pentru un proiect de ventilație?",
+          "De la 400 RON pe planșă completă. Numărul de planșe depinde de niveluri, de sistem și de câte secțiuni și detalii cere proiectul. Costul exact îl primești în ofertă, după ce văd fișierele.",
+        ],
+        [
           "Faci și dimensionarea instalației?",
           "Modelarea și desenarea se realizează pe baza soluției și a datelor tehnice furnizate. Calculele care necesită verificare sau semnătură de specialitate rămân în sarcina profesioniștilor autorizați.",
         ],
@@ -93,7 +140,15 @@ export const Route = createFileRoute("/hvac")({
       related={["/revit-mep", "/instalatii-termice", "/instalatii-stingere-incendiu"]}
       note="Serviciul constă în modelare BIM și desenare tehnică pe baza informațiilor de proiect furnizate."
     >
-      <p className="max-w-2xl text-base leading-relaxed text-foreground/80">
+      <ProjectScope
+        heading="Proiect de ventilare și climatizare: cine ce face"
+        intro="Un proiect de instalații de ventilare și climatizare are două părți distincte: soluția tehnică, asumată de un proiectant autorizat, și documentația desenată care o descrie. Eu preiau a doua parte, ca să poată proiectantul să se ocupe de calcule și de verificări."
+        roles={roles}
+        sheetTypes={sheetTypes}
+        sheetsNote={phaseNote}
+        inputs={inputs}
+      />
+      <p className="mt-12 max-w-2xl text-base leading-relaxed text-foreground/80">
         Ai planuri DWG sau PDF și o temă de ventilare? Vezi{" "}
         <Link
           to="/revit-mep"
