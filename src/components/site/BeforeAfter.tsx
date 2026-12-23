@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion, useInView } from "@/lib/use-in-view";
 
 /**
  * Comparație scanare / desen redesenat. Dedesubt stă scanarea, deasupra
@@ -22,9 +23,29 @@ export function BeforeAfter({
 }) {
   // Procentul din lățime ocupat de scanare.
   const [pos, setPos] = useState(50);
+  const { ref, inView } = useInView<HTMLElement>(0.6);
+  const swept = useRef(false);
+  const stop = () => {
+    swept.current = true;
+  };
+
+  // O singură trecere demonstrativă; orice atingere a glisorului o oprește definitiv.
+  useEffect(() => {
+    if (!inView || swept.current || prefersReducedMotion()) return;
+    let start = 0;
+    let frame = requestAnimationFrame(function sweep(now) {
+      if (swept.current) return;
+      start ||= now;
+      const t = Math.min(1, (now - start) / 3200);
+      setPos(Math.round((50 - 38 * Math.sin(2 * Math.PI * t)) * 10) / 10);
+      if (t === 1) swept.current = true;
+      else frame = requestAnimationFrame(sweep);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [inView]);
 
   return (
-    <figure className="min-w-0">
+    <figure ref={ref} className="min-w-0">
       <div className="flex justify-between gap-4" aria-hidden="true">
         <span className="tech-label text-muted-foreground">Plan scanat</span>
         <span className="tech-label text-muted-foreground">Plan redesenat</span>
@@ -66,9 +87,14 @@ export function BeforeAfter({
           min={0}
           max={100}
           value={pos}
-          onChange={(e) => setPos(Number(e.target.value))}
+          onPointerDown={stop}
+          onKeyDown={stop}
+          onChange={(e) => {
+            stop();
+            setPos(Number(e.target.value));
+          }}
           aria-label="Compară scanarea cu desenul redesenat"
-          aria-valuetext={`${pos}% scanare, ${100 - pos}% desen redesenat`}
+          aria-valuetext={`${Math.round(pos)}% scanare, ${100 - Math.round(pos)}% desen redesenat`}
           className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
       </div>

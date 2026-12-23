@@ -5,6 +5,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { prefersReducedMotion, useInView } from "@/lib/use-in-view";
 import "./WorkflowShowcase.css";
 
 type P3 = readonly [number, number, number];
@@ -198,17 +199,16 @@ function buildModel(): Face[] {
     ...box("return-terminal", [1.55, 0.53, 2.77], [2.42, 0.88, 2.95], detail, 1),
     ...box("cable-tray", [-3.2, 2.55, 2.12], [3.12, 2.74, 2.38], unit, 3),
   ];
+  // Aproape de placă și fără intersecții; mai sus, tubulatura le ascundea complet.
   const hot: readonly P3[] = [
-    [-3.12, 1.14, 1.18],
-    [1.72, 1.14, 1.18],
-    [1.72, 0.46, 1.18],
-    [2.2, 0.46, 1.18],
+    [-3.12, 0.95, 0.6],
+    [1.42, 0.95, 0.6],
+    [1.42, 0.64, 0.6],
   ];
   const cold: readonly P3[] = [
-    [-3.12, 1.72, 0.84],
-    [1.42, 1.72, 0.84],
-    [1.42, 0.62, 0.84],
-    [2.2, 0.62, 0.84],
+    [-3.12, 1.3, 0.6],
+    [1.72, 1.3, 0.6],
+    [1.72, 0.64, 0.6],
   ];
   for (const [prefix, route, palette] of [
     ["heating-supply", hot, ["#a95849", "#ca7965", "#bc6654", "#914739"]],
@@ -311,6 +311,34 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
   const [spinning, setSpinning] = useState(false);
   const drag = useRef<{ id: number; x: number } | null>(null);
 
+  const panel = useInView<HTMLDivElement>(0.5);
+  const [building, setBuilding] = useState(false);
+  const buildDone = useRef(false);
+
+  // Construiește modelul o dată, la prima apariție; orice interacțiune oprește secvența.
+  useEffect(() => {
+    if (!panel.seen || buildDone.current || prefersReducedMotion()) return;
+    setBuilding(true);
+    const timers = [0, 1, 2, 3, 4].map((step) =>
+      window.setTimeout(() => {
+        if (buildDone.current) return;
+        if (step < 4) setStage(step);
+        else {
+          buildDone.current = true;
+          setBuilding(false);
+        }
+      }, step * 1300),
+    );
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [panel.seen]);
+
+  const stopBuild = () => {
+    buildDone.current = true;
+    if (!building) return;
+    setBuilding(false);
+    setStage(3);
+  };
+
   useEffect(() => {
     if (!spinning) return;
     let frame = 0,
@@ -342,12 +370,15 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
         return {
           id: face.id,
           fill: face.fill,
-          depth: points.reduce((sum, p) => sum + p.depth, 0) / points.length,
+          // Totul stă deasupra plăcii, deci ea se desenează prima; altfel acoperă conductele.
+          depth: face.id.startsWith("floor-")
+            ? -Infinity
+            : points.reduce((sum, p) => sum + p.depth, 0) / points.length,
           points: points.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" "),
         };
       })
         .filter((face): face is ProjectedFace => face !== null)
-        .sort((a, b) => a.depth - b.depth),
+        .sort((a, b) => (a.depth === b.depth ? 0 : a.depth - b.depth)),
     [stage, yaw],
   );
 
@@ -356,6 +387,7 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
     setYaw((current) => wrap(current + amount));
   };
   const pointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
+    stopBuild();
     drag.current = { id: event.pointerId, x: event.clientX };
     event.currentTarget.setPointerCapture(event.pointerId);
     setSpinning(false);
@@ -378,6 +410,8 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
     <section
       className="workflow-showcase"
       aria-labelledby={en ? "workflow-title-en" : "workflow-title-ro"}
+      onClickCapture={stopBuild}
+      onKeyDownCapture={stopBuild}
     >
       <div className="workflow-showcase__inner">
         <div className="workflow-showcase__copy">
@@ -417,7 +451,7 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
           <p className="workflow-showcase__note">{copy.note}</p>
         </div>
 
-        <div className="workflow-showcase__panel">
+        <div className="workflow-showcase__panel" ref={panel.ref}>
           <header className="workflow-showcase__panel-head">
             <div>
               <span>{copy.label}</span>
@@ -427,6 +461,7 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
           </header>
           <svg
             className="workflow-showcase__model"
+            data-building={building}
             viewBox="0 0 680 500"
             role="img"
             aria-label={copy.alt}
@@ -436,7 +471,7 @@ export default function WorkflowShowcase({ en }: { en: boolean }) {
             onPointerCancel={pointerUp}
           >
             <ellipse cx="340" cy="409" rx="211" ry="37" fill="#52685e" opacity=".12" />
-            <g stroke="#bec8c2" strokeWidth=".7" opacity=".42" aria-hidden="true">
+            <g fill="none" stroke="#bec8c2" strokeWidth=".7" opacity=".42" aria-hidden="true">
               <path d="M117 331 340 202l223 129M132 342l208-120 208 120M149 352l191-110 191 110" />
             </g>
             {projected.map((face) => (

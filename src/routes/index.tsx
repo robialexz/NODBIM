@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -7,6 +8,12 @@ import { PhoneLink } from "@/components/site/PhoneLink";
 import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import WorkflowShowcase from "@/components/site/WorkflowShowcase";
+import {
+  DigitalFlow,
+  DisciplineTiles,
+  LiveBlock,
+  SheetTour,
+} from "@/components/site/HomeAnimations";
 import { BimHomeScene } from "@/components/site/BimHomeScene";
 import {
   site,
@@ -212,23 +219,7 @@ function Home() {
                 Vezi fluxul de la plan 2D la model 3D și mostrele IFC/PDF
               </Link>
             </div>
-            <figure
-              data-ui="home-evidence"
-              className="min-w-0 overflow-hidden border border-border-strong bg-white"
-            >
-              <img
-                src="/resurse/nodbim-hvac-sample-preview.webp"
-                alt="Previzualizare a mostrei HVAC: plan, tabel de echipamente, legendă și notă de proiect"
-                width={960}
-                height={679}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-              <figcaption className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
-                Exemplu demonstrativ, cu date sintetice. Nu este proiect de client.
-              </figcaption>
-            </figure>
+            <SheetTour />
           </div>
         </section>
 
@@ -272,38 +263,7 @@ function Home() {
           </div>
           <nav aria-label="Servicii pe discipline" className="mt-8 border-t border-border pt-6">
             <p className="tech-label text-muted-foreground">Modelare 3D pe discipline</p>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <li>
-                <Link to="/hvac" className={textLink}>
-                  Ventilare și climatizare
-                </Link>
-              </li>
-              <li>
-                <Link to="/instalatii-termice" className={textLink}>
-                  Instalații termice
-                </Link>
-              </li>
-              <li>
-                <Link to="/instalatii-sanitare" className={textLink}>
-                  Instalații sanitare și canalizare
-                </Link>
-              </li>
-              <li>
-                <Link to="/instalatii-electrice" className={textLink}>
-                  Instalații electrice
-                </Link>
-              </li>
-              <li>
-                <Link to="/instalatii-stingere-incendiu" className={textLink}>
-                  Stingere incendiu
-                </Link>
-              </li>
-              <li>
-                <Link to="/pdf-in-dwg" className={textLink}>
-                  Redesenare PDF în DWG
-                </Link>
-              </li>
-            </ul>
+            <DisciplineTiles />
           </nav>
         </section>
 
@@ -338,8 +298,10 @@ function Home() {
 
         {/* DIGITALIZARE */}
         <section className="blueprint-hero border-y border-border-strong">
-          <div className={`${wrap} ${sectionPad}`}>
-            <div className="blueprint-hero__copy max-w-3xl">
+          <div
+            className={`${wrap} ${sectionPad} grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}
+          >
+            <div className="blueprint-hero__copy min-w-0">
               <p className="tech-label">Nou · Dalux · n8n · Claude AI</p>
               <h2 className={`${h2} mt-4 text-graphite-foreground`}>
                 Firma ta de instalații încă merge pe hârtie și WhatsApp?
@@ -352,6 +314,7 @@ function Home() {
                 Vezi pachetele de digitalizare
               </Link>
             </div>
+            <DigitalFlow />
           </div>
         </section>
 
@@ -455,22 +418,28 @@ function Home() {
         {/* PROCES */}
         <section className={`${wrap} ${sectionPad}`}>
           <h2 className={h2}>Patru pași, fără surprize la preț</h2>
-          <ol className="mt-8 grid gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-            {process.map((step, i) => (
-              <li key={step.title} className="process-step pr-6 pt-5">
-                <span
-                  className="font-display text-2xl font-semibold text-primary"
-                  aria-hidden="true"
+          <LiveBlock>
+            <ol className="mt-8 grid gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+              {process.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="process-step pr-6 pt-5"
+                  style={{ "--step": i } as CSSProperties}
                 >
-                  {i + 1}
-                </span>
-                <h3 className="mt-2 text-xl">{step.title}</h3>
-                <p className="mt-2 text-[0.97rem] leading-relaxed text-muted-foreground">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+                  <span
+                    className="font-display text-2xl font-semibold text-primary"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-2 text-xl">{step.title}</h3>
+                  <p className="mt-2 text-[0.97rem] leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </LiveBlock>
         </section>
 
         {/* LUCREZI DIRECT CU MINE */}

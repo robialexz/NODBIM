@@ -1,4 +1,10 @@
 // Canvas renderer from the NODBIM HVAC demonstration.
+const PROGRESS_MAX = 1.34;
+const CUT_OFF = 4.3;
+const CUT_MIN = -2.9;
+const HOME = { yaw: 0, pitch: 0.555, zoom: 1, focus: [0, 0.2, 1.87], cut: CUT_OFF };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
 export function mountBimViewer(root, locale = "ro") {
   const listeners = new AbortController();
   function listen(target, type, handler, options) {
@@ -32,6 +38,13 @@ export function mountBimViewer(root, locale = "ro") {
       blue: "#648399",
       blueLight: "#a3b7c1",
       label: "#edf1ef",
+      fire: "#b2473c",
+      fireRim: "#d08a7e",
+      tray: "#8d999f",
+      cabinet: "#c5cccb",
+      cable: "#3f4c55",
+      lamp: "#f6e7a6",
+      filter: "#dcd5bd",
     };
     const base = [];
     const model = [];
@@ -52,6 +65,8 @@ export function mountBimViewer(root, locale = "ro") {
       pipes: [2.2, 3.06, 0.52],
       structure: [-5.65, -2.9, 3.8],
       hangers: [2.25, -1.3, 3.54],
+      fire: [-1.4, 3.55, 3.3],
+      electric: [0.43, 0.42, 1.55],
     };
     const ids = {
       "ahu-01": "ahu",
@@ -91,7 +106,6 @@ export function mountBimViewer(root, locale = "ro") {
     const unit = (v) => mul(v, 1 / (Math.hypot(...v) || 1));
     const mix = (a, b, t) => plus(mul(a, 1 - t), mul(b, t));
     const center = (p) => mul(p.reduce(plus), 1 / p.length);
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const light = unit([-0.38, 0.52, 0.83]);
 
     function face(vertices, color, group, at, stroke = true, target = model) {
@@ -253,9 +267,9 @@ export function mountBimViewer(root, locale = "ro") {
       });
     }
 
-    function collar(p, axis, radius, color, at, width = 0.07) {
+    function collar(p, axis, radius, color, at, width = 0.07, group = "pipes") {
       const d = mul(axis, width / 2);
-      roundTube(minus(p, d), plus(p, d), radius, color, "pipes", at, 12);
+      roundTube(minus(p, d), plus(p, d), radius, color, group, at, 12);
     }
 
     function floorShadow(x, y, width, height, at, strength = 0.09) {
@@ -844,12 +858,12 @@ export function mountBimViewer(root, locale = "ro") {
     function buildHangers() {
       const group = "hangers";
       for (const [x, y, z, w, h, top, at] of [
-        [-4.9, -1.3, 2.9, 0.88, 0.6, 3.85, 0.86],
-        [-1.95, -1.3, 2.9, 0.88, 0.6, 3.8, 0.86],
-        [2.01, -1.3, 2.9, 1.12, 0.72, 3.8, 0.9],
-        [4.8, -1.3, 2.9, 1.12, 0.72, 3.82, 0.9],
-        [-3.65, -2.41, 2.89, 0.73, 0.5, 3.83, 0.92],
-        [0.38, -2.41, 2.89, 0.73, 0.5, 3.83, 0.92],
+        [-4.9, -1.3, 2.9, 0.88, 0.6, 3.85, 1.22],
+        [-1.95, -1.3, 2.9, 0.88, 0.6, 3.8, 1.22],
+        [2.01, -1.3, 2.9, 1.12, 0.72, 3.8, 1.26],
+        [4.8, -1.3, 2.9, 1.12, 0.72, 3.82, 1.26],
+        [-3.65, -2.41, 2.89, 0.73, 0.5, 3.83, 1.28],
+        [0.38, -2.41, 2.89, 0.73, 0.5, 3.83, 1.28],
       ]) {
         const bottom = z - h / 2 - 0.085;
         solid(
@@ -880,9 +894,9 @@ export function mountBimViewer(root, locale = "ro") {
         }
       }
       for (const [x, y, z, w, h, at] of [
-        [-0.53, 0.32, 3.55, 0.53, 0.36, 0.95],
-        [-2.16, 1.82, 2.85, 0.65, 0.43, 0.95],
-        [0.88, 2.11, 2.85, 0.62, 0.42, 0.96],
+        [-0.53, 0.32, 3.55, 0.53, 0.36, 1.31],
+        [-2.16, 1.82, 2.85, 0.65, 0.43, 1.31],
+        [0.88, 2.11, 2.85, 0.62, 0.42, 1.32],
       ]) {
         const bottom = z - h / 2 - 0.095;
         solid(
@@ -903,6 +917,185 @@ export function mountBimViewer(root, locale = "ro") {
           );
         }
       }
+    }
+
+    function buildFire() {
+      const group = "fire",
+        y = 3.55,
+        z = 3.3,
+        x0 = -5.5,
+        x1 = 4.95;
+      solid([x0 - 0.17, y - 0.17, 0], [x0 + 0.17, y + 0.17, 0.05], palette.steel, group, 0.9);
+      sweep([x0, y, 0], [x0, y, z], 0.93, () => {
+        roundTube([x0, y, 0.05], [x0, y, z + 0.06], 0.068, palette.fire, group, 0.93);
+        roundTube([x0, y, 0.95], [x0, y, 1.33], 0.125, palette.fire, group, 0.93, 14);
+        for (const cz of [0.4, 0.93, 1.35, 2.1, 2.9])
+          collar(
+            [x0, y, cz],
+            [0, 0, 1],
+            cz === 0.93 || cz === 1.35 ? 0.16 : 0.093,
+            palette.fireRim,
+            0.93,
+            0.06,
+            group,
+          );
+        roundTube([x0, y + 0.1, 1.14], [x0, y + 0.23, 1.14], 0.028, palette.brass, group, 0.93, 8);
+        roundTube(
+          [x0, y + 0.23, 1.14],
+          [x0, y + 0.265, 1.14],
+          0.085,
+          palette.label,
+          group,
+          0.93,
+          14,
+        );
+      });
+      sweep([x0, y, z], [x1, y, z], 1, () => {
+        roundTube([x0 - 0.06, y, z], [x1, y, z], 0.065, palette.fire, group, 1);
+        for (const cx of [-5.3, -4.4, -2.5, -0.6, 1.7, 3.9, 4.92])
+          collar([cx, y, z], [1, 0, 0], 0.09, palette.fireRim, 1, 0.07, group);
+      });
+      for (const x of [4.5, 2.9, 1.2, -1.9, -4.7])
+        roundTube([x, y, z + 0.06], [x, y, 3.84], 0.014, palette.steel, group, 1.02, 6);
+      for (const x of [4.7, 2.3, 0.2, -3.3]) {
+        sweep([x, y, z], [x, 0.35, z], 1.05, () => {
+          roundTube([x, y, z], [x, 0.35, z], 0.042, palette.fire, group, 1.05, 8);
+          collar([x, y - 0.1, z], [0, 1, 0], 0.066, palette.fireRim, 1.05, 0.06, group);
+          collar([x, 0.37, z], [0, 1, 0], 0.056, palette.fireRim, 1.05, 0.05, group);
+        });
+        for (const head of [2.3, 0.6]) {
+          collar([x, head, z], [0, 1, 0], 0.06, palette.fireRim, 1.07, 0.1, group);
+          roundTube([x, head, z], [x, head, 3.1], 0.021, palette.fire, group, 1.07, 8);
+          roundTube([x, head, 3.1], [x, head, 3.04], 0.045, palette.brass, group, 1.07, 8);
+          for (const dx of [-0.028, 0.028])
+            roundTube(
+              [x + dx, head, 3.04],
+              [x + dx, head, 2.98],
+              0.008,
+              palette.brass,
+              group,
+              1.07,
+              6,
+            );
+          roundTube([x, head, 2.98], [x, head, 2.966], 0.075, palette.brass, group, 1.07, 12);
+        }
+      }
+    }
+
+    function buildElectric() {
+      const group = "electric",
+        y = 0.2,
+        z = 2.32;
+      solid([0.06, -0.02, 0], [0.8, 0.44, 0.1], palette.hardware, group, 1.09);
+      solid([0.08, 0, 0.1], [0.78, 0.42, 1.9], palette.cabinet, group, 1.09, {
+        top: palette.label,
+      });
+      for (const [x, X] of [
+        [0.1, 0.42],
+        [0.44, 0.76],
+      ]) {
+        solid([x, 0.42, 0.14], [X, 0.437, 1.86], palette.label, group, 1.1);
+        solid([x + 0.05, 0.437, 0.22], [X - 0.05, 0.443, 0.4], palette.tray, group, 1.1);
+      }
+      solid([0.385, 0.437, 0.95], [0.41, 0.462, 1.13], palette.hardware, group, 1.1);
+      solid([0.5, 0.437, 1.42], [0.7, 0.445, 1.6], palette.dark, group, 1.1);
+      for (const [x, color] of [
+        [0.18, "#57a274"],
+        [0.25, "#d8a83c"],
+        [0.32, "#c05748"],
+      ])
+        roundTube([x, 0.437, 1.56], [x, 0.455, 1.56], 0.022, color, group, 1.1, 10);
+      for (const x of [0.2, 0.62])
+        solid([x, y - 0.03, 1.9], [x + 0.03, y + 0.03, z + 0.07], palette.tray, group, 1.11);
+      for (const x of [0.32, 0.42, 0.52])
+        roundTube([x, y, 1.9], [x, y, z + 0.04], 0.026, palette.cable, group, 1.11, 6);
+      sweep([0.66, y, z], [-5.5, y, z], 1.17, () => {
+        for (const dy of [-0.17, 0.15])
+          solid([-5.5, y + dy, z], [0.66, y + dy + 0.02, z + 0.1], palette.tray, group, 1.17);
+        for (let x = -5.4; x < 0.66; x += 0.38)
+          solid(
+            [x, y - 0.15, z + 0.005],
+            [x + 0.045, y + 0.15, z + 0.025],
+            palette.tray,
+            group,
+            1.17,
+            {
+              stroke: false,
+            },
+          );
+        for (const [dy, color] of [
+          [-0.08, palette.cable],
+          [0, "#8a4b3e"],
+          [0.08, "#4e6d80"],
+        ])
+          roundTube(
+            [-5.45, y + dy, z + 0.055],
+            [0.6, y + dy, z + 0.055],
+            0.027,
+            color,
+            group,
+            1.17,
+            6,
+          );
+      });
+      for (const x of [-5.35, -3.65, -1.4, -0.1]) {
+        solid([x - 0.02, y - 0.22, z - 0.04], [x + 0.02, y + 0.22, z], palette.steel, group, 1.18);
+        for (const dy of [-0.2, 0.2])
+          roundTube([x, y + dy, z - 0.04], [x, y + dy, 3.84], 0.011, palette.steel, group, 1.18, 6);
+      }
+      for (const x of [-3.05, -1.25]) {
+        roundTube([x, y + 0.17, z + 0.06], [x, 0.95, 2.53], 0.014, palette.cable, group, 1.19, 6);
+        solid([x - 0.07, 0.92, 2.45], [x + 0.07, 2.08, 2.5], palette.lamp, group, 1.2, {
+          stroke: false,
+        });
+        solid([x - 0.085, 0.9, 2.5], [x + 0.085, 2.1, 2.57], palette.label, group, 1.2);
+        for (const yy of [1.1, 1.9])
+          roundTube([x, yy, 2.57], [x, yy, 3.84], 0.009, palette.steel, group, 1.2, 6);
+      }
+      roundTube([0.78, 0.36, 0.35], [1.74, 0.36, 0.35], 0.03, palette.hardware, group, 1.2, 8);
+    }
+
+    // Interiorul CTA se desenează numai când secțiunea deschide carcasa.
+    function buildAhuInterior() {
+      const group = "ahu",
+        at = 0.1,
+        first = model.length;
+      for (let i = 0; i < 6; i++)
+        solid([1.98, 0.4, 0.4 + i * 0.2], [2.13, 1.76, 0.425 + i * 0.2], palette.ahuRim, group, at);
+      solid([2.42, 0.37, 0.29], [2.46, 1.78, 1.58], palette.steel, group, at);
+      for (let i = 0; i < 5; i++) {
+        const z = 0.45 + i * 0.243;
+        rectDuct(
+          [2.46, 1.08, z],
+          [3.02, 1.08, z],
+          1.36,
+          0.215,
+          palette.filter,
+          group,
+          at,
+          1.3,
+          0.04,
+        );
+      }
+      solid([3.3, 0.5, 0.29], [3.93, 1.3, 0.42], palette.hardware, group, at);
+      roundTube([3.615, 0.72, 0.935], [3.615, 1.4, 0.935], 0.47, palette.ahuRim, group, at, 22);
+      roundTube([3.615, 0.42, 0.935], [3.615, 0.72, 0.935], 0.15, palette.dark, group, at, 14);
+      roundTube([3.615, 0.76, 0.935], [3.615, 0.78, 0.935], 0.4, palette.steel, group, at, 20);
+      roundTube([3.615, 0.78, 0.935], [3.615, 1.0, 0.935], 0.1, palette.hardware, group, at, 12);
+      solid([4.28, 0.42, 0.3], [4.72, 1.76, 0.35], palette.steel, group, at);
+      solid([4.28, 0.42, 1.52], [4.72, 1.76, 1.57], palette.steel, group, at);
+      for (let i = 0; i < 8; i++)
+        for (const [j, x] of [4.36, 4.5, 4.64].entries())
+          roundTube(
+            [x, 0.45, 0.45 + i * 0.14],
+            [x, 1.74, 0.45 + i * 0.14],
+            0.042,
+            j === 1 ? palette.blue : palette.teal,
+            group,
+            at,
+            8,
+          );
+      for (const face of model.slice(first)) face.interior = true;
     }
 
     const tolerance = 0.00004;
@@ -1017,23 +1210,17 @@ export function mountBimViewer(root, locale = "ro") {
       if (node.back) prepareTree(node.back);
     }
 
-    function projectedFrustum(yaw) {
+    function projectSetup(width, height, { yaw, pitch, zoom, focus }) {
       const angle = 0.6 + yaw;
       const sx = Math.cos(angle),
         sy = -Math.sin(angle);
       const dx = Math.sin(angle),
         dy = Math.cos(angle);
-      const pitch = 0.555;
       const elevation = Math.sin(pitch),
         rise = Math.cos(pitch);
       const camera = [dx * rise, dy * rise, elevation];
-      const horizontal = (p) => p[0] * sx + p[1] * sy;
-      const vertical = (p) => (p[0] * dx + p[1] * dy) * elevation - p[2] * rise;
-      return { horizontal, vertical, camera };
-    }
-
-    function projectSetup(width, height, yaw, zoom) {
-      const { horizontal, vertical, camera } = projectedFrustum(yaw);
+      const right = [sx, sy, 0];
+      const down = [dx * elevation, dy * elevation, -rise];
       const footprint = [
         [-6.52, -3.77, -0.35],
         [-6.52, 4.16, -0.35],
@@ -1044,59 +1231,93 @@ export function mountBimViewer(root, locale = "ro") {
         [6.26, -3.53, 4.08],
         [6.31, 3.88, 1.04],
       ];
-      const rows = footprint.map(vertical);
-      const columns = footprint.map(horizontal);
-      const loX = Math.min(...columns),
-        hiX = Math.max(...columns);
-      const loY = Math.min(...rows),
-        hiY = Math.max(...rows);
-      const fit = Math.min((width * 0.94) / (hiX - loX), (height * 0.89) / (hiY - loY));
+      const rows = footprint.map((p) => dot(p, down));
+      const columns = footprint.map((p) => dot(p, right));
+      const fit = Math.min(
+        (width * 0.94) / (Math.max(...columns) - Math.min(...columns)),
+        (height * 0.89) / (Math.max(...rows) - Math.min(...rows)),
+      );
       const scale = fit * zoom;
-      const centerX = width * 0.5 - (hiX + loX) * 0.5 * scale;
-      const centerY = height * 0.5 - (hiY + loY) * 0.5 * scale;
+      const originX = width * 0.5 - dot(focus, right) * scale;
+      const originY = height * 0.5 - dot(focus, down) * scale;
       const project = (point) => [
-        centerX + horizontal(point) * scale,
-        centerY + vertical(point) * scale,
+        originX + dot(point, right) * scale,
+        originY + dot(point, down) * scale,
       ];
-      return { camera, project, scale };
+      const pan = (x, y) => plus(mul(right, x / scale), mul(down, y / scale));
+      return { camera, project, scale, pan };
     }
 
-    function drawPolygon(ctx, polygon, project, camera, progress, selection) {
-      if (dot(polygon.normal, camera) < -0.00001) return;
+    function clipToPlane(polygon, normal, constant) {
+      const side = sidesOf(polygon, normal, constant);
+      if (side === 1) return null;
+      if (side !== 2) return polygon;
+      const clipped = clipPolygon(polygon, normal, constant)[1];
+      if (clipped.vertices.length < 3) return null;
+      clipped.edges = clipped.vertices.map((point, i) =>
+        nearOriginalEdge(
+          point,
+          clipped.vertices[(i + 1) % clipped.vertices.length],
+          clipped.original,
+        ),
+      );
+      return clipped;
+    }
+
+    function contains(points, x, y) {
+      let sign = 0;
+      for (let i = 0; i < points.length; i++) {
+        const [ax, ay] = points[i];
+        const [bx, by] = points[(i + 1) % points.length];
+        const side = (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+        if (!side) continue;
+        if (sign && side > 0 !== sign > 0) return false;
+        sign = side;
+      }
+      return sign !== 0;
+    }
+
+    function drawPolygon(polygon, view) {
+      const { ctx, project, camera, progress, selection, cut, width, height, hits, lines } = view;
+      const open = cut < CUT_OFF && !polygon.ground;
+      if (polygon.interior && cut > 1.85) return;
+      // Într-o secțiune deschisă se văd și fețele interioare.
+      const inside = dot(polygon.normal, camera) < -0.00001;
+      if (inside && !open) return;
       let fade = 1;
       if (polygon.sweep) {
         const { normal, lo, hi, start, end } = polygon.sweep;
         if (progress < start) return;
         if (progress < end) {
           const fraction = (progress - start) / (end - start);
-          const plane = lo + (hi - lo) * fraction;
-          const side = sidesOf(polygon, normal, plane);
-          if (side === 1) return;
-          if (side === 2) {
-            const clipped = clipPolygon(polygon, normal, plane)[1];
-            if (clipped.vertices.length < 3) return;
-            clipped.edges = clipped.vertices.map((point, i) =>
-              nearOriginalEdge(
-                point,
-                clipped.vertices[(i + 1) % clipped.vertices.length],
-                clipped.original,
-              ),
-            );
-            polygon = clipped;
-          }
+          polygon = clipToPlane(polygon, normal, lo + (hi - lo) * fraction);
+          if (!polygon) return;
         }
       } else if (polygon.at > 0) {
         fade = clamp((progress - polygon.at + 0.024) / 0.027, 0, 1);
         if (!fade) return;
       }
+      if (open) {
+        polygon = clipToPlane(polygon, [0, 1, 0], cut);
+        if (!polygon) return;
+      }
+      const points = polygon.vertices.map(project);
+      if (
+        points.every((p) => p[0] < 0) ||
+        points.every((p) => p[0] > width) ||
+        points.every((p) => p[1] < 0) ||
+        points.every((p) => p[1] > height)
+      )
+        return;
+      if (fade === 1) hits.push({ polygon, points });
       const [r, g, b] = polygon.fill;
       const active = selection === polygon.group;
       const dim = selection && !active && polygon.group !== "structure";
-      const blend = dim ? 0.31 : 0;
+      const blend = dim ? 0.55 : 0;
+      const shade = inside ? 0.62 : 1;
       const fill = [r, g, b].map((v, i) =>
-        Math.round(v * (1 - blend) + [223, 226, 222][i] * blend),
+        Math.round(v * shade * (1 - blend) + [223, 226, 222][i] * blend),
       );
-      const points = polygon.vertices.map(project);
       ctx.globalAlpha = fade;
       ctx.fillStyle = "rgb(" + fill.join(",") + ")";
       ctx.beginPath();
@@ -1107,9 +1328,9 @@ export function mountBimViewer(root, locale = "ro") {
       ctx.strokeStyle = ctx.fillStyle;
       ctx.lineWidth = 0.34;
       ctx.stroke();
-      if (!polygon.stroke) return;
+      if (!polygon.stroke || inside) return;
       ctx.strokeStyle = active ? "rgba(21,61,74,.53)" : "rgba(39,52,62,.27)";
-      ctx.lineWidth = active ? 0.84 : 0.53;
+      ctx.lineWidth = (active ? 0.84 : 0.53) * lines;
       ctx.beginPath();
       for (let i = 0; i < points.length; i++) {
         if (polygon.edges && !polygon.edges[i]) continue;
@@ -1119,19 +1340,19 @@ export function mountBimViewer(root, locale = "ro") {
       ctx.stroke();
     }
 
-    function drawTree(ctx, node, project, camera, progress, selection) {
+    function drawTree(node, view) {
+      const { camera } = view;
       const render = (polygons) => {
-        for (const polygon of polygons)
-          drawPolygon(ctx, polygon, project, camera, progress, selection);
+        for (const polygon of polygons) drawPolygon(polygon, view);
       };
       if (node.leaf) {
         render(node.leaf.slice().sort((a, b) => dot(a.center, camera) - dot(b.center, camera)));
         return;
       }
       const towardFront = dot(node.normal, camera) >= 0;
-      drawTree(ctx, towardFront ? node.back : node.front, project, camera, progress, selection);
+      drawTree(towardFront ? node.back : node.front, view);
       render(node.coplanar);
-      drawTree(ctx, towardFront ? node.front : node.back, project, camera, progress, selection);
+      drawTree(towardFront ? node.front : node.back, view);
     }
 
     function floorDetails(ctx, project, progress) {
@@ -1203,14 +1424,20 @@ export function mountBimViewer(root, locale = "ro") {
       return: ["Canal de extracție", "IfcDuctSegment", 0.58],
       diffuser: ["Difuzor de tavan", "IfcAirTerminal", 0.55],
       pipes: ["Circuit hidronic", "IfcPipeSegment", 0.67],
-      hangers: ["Suporturi suspendate", "IfcDiscreteAccessory", 0.86],
+      hangers: ["Suporturi suspendate", "IfcDiscreteAccessory", 1.22],
+      fire: ["Rețea de sprinklere", "IfcPipeSegment", 1],
+      electric: ["Tablou și jgheab electric", "IfcCableCarrierSegment", 1.1],
     };
     buildStructure();
     buildAhu();
     buildSupply();
     buildReturn();
     buildHydronic();
+    buildFire();
+    buildElectric();
     buildHangers();
+    buildAhuInterior();
+    for (const face of base) face.ground = true;
     const tree = partition(model);
     prepareTree(tree);
     const viewObjects = Object.entries(anchors).map(([id, origin]) => {
@@ -1218,416 +1445,1083 @@ export function mountBimViewer(root, locale = "ro") {
       return { id, name, ifcClass, at, origin };
     });
 
-    drawBim = function drawBim(canvas, options = {}) {
-      const {
-        progress: rawProgress = 1,
-        yaw: rawYaw = 0,
-        zoom: rawZoom = 1,
-        selected = null,
-      } = options;
-      const progress = clamp(Number(rawProgress) || 0, 0, 1);
-      const yaw = Number.isFinite(Number(rawYaw)) ? Number(rawYaw) : 0;
-      const zoom = clamp(Number(rawZoom) || 1, 0.3, 3);
+    drawBim = function drawBim(canvas, { progress, selected, ...cam }) {
       const selection = ids[selected] || selected;
       const layout = canvas.getBoundingClientRect();
       const width = layout.width || canvas.width;
       const height = layout.height || canvas.height;
-      if (!width || !height) return { anchors: {}, objects: [] };
+      if (!width || !height) return null;
       const ratio = Math.min(2, window.devicePixelRatio || 1);
       const pixelWidth = Math.round(width * ratio),
         pixelHeight = Math.round(height * ratio);
       if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
       if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       const ctx = canvas.getContext("2d");
-      const { project, camera, scale } = projectSetup(width, height, yaw, zoom);
+      const { project, camera, scale, pan } = projectSetup(width, height, cam);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      const draw = (polygon) => drawPolygon(ctx, polygon, project, camera, progress, selection);
-      base.forEach(draw);
+      const hits = [];
+      const view = {
+        ctx,
+        project,
+        camera,
+        progress,
+        selection,
+        width,
+        height,
+        hits,
+        cut: cam.cut,
+        lines: Math.sqrt(Math.max(1, cam.zoom)),
+      };
+      for (const polygon of base) drawPolygon(polygon, view);
       floorDetails(ctx, project, progress);
-      drawTree(ctx, tree, project, camera, progress, selection);
+      drawTree(tree, view);
       ctx.globalAlpha = 1;
-      const objects = viewObjects
-        .filter((object) => progress + 0.015 >= object.at)
-        .map((object) => {
-          const [x, y] = project(object.origin);
-          return { ...object, x, y };
-        });
-      const projected = Object.fromEntries(
-        objects.map((object) => [object.id, { x: object.x, y: object.y, world: object.origin }]),
-      );
       return {
-        anchors: projected,
-        objects,
+        project,
+        camera,
         scale,
-        pick(x, y, radius = 27) {
-          let best = null;
-          let distance = radius;
-          for (const object of objects) {
-            const offset = Math.hypot(object.x - x, object.y - y);
-            if (offset > distance) continue;
-            distance = offset;
-            best = object;
+        pan,
+        width,
+        height,
+        ratio,
+        anchors: Object.fromEntries(
+          viewObjects
+            .filter((object) => progress + 0.015 >= object.at && object.origin[1] <= cam.cut)
+            .map((object) => {
+              const [x, y] = project(object.origin);
+              return [object.id, { x, y }];
+            }),
+        ),
+        /** Elementul vizibil de sub cursor și punctul lui din model. */
+        pick(x, y) {
+          for (let i = hits.length - 1; i >= 0; i--) {
+            const { polygon, points } = hits[i];
+            if (!contains(points, x, y)) continue;
+            const start = plus(cam.focus, pan(x - width / 2, y - height / 2));
+            const facing = dot(polygon.normal, camera);
+            const distance = facing
+              ? dot(polygon.normal, minus(polygon.vertices[0], start)) / facing
+              : 0;
+            return { group: polygon.group, point: plus(start, mul(camera, distance)) };
           }
-          return best;
+          return null;
         },
       };
     };
   })();
 
-  return (() => {
-    const canvas = root.querySelector("#bim-canvas");
-    const viewer = root.querySelector(".viewer");
-    const pins = root.querySelector("#canvas-pins");
-    const stageLabel = root.querySelector("#viewer-stage");
-    const stages = [...root.querySelectorAll("[data-stage]")];
-    const beats = [...root.querySelectorAll("[data-beat]")];
-    const layerButtons = [...root.querySelectorAll("[data-layer]")];
-    const tools = [...root.querySelectorAll("[data-control]")];
-    const rendered = typeof drawBim === "function" && !!canvas.getContext("2d");
-    const wide = matchMedia("(min-width: 801px)");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const labels =
-      locale === "en"
-        ? ["Architecture", "Ventilation", "Hydronics", "Coordinated model"]
-        : ["Arhitectură", "Ventilație", "Hidronică", "Model complet"];
-    const progressByStage = [0.07, 0.65, 0.84, 1];
-    const properties =
-      locale === "en"
-        ? {
-            architecture: {
-              id: "ARH-01",
-              name: "Architectural reference",
-              minimum: 0,
-              fields: { Type: "Slab, columns and beams", Role: "Clearance reference" },
-            },
-            supply: {
-              id: "V-01",
-              name: "Supply ductwork",
-              minimum: 1,
-              fields: { System: "Supply air", Sections: "880 × 600 / 1120 × 720 mm" },
-            },
-            return: {
-              id: "V-02",
-              name: "Return ductwork",
-              minimum: 1,
-              fields: { System: "Return air", Sections: "730 × 500 / 960 × 640 mm" },
-            },
-            hydronic: {
-              id: "H-01",
-              name: "Flow and return pipework",
-              minimum: 2,
-              fields: { System: "Water circuit", "Insulation outside diameter": "174 mm" },
-            },
-            ahu: {
-              id: "CTA-01",
-              name: "Air handling unit",
-              minimum: 1,
-              fields: { Configuration: "4 modules", Envelope: "3370 × 1510 × 1405 mm" },
-            },
-          }
-        : {
-            architecture: {
-              id: "ARH-01",
-              name: "Referință arhitecturală",
-              minimum: 0,
-              fields: { Tip: "Planșeu, stâlpi și grinzi", Rol: "Referință de gabarit" },
-            },
-            supply: {
-              id: "V-01",
-              name: "Tubulatură de introducere",
-              minimum: 1,
-              fields: { Sistem: "Introducere aer", Secțiuni: "880 × 600 / 1120 × 720 mm" },
-            },
-            return: {
-              id: "V-02",
-              name: "Tubulatură de retur",
-              minimum: 1,
-              fields: { Sistem: "Retur aer", Secțiuni: "730 × 500 / 960 × 640 mm" },
-            },
-            hydronic: {
-              id: "H-01",
-              name: "Conducte tur–retur",
-              minimum: 2,
-              fields: { Sistem: "Circuit de apă", "Ø exterior izolație": "174 mm" },
-            },
-            ahu: {
-              id: "CTA-01",
-              name: "Centrală de tratare a aerului",
-              minimum: 1,
-              fields: { Configurație: "4 module", Gabarit: "3370 × 1510 × 1405 mm" },
-            },
-          };
-    const propertyHint = root.querySelector("#property-hint");
-    const propertySet = root.querySelector("#property-set");
-    const propertyId = root.querySelector("#property-id");
-    const propertyName = root.querySelector("#property-name");
-    const propertyData = root.querySelector("#property-data");
-    let yaw = 0;
-    let zoom = 1;
-    let targetProgress = 1;
-    let progress = 1;
-    let currentStage = 3;
-    let selected = null;
-    let frame = 0;
-    let pointer;
-    let lastView;
-    const anchorId = { architecture: "structure", hydronic: "pipes" };
+  return mountControls(root, locale, listen, listeners, drawBim);
+}
 
-    function setSelection(next) {
-      selected = next;
-      const entry = properties[next];
-      for (const button of layerButtons) {
-        button.setAttribute("aria-pressed", String(button.dataset.layer === next));
-      }
-      propertyHint.hidden = !!entry;
-      propertySet.hidden = !entry;
-      if (entry) {
-        propertyId.textContent = entry.id;
-        propertyName.textContent = entry.name;
-        propertyData.replaceChildren(
-          ...Object.entries(entry.fields).map(([key, value]) => {
-            const field = document.createElement("div");
-            const name = document.createElement("dt");
-            const description = document.createElement("dd");
-            name.textContent = key;
-            description.textContent = value;
-            field.append(name, description);
-            return field;
-          }),
-        );
-      }
-      schedule();
-    }
-
-    function stageAvailability() {
-      for (const button of layerButtons) {
-        button.disabled = properties[button.dataset.layer].minimum > currentStage;
-      }
-      if (selected && properties[selected].minimum > currentStage) setSelection(null);
-    }
-
-    function showStage(next, nextProgress = progressByStage[next], instant = false) {
-      if (currentStage !== next) {
-        currentStage = next;
-        for (const [index, button] of stages.entries()) {
-          if (index === next) button.setAttribute("aria-current", "step");
-          else button.removeAttribute("aria-current");
-        }
-        stageLabel.textContent = labels[next];
-        stageAvailability();
-      }
-      targetProgress = nextProgress;
-      if (instant || reduce.matches) progress = targetProgress;
-      schedule();
-    }
-
-    function scrollStage() {
-      if (reduce.matches) return;
-      const readLine = wide.matches
-        ? innerHeight * 0.51
-        : Math.min(innerHeight - 44, viewer.getBoundingClientRect().bottom + 54);
-      let index = beats.length - 1;
-      while (index >= 0 && beats[index].getBoundingClientRect().top > readLine) index -= 1;
-      if (index < 0) {
-        showStage(3);
-        return;
-      }
-      const rect = beats[index].getBoundingClientRect();
-      const position = Math.max(0, Math.min(1, (readLine - rect.top) / rect.height));
-      const progressRange = [
-        [0.03, 0.27],
-        [0.27, 0.66],
-        [0.66, 0.86],
-        [0.86, 1],
-      ];
-      const [start, end] = progressRange[index];
-      showStage(index, start + (end - start) * (position * position * (3 - 2 * position)));
-    }
-
-    function setStageFromButton(index, moveToModel = false) {
-      if (!reduce.matches) {
-        beats[index].scrollIntoView({ block: "start" });
-        scrollStage();
-        return;
-      }
-      if (moveToModel) {
-        viewer.scrollIntoView({ block: "start" });
-        stages[index].focus({ preventScroll: true });
-      }
-      showStage(index, progressByStage[index], true);
-    }
-
-    function drawPins(output) {
-      const anchors = output?.anchors || output;
-      for (const button of pins.children) {
-        const key = button.dataset.pin;
-        const anchor = anchors?.[anchorId[key] || key];
-        const x = anchor?.x ?? anchor?.[0];
-        const y = anchor?.y ?? anchor?.[1];
-        const visible =
-          anchor?.visible !== false &&
-          properties[key].minimum <= currentStage &&
-          Number.isFinite(x) &&
-          Number.isFinite(y) &&
-          x >= 16 &&
-          y >= 32 &&
-          x <= canvas.clientWidth - 16 &&
-          y <= canvas.clientHeight - 54;
-        button.hidden = !visible;
-        if (visible) {
-          button.style.left = x + "px";
-          button.style.top = y + "px";
-        }
-        button.setAttribute("aria-pressed", String(selected === key));
-      }
-    }
-
-    function draw() {
-      frame = 0;
-      if (progress !== targetProgress) {
-        const distance = targetProgress - progress;
-        progress += Math.abs(distance) < 0.006 ? distance : distance * 0.22;
-      }
-      try {
-        lastView = drawBim(canvas, { progress, yaw, zoom, selected });
-        drawPins(lastView);
-      } catch (error) {
-        root.querySelector("#canvas-unavailable").hidden = false;
-        console.error(error);
-        return;
-      }
-      for (const button of tools) {
-        if (button.dataset.control === "plus") button.disabled = zoom >= 1.5;
-        if (button.dataset.control === "minus") button.disabled = zoom <= 0.7;
-      }
-      if (progress !== targetProgress) schedule();
-    }
-
-    function schedule() {
-      if (rendered && !frame) frame = requestAnimationFrame(draw);
-    }
-
-    function control(action) {
-      switch (action) {
-        case "left":
-          yaw -= Math.PI / 12;
-          break;
-        case "right":
-          yaw += Math.PI / 12;
-          break;
-        case "plus":
-          zoom = Math.min(1.5, zoom + 0.15);
-          break;
-        case "minus":
-          zoom = Math.max(0.7, zoom - 0.15);
-          break;
-        case "reset":
-          yaw = 0;
-          zoom = 1;
-          break;
-      }
-      schedule();
-    }
-
-    for (const button of stages) {
-      listen(button, "click", () => setStageFromButton(Number(button.dataset.stage)));
-    }
-    for (const button of root.querySelectorAll("[data-open-stage]")) {
-      listen(button, "click", () => setStageFromButton(Number(button.dataset.openStage), true));
-    }
-
-    if (!rendered) {
-      root.querySelector("#canvas-unavailable").hidden = false;
-      canvas.tabIndex = -1;
-      for (const button of tools) button.disabled = true;
-      for (const button of layerButtons) button.disabled = true;
-      return () => listeners.abort();
-    }
-
-    for (const button of tools) {
-      listen(button, "click", () => control(button.dataset.control));
-    }
-    for (const layer of layerButtons) {
-      const key = layer.dataset.layer;
-      const entry = properties[key];
-      const toggle = () => setSelection(selected === key ? null : key);
-      listen(layer, "click", toggle);
-      if (key === "architecture") continue;
-      const pin = document.createElement("button");
-      pin.className = "pin";
-      pin.type = "button";
-      pin.dataset.pin = key;
-      pin.hidden = true;
-      pin.textContent = { supply: "V1", return: "V2", hydronic: "H1", ahu: "CTA" }[key];
-      pin.setAttribute("aria-label", entry.name);
-      pin.title = entry.name;
-      listen(pin, "click", toggle);
-      pins.append(pin);
-    }
-
-    listen(canvas, "keydown", (event) => {
-      const action = {
-        ArrowLeft: "left",
-        ArrowRight: "right",
-        "+": "plus",
-        "=": "plus",
-        "-": "minus",
-        0: "reset",
-      }[event.key];
-      if (action) {
-        event.preventDefault();
-        control(action);
-      }
-      if (event.key === "Escape") setSelection(null);
+// Axele traseelor, în sensul de curgere; le urmează particulele animate.
+const FLOWS = (() => {
+  const supply = [
+    [5.4, 1.08, 0.97],
+    [5.79, 1.08, 1.3],
+    [5.79, 1.08, 2.6],
+    [5.79, 0.7, 2.9],
+    [5.79, -1.3, 2.9],
+    [-5.3, -1.3, 2.9],
+  ];
+  const flows = [
+    { group: "supply", at: 0.28, points: supply },
+    {
+      group: "return",
+      at: 0.6,
+      points: [
+        [-5.4, -2.41, 2.89],
+        [1.46, -2.41, 2.89],
+        [1.46, -1.9, 2.13],
+        [1.46, 1.12, 2.13],
+        [1.46, 1.12, 1.1],
+        [1.75, 1.12, 0.96],
+      ],
+    },
+    {
+      group: "pipes",
+      at: 0.69,
+      points: [
+        [-5.19, 2.66, 0.46],
+        [3.97, 2.66, 0.46],
+        [4.28, 2.35, 0.46],
+        [4.28, 1.9, 0.46],
+      ],
+    },
+    {
+      group: "pipes",
+      at: 0.75,
+      points: [
+        [4.68, 1.9, 0.46],
+        [4.68, 2.9, 0.46],
+        [4.35, 3.23, 0.46],
+        [-5.19, 3.23, 0.46],
+      ],
+    },
+    {
+      group: "electric",
+      at: 1.18,
+      points: [
+        [0.42, 0.2, 1.9],
+        [0.42, 0.2, 2.38],
+        [-5.45, 0.2, 2.38],
+      ],
+    },
+  ];
+  for (const [x, tail] of [
+    [-4.29, 1.08],
+    [-2.16, 2.88],
+    [0.88, 2.88],
+    [3.35, 0.04],
+  ]) {
+    const y = tail - 0.15;
+    flows.push({
+      group: "supply",
+      at: 0.5,
+      points: [
+        [x, -1.1, 2.9],
+        [x, y, 2.85],
+        [x, y, 2.3],
+      ],
     });
-    listen(canvas, "pointerdown", (event) => {
-      if (!event.isPrimary || event.button !== 0) return;
-      canvas.setPointerCapture(event.pointerId);
-      pointer = { id: event.pointerId, x: event.clientX, dragging: false };
+    for (const side of [-1, 0, 1])
+      flows.push({
+        group: "supply",
+        at: 0.57,
+        plume: true,
+        points: [
+          [x + side * 0.25, y, 2.22],
+          [x + side * 0.7, y, 1.1],
+        ],
+      });
+  }
+  for (const [x, tail] of [
+    [-4.91, 2.98],
+    [-0.53, 1.72],
+  ])
+    flows.push({
+      group: "return",
+      at: 0.66,
+      points: [
+        [x, tail - 0.12, 1.7],
+        [x, tail - 0.12, 3.5],
+        [x, -1.9, 3.55],
+        [x, -2.41, 2.9],
+      ],
     });
-    listen(canvas, "pointermove", (event) => {
-      if (pointer?.id !== event.pointerId) return;
-      const dx = event.clientX - pointer.x;
-      if (!pointer.dragging && Math.abs(dx) <= 7) return;
-      pointer.dragging = true;
-      yaw += dx * 0.009;
-      pointer.x = event.clientX;
-      schedule();
-    });
-    listen(canvas, "pointerup", (event) => {
-      if (!pointer || pointer.dragging) return;
-      const bounds = canvas.getBoundingClientRect();
-      const object = lastView?.pick?.(event.clientX - bounds.left, event.clientY - bounds.top);
-      const key = { structure: "architecture", pipes: "hydronic" }[object?.id] || object?.id;
-      if (properties[key]?.minimum <= currentStage) setSelection(selected === key ? null : key);
-    });
-    listen(canvas, "lostpointercapture", () => {
-      pointer = null;
-    });
-    listen(window, "scroll", scrollStage, { passive: true });
-    listen(window, "resize", () => {
+  return flows.map((flow) => {
+    const lengths = [0];
+    for (let i = 1; i < flow.points.length; i++) {
+      const [a, b] = [flow.points[i - 1], flow.points[i]];
+      lengths.push(lengths[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+    }
+    return { ...flow, lengths, length: lengths[lengths.length - 1] };
+  });
+})();
+
+function pointOnFlow({ points, lengths }, distance) {
+  let i = 1;
+  while (i < points.length - 1 && lengths[i] < distance) i++;
+  const t = clamp((distance - lengths[i - 1]) / (lengths[i] - lengths[i - 1]), 0, 1);
+  return points[i].map((v, axis) => points[i - 1][axis] * (1 - t) + v * t);
+}
+
+const FLOW_COLORS = {
+  supply: "#7a4c12",
+  return: "#1f4a6b",
+  pipes: "#0f4b48",
+  electric: "#8a6400",
+};
+
+function drawFlows(canvas, view, { time, progress, cut, highlight, moving }) {
+  const { width, height, ratio, project, scale, camera } = view;
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.lineCap = "round";
+  const weight = clamp(scale / 38, 0.8, 3);
+
+  if (moving) {
+    for (const flow of FLOWS) {
+      if (progress < flow.at) continue;
+      const gap = 0.62;
+      for (let d = (time * 0.00085) % gap; d < flow.length; d += gap) {
+        const from = pointOnFlow(flow, d);
+        if (from[1] > cut) continue;
+        const to = pointOnFlow(flow, Math.min(flow.length, d + 0.19));
+        const edge = Math.min(1, d / 0.3, (flow.length - d) / 0.3);
+        const quiet = highlight && highlight !== flow.group ? 0.12 : 1;
+        const [x1, y1] = project(from);
+        const [x2, y2] = project(to);
+        ctx.globalAlpha = Math.max(0, edge) * quiet * (flow.plume ? 1 - d / flow.length : 1);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = FLOW_COLORS[flow.group];
+        ctx.lineWidth = 3.4 * weight;
+        ctx.stroke();
+        ctx.strokeStyle = flow.group === "electric" ? "#ffe07a" : "#ffffff";
+        ctx.lineWidth = 1.7 * weight;
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Rotorul ventilatorului, vizibil numai cu CTA deschisă în secțiune.
+  if (cut < 1.4 && cut > 0.8 && camera[1] > 0.1 && progress > 0.1) {
+    const wheelY = Math.min(cut, 1);
+    const turn = moving ? time * 0.004 : 0;
+    const at = (radius, angle) =>
+      project([3.615 + radius * Math.cos(angle), wheelY, 0.935 + radius * Math.sin(angle)]);
+    ctx.strokeStyle = "#e6eef0";
+    ctx.lineWidth = Math.max(1, scale * 0.028);
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const angle = turn + (i * Math.PI) / 6;
+      ctx.moveTo(...at(0.13, angle));
+      ctx.quadraticCurveTo(...at(0.27, angle + 0.05), ...at(0.37, angle + 0.42));
+    }
+    for (let i = 0; i <= 32; i++) {
+      const point = at(0.385, (i * Math.PI) / 16);
+      if (i) ctx.lineTo(...point);
+      else ctx.moveTo(...point);
+    }
+    ctx.stroke();
+  }
+
+  if (cut < CUT_OFF - 0.05) {
+    const outline = [
+      [-6.5, cut, 0],
+      [6.5, cut, 0],
+      [6.5, cut, 4.15],
+      [-6.5, cut, 4.15],
+    ].map(project);
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = "rgba(26,110,88,.7)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(...outline[3]);
+    for (const point of outline) ctx.lineTo(...point);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+const COPY = {
+  ro: {
+    stages: ["Arhitectură", "Ventilație", "Hidronică", "Stingere și electrice", "Model complet"],
+    building: "Se construiește",
+    expand: "Deschide pe tot ecranul",
+    collapse: "Închide ecranul complet",
+    groups: {
+      structure: "Structură",
+      ahu: "Centrală de tratare a aerului",
+      supply: "Tubulatură de introducere",
+      return: "Tubulatură de retur",
+      diffuser: "Difuzor de introducere",
+      pipes: "Conducte tur–retur",
+      hangers: "Suport suspendat",
+      fire: "Rețea de sprinklere",
+      electric: "Instalație electrică",
+    },
+    entries: {
+      architecture: [
+        "ARH-01",
+        "Referință arhitecturală",
+        { Tip: "Planșeu, stâlpi și grinzi", Rol: "Referință de gabarit" },
+      ],
+      supply: [
+        "V-01",
+        "Tubulatură de introducere",
+        { Sistem: "Introducere aer", Secțiuni: "880 × 600 / 1120 × 720 mm" },
+      ],
+      return: [
+        "V-02",
+        "Tubulatură de retur",
+        { Sistem: "Retur aer", Secțiuni: "730 × 500 / 960 × 640 mm" },
+      ],
+      hydronic: [
+        "H-01",
+        "Conducte tur–retur",
+        { Sistem: "Circuit de apă", "Ø exterior izolație": "174 mm" },
+      ],
+      ahu: [
+        "CTA-01",
+        "Centrală de tratare a aerului",
+        { Configurație: "4 module", Gabarit: "3370 × 1510 × 1405 mm" },
+      ],
+      fire: [
+        "S-01",
+        "Rețea de sprinklere",
+        { Configurație: "4 ramuri, 8 capete", Coloană: "Cu robinet și manometru" },
+      ],
+      electric: [
+        "E-01",
+        "Tablou, jgheab și iluminat",
+        { Jgheab: "340 × 100 mm", Alimentează: "CTA și corpurile de iluminat" },
+      ],
+      "ahu-inside": [
+        "CTA-01 / SECȚIUNE",
+        "Interiorul centralei",
+        { "Pe sensul aerului": "Registru, filtre, ventilator, baterie" },
+      ],
+      valve: [
+        "H-01 / VANE",
+        "Vane pe tur și retur",
+        { Poziție: "Lângă baterie", Acționare: "Roată de manevră" },
+      ],
+      diffuser: [
+        "V-01 / DIFUZOR",
+        "Difuzor de introducere",
+        { Racord: "650 × 430 mm", Placă: "936 × 720 mm" },
+      ],
+      flange: [
+        "V-01 / FLANȘĂ",
+        "Îmbinare între tronsoane",
+        { Secțiune: "1120 × 720 mm", Rol: "Tronsoane demontabile" },
+      ],
+      hanger: [
+        "V-01 / SUPORT",
+        "Suport suspendat",
+        { Tip: "Traversă și două tije", Susține: "Canal 620 × 420 mm" },
+      ],
+      sprinkler: [
+        "S-01 / CAP",
+        "Cap de sprinkler",
+        { Montaj: "Pendent, sub ramură", Coordonare: "Între canale și grinzi" },
+      ],
+      panel: [
+        "E-01 / TABLOU",
+        "Tablou electric",
+        { Gabarit: "700 × 420 × 1800 mm", Ieșire: "Pe sus, în jgheab" },
+      ],
+    },
+  },
+  en: {
+    stages: [
+      "Architecture",
+      "Ventilation",
+      "Hydronics",
+      "Sprinklers and electrical",
+      "Complete model",
+    ],
+    building: "Building",
+    expand: "Open full screen",
+    collapse: "Close full screen",
+    groups: {
+      structure: "Structure",
+      ahu: "Air handling unit",
+      supply: "Supply ductwork",
+      return: "Return ductwork",
+      diffuser: "Supply diffuser",
+      pipes: "Flow and return pipework",
+      hangers: "Suspended support",
+      fire: "Sprinkler network",
+      electric: "Electrical services",
+    },
+    entries: {
+      architecture: [
+        "ARH-01",
+        "Architectural reference",
+        { Type: "Slab, columns and beams", Role: "Clearance reference" },
+      ],
+      supply: [
+        "V-01",
+        "Supply ductwork",
+        { System: "Supply air", Sections: "880 × 600 / 1120 × 720 mm" },
+      ],
+      return: [
+        "V-02",
+        "Return ductwork",
+        { System: "Return air", Sections: "730 × 500 / 960 × 640 mm" },
+      ],
+      hydronic: [
+        "H-01",
+        "Flow and return pipework",
+        { System: "Water circuit", "Insulation outside diameter": "174 mm" },
+      ],
+      ahu: [
+        "AHU-01",
+        "Air handling unit",
+        { Configuration: "4 modules", Envelope: "3370 × 1510 × 1405 mm" },
+      ],
+      fire: [
+        "S-01",
+        "Sprinkler network",
+        { Layout: "4 branches, 8 heads", Riser: "With valve and gauge" },
+      ],
+      electric: [
+        "E-01",
+        "Panel, cable tray and lighting",
+        { Tray: "340 × 100 mm", Feeds: "AHU and luminaires" },
+      ],
+      "ahu-inside": [
+        "AHU-01 / SECTION",
+        "Inside the air handling unit",
+        { "Along the airflow": "Damper, filters, fan, coil" },
+      ],
+      valve: [
+        "H-01 / VALVES",
+        "Flow and return valves",
+        { Position: "Next to the coil", Operation: "Handwheel" },
+      ],
+      diffuser: [
+        "V-01 / DIFFUSER",
+        "Supply diffuser",
+        { Connection: "650 × 430 mm", Plate: "936 × 720 mm" },
+      ],
+      flange: [
+        "V-01 / FLANGE",
+        "Joint between duct sections",
+        { Section: "1120 × 720 mm", Role: "Removable sections" },
+      ],
+      hanger: [
+        "V-01 / SUPPORT",
+        "Suspended support",
+        { Type: "Cross-bar and two rods", Carries: "620 × 420 mm duct" },
+      ],
+      sprinkler: [
+        "S-01 / HEAD",
+        "Sprinkler head",
+        { Mounting: "Pendent, below the branch", Coordination: "Between ducts and beams" },
+      ],
+      panel: [
+        "E-01 / PANEL",
+        "Electrical panel",
+        { Envelope: "700 × 420 × 1800 mm", Outlet: "From the top, into the tray" },
+      ],
+    },
+  },
+};
+
+// Grupul evidențiat și etapa de la care există fiecare sistem în model.
+const LAYERS = {
+  architecture: { group: "structure", minimum: 0 },
+  supply: { group: "supply", minimum: 1, pin: true },
+  return: { group: "return", minimum: 1, pin: true },
+  hydronic: { group: "pipes", minimum: 2, pin: true },
+  ahu: { group: "ahu", minimum: 1, pin: true },
+  fire: { group: "fire", minimum: 3, pin: true },
+  electric: { group: "electric", minimum: 3, pin: true },
+};
+const DETAILS = {
+  "ahu-inside": {
+    minimum: 1,
+    view: { yaw: -0.38, pitch: 0.32, zoom: 2.9, focus: [3.4, 1.1, 0.95], cut: 1.1 },
+  },
+  valve: {
+    group: "pipes",
+    minimum: 2,
+    view: { yaw: -0.25, pitch: 0.5, zoom: 4.4, focus: [2.75, 2.95, 0.55] },
+  },
+  diffuser: {
+    group: "diffuser",
+    minimum: 1,
+    view: { yaw: -0.2, pitch: 0.36, zoom: 3.4, focus: [-2.16, 2.75, 2.5], cut: 3.3 },
+  },
+  flange: {
+    group: "supply",
+    minimum: 1,
+    view: { yaw: 0.15, pitch: 0.75, zoom: 3.6, focus: [3, -1.3, 3] },
+  },
+  hanger: {
+    group: "hangers",
+    minimum: 4,
+    view: { yaw: -0.25, pitch: 0.3, zoom: 4.2, focus: [0.88, 2.11, 2.85], cut: 3.3 },
+  },
+  sprinkler: {
+    group: "fire",
+    minimum: 3,
+    view: { yaw: -0.2, pitch: 0.3, zoom: 5, focus: [-3.3, 2.3, 3.12], cut: 3.3 },
+  },
+  panel: {
+    group: "electric",
+    minimum: 3,
+    view: { yaw: -0.45, pitch: 0.32, zoom: 2.8, focus: [0.2, 0.42, 1.35], cut: 0.9 },
+  },
+};
+const STAGE_PROGRESS = [0.07, 0.65, 0.84, 1.21, PROGRESS_MAX];
+const STAGE_RANGES = [
+  [0.03, 0.27],
+  [0.27, 0.66],
+  [0.66, 0.88],
+  [0.88, 1.21],
+  [1.21, PROGRESS_MAX],
+];
+const STAGE_VIEWS = [
+  { yaw: -0.4, pitch: 0.5 },
+  { yaw: 0.12, zoom: 1.25, focus: [-0.4, -0.2, 2.4] },
+  { yaw: -0.15, zoom: 1.65, focus: [1.8, 2.2, 0.9] },
+  { yaw: -0.3, zoom: 1.3, focus: [-0.3, 1.6, 2.4] },
+  {},
+];
+const BUILD_MS = 9000;
+const MIN_ZOOM = 0.7;
+const MAX_ZOOM = 7;
+
+function mountControls(root, locale, listen, listeners, drawBim) {
+  const copy = COPY[locale];
+  const canvas = root.querySelector("#bim-canvas");
+  const viewer = root.querySelector(".viewer");
+  const frameBox = root.querySelector(".viewer-frame");
+  const pins = root.querySelector("#canvas-pins");
+  const tooltip = root.querySelector("#canvas-tooltip");
+  const cutInput = root.querySelector("#canvas-cut");
+  const stageLabel = root.querySelector("#viewer-stage");
+  const unavailable = root.querySelector("#canvas-unavailable");
+  const stages = [...root.querySelectorAll("[data-stage]")];
+  const beats = [...root.querySelectorAll("[data-beat]")];
+  const layerButtons = [...root.querySelectorAll("[data-layer]")];
+  const detailButtons = [...root.querySelectorAll("[data-detail]")];
+  const tools = [...root.querySelectorAll("[data-control]")];
+  const tool = (name) => tools.find((button) => button.dataset.control === name);
+  const propertyHint = root.querySelector("#property-hint");
+  const propertySet = root.querySelector("#property-set");
+  const propertyId = root.querySelector("#property-id");
+  const propertyName = root.querySelector("#property-name");
+  const propertyData = root.querySelector("#property-data");
+  const wide = matchMedia("(min-width: 801px)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const LAST = copy.stages.length - 1;
+
+  const cam = { ...HOME };
+  let goal = { ...HOME };
+  let progress = PROGRESS_MAX;
+  let targetProgress = PROGRESS_MAX;
+  let currentStage = LAST;
+  let beatIndex = -1;
+  let active = null; // cheia din LAYERS sau DETAILS
+  let build = null; // { start, orbit } cât timp rulează construirea
+  let waiting = !reduce.matches; // construirea pornește când modelul intră în ecran
+  let flowing = !reduce.matches;
+  let onScreen = false;
+  let expanded = false;
+  let dirty = true;
+  let frame = 0;
+  let lastTime = 0;
+  let lastView = null;
+  let gesture = null;
+  const pointers = new Map();
+
+  if (!canvas.getContext("2d")) {
+    unavailable.hidden = false;
+    canvas.tabIndex = -1;
+    for (const button of [...tools, ...layerButtons, ...detailButtons, cutInput])
+      button.disabled = true;
+    return () => listeners.abort();
+  }
+
+  const flowCanvas = document.createElement("canvas");
+  flowCanvas.className = "flow-canvas";
+  flowCanvas.setAttribute("aria-hidden", "true");
+  canvas.after(flowCanvas);
+
+  const entryOf = (key) => LAYERS[key] || DETAILS[key];
+
+  function setActive(next) {
+    active = next;
+    const entry = copy.entries[next];
+    for (const button of layerButtons)
+      button.setAttribute("aria-pressed", String(button.dataset.layer === next));
+    for (const button of detailButtons)
+      button.setAttribute("aria-pressed", String(button.dataset.detail === next));
+    propertyHint.hidden = !!entry;
+    propertySet.hidden = !entry;
+    if (entry) {
+      const [id, name, fields] = entry;
+      propertyId.textContent = id;
+      propertyName.textContent = name;
+      propertyData.replaceChildren(
+        ...Object.entries(fields).map(([key, value]) => {
+          const field = document.createElement("div");
+          const term = document.createElement("dt");
+          const description = document.createElement("dd");
+          term.textContent = key;
+          description.textContent = value;
+          field.append(term, description);
+          return field;
+        }),
+      );
+    }
+    schedule();
+  }
+
+  function moveCamera(view) {
+    if (build) build.orbit = false;
+    goal = { ...goal, ...view };
+    // Drumul cel mai scurt după mai multe rotații complete.
+    if (view.yaw !== undefined)
+      cam.yaw -= Math.round((cam.yaw - goal.yaw) / (2 * Math.PI)) * 2 * Math.PI;
+    if (reduce.matches) Object.assign(cam, goal);
+    cutInput.value = String(Math.round(((CUT_OFF - goal.cut) / (CUT_OFF - CUT_MIN)) * 100));
+    schedule();
+  }
+
+  function resetView() {
+    setActive(null);
+    moveCamera(HOME);
+  }
+
+  function markStage(next) {
+    if (currentStage === next) return;
+    currentStage = next;
+    for (const [index, button] of stages.entries()) {
+      if (index === next) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+    for (const button of layerButtons)
+      button.disabled = LAYERS[button.dataset.layer].minimum > next;
+    if (active && entryOf(active).minimum > next) setActive(null);
+  }
+
+  function showStage(next, nextProgress = STAGE_PROGRESS[next]) {
+    build = null;
+    waiting = false;
+    markStage(next);
+    stageLabel.textContent = copy.stages[next];
+    targetProgress = nextProgress;
+    if (reduce.matches) progress = targetProgress;
+    schedule();
+  }
+
+  function startBuild() {
+    waiting = false;
+    if (reduce.matches) {
+      showStage(LAST);
+      return;
+    }
+    setActive(null);
+    moveCamera(HOME);
+    progress = targetProgress = 0;
+    build = { start: performance.now(), orbit: true };
+    stageLabel.textContent = copy.building;
+    schedule();
+  }
+
+  function scrollStage() {
+    tooltip.hidden = true;
+    if (reduce.matches || expanded) return;
+    const readLine = wide.matches
+      ? innerHeight * 0.51
+      : Math.min(innerHeight - 44, viewer.getBoundingClientRect().bottom + 54);
+    let index = beats.length - 1;
+    while (index >= 0 && beats[index].getBoundingClientRect().top > readLine) index -= 1;
+    const changed = index !== beatIndex;
+    beatIndex = index;
+    if (index < 0) {
+      if (changed) {
+        resetView();
+        showStage(LAST);
+      }
+      return;
+    }
+    if (changed) {
+      if (DETAILS[active]) setActive(null);
+      moveCamera({ ...HOME, ...STAGE_VIEWS[index] });
+    }
+    // Un detaliu ales de vizitator rămâne pe ecran până la capitolul următor.
+    if (DETAILS[active]) return;
+    const rect = beats[index].getBoundingClientRect();
+    const position = clamp((readLine - rect.top) / rect.height, 0, 1);
+    const [start, end] = STAGE_RANGES[index];
+    showStage(index, start + (end - start) * (position * position * (3 - 2 * position)));
+  }
+
+  function setStageFromButton(index, moveToModel = false) {
+    if (!reduce.matches && !expanded) {
+      beats[index].scrollIntoView({ block: "start" });
       scrollStage();
-      schedule();
-    });
-    listen(wide, "change", scrollStage);
-    listen(reduce, "change", scrollStage);
-    function updateLayout() {
-      root.style.setProperty("--mobile-chapter-offset", viewer.offsetHeight + 8 + "px");
-      schedule();
+      return;
     }
-    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(updateLayout) : null;
-    observer?.observe(viewer);
-    updateLayout();
+    if (moveToModel) {
+      viewer.scrollIntoView({ block: "start" });
+      stages[index].focus({ preventScroll: true });
+    }
+    showStage(index);
+  }
+
+  function toggleLayer(key) {
+    setActive(active === key ? null : key);
+  }
+
+  function toggleDetail(key) {
+    if (active === key) {
+      resetView();
+      return;
+    }
+    const detail = DETAILS[key];
+    if (build || detail.minimum > currentStage) showStage(LAST);
+    waiting = false;
+    setActive(key);
+    moveCamera({ ...HOME, ...detail.view });
+  }
+
+  function placePins() {
+    for (const button of pins.children) {
+      const key = button.dataset.pin;
+      const anchor = lastView.anchors[LAYERS[key].group];
+      const visible =
+        !!anchor &&
+        !DETAILS[active] &&
+        LAYERS[key].minimum <= currentStage &&
+        anchor.x >= 16 &&
+        anchor.y >= 32 &&
+        anchor.x <= lastView.width - 16 &&
+        anchor.y <= lastView.height - 54;
+      button.hidden = !visible;
+      if (visible) {
+        button.style.left = anchor.x + "px";
+        button.style.top = anchor.y + "px";
+      }
+      button.setAttribute("aria-pressed", String(active === key));
+    }
+  }
+
+  /** Apropie valorile de țintă; întoarce true cât timp mai e de mers. */
+  function advance(time) {
+    const elapsed = Math.min(64, time - lastTime);
+    const step = 1 - Math.exp(-elapsed / 130);
+    let moving = false;
+    if (build) {
+      const t = clamp((time - build.start) / BUILD_MS, 0, 1);
+      progress = targetProgress = t * PROGRESS_MAX;
+      if (build.orbit) cam.yaw = goal.yaw - 0.75 * (1 - t) ** 2;
+      markStage(STAGE_RANGES.findIndex(([, end]) => progress <= end));
+      if (t === 1) {
+        build = null;
+        stageLabel.textContent = copy.stages[LAST];
+      }
+      moving = true;
+    } else if (progress !== targetProgress) {
+      const distance = targetProgress - progress;
+      progress = Math.abs(distance) < 0.004 ? targetProgress : progress + distance * step;
+      moving = true;
+    }
+    const approach = (from, to) => {
+      if (from === to) return to;
+      moving = true;
+      return Math.abs(to - from) < 0.002 ? to : from + (to - from) * step;
+    };
+    if (!build?.orbit) cam.yaw = approach(cam.yaw, goal.yaw);
+    cam.pitch = approach(cam.pitch, goal.pitch);
+    cam.zoom = approach(cam.zoom, goal.zoom);
+    cam.cut = approach(cam.cut, goal.cut);
+    cam.focus = cam.focus.map((value, i) => approach(value, goal.focus[i]));
+    return moving;
+  }
+
+  function draw(time) {
+    frame = 0;
+    const moving = advance(time);
+    lastTime = time;
+    const highlight = entryOf(active)?.group;
+    try {
+      if (dirty || moving || !lastView) {
+        dirty = false;
+        lastView = drawBim(canvas, { ...cam, progress, selected: highlight });
+        if (lastView) placePins();
+      }
+      if (lastView)
+        drawFlows(flowCanvas, lastView, {
+          time,
+          progress,
+          cut: cam.cut,
+          highlight,
+          moving: flowing,
+        });
+    } catch (error) {
+      unavailable.hidden = false;
+      console.error(error);
+      return;
+    }
+    tool("plus").disabled = goal.zoom >= MAX_ZOOM;
+    tool("minus").disabled = goal.zoom <= MIN_ZOOM;
+    if (moving || (flowing && onScreen)) request();
+  }
+
+  function request() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function schedule() {
+    dirty = true;
+    if (!frame) lastTime = performance.now();
+    request();
+  }
+
+  /** Mărește păstrând pe loc punctul de sub cursor. */
+  function zoomAt(factor, x, y) {
+    if (!lastView) return;
+    const zoom = clamp(goal.zoom * factor, MIN_ZOOM, MAX_ZOOM);
+    const shift = lastView.pan(x - lastView.width / 2, y - lastView.height / 2);
+    const keep = 1 - goal.zoom / zoom;
+    const scaleNow = cam.zoom / goal.zoom;
+    moveCamera({ zoom, focus: limit(goal.focus.map((v, i) => v + shift[i] * scaleNow * keep)) });
+  }
+
+  function limit([x, y, z]) {
+    return [clamp(x, -6.5, 6.5), clamp(y, -3.7, 4.1), clamp(z, 0, 4)];
+  }
+
+  function rotate(dx, dy) {
+    moveCamera({
+      yaw: goal.yaw + dx,
+      pitch: clamp(goal.pitch + dy, 0.12, 1.45),
+    });
+  }
+
+  function drag(dx, dy) {
+    const shift = lastView?.pan(-dx, -dy);
+    if (shift) moveCamera({ focus: limit(goal.focus.map((v, i) => v + shift[i])) });
+  }
+
+  function setExpanded(next) {
+    if (expanded === next) return;
+    expanded = next;
+    // Popover nativ: cadrul ajunge deasupra paginii fără să fie mutat din loc.
+    if (next) {
+      viewer.style.minHeight = viewer.offsetHeight + "px";
+      frameBox.setAttribute("popover", "manual");
+      frameBox.showPopover();
+    } else {
+      frameBox.hidePopover();
+      frameBox.removeAttribute("popover");
+      viewer.style.minHeight = "";
+    }
+    document.documentElement.style.overflow = next ? "hidden" : "";
+    const label = next ? copy.collapse : copy.expand;
+    const button = tool("expand");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-pressed", String(next));
+    button.title = label;
+    button.focus({ preventScroll: true });
+    schedule();
+  }
+
+  function control(action) {
+    const centre = [canvas.clientWidth / 2, canvas.clientHeight / 2];
+    switch (action) {
+      case "left":
+        return rotate(-Math.PI / 12, 0);
+      case "right":
+        return rotate(Math.PI / 12, 0);
+      case "up":
+        return rotate(0, 0.12);
+      case "down":
+        return rotate(0, -0.12);
+      case "plus":
+        return zoomAt(1.4, ...centre);
+      case "minus":
+        return zoomAt(1 / 1.4, ...centre);
+      case "reset":
+        return resetView();
+      case "play":
+        return startBuild();
+      case "flow":
+        flowing = !flowing;
+        tool("flow").setAttribute("aria-pressed", String(flowing));
+        return schedule();
+      case "expand":
+        return setExpanded(!expanded);
+    }
+  }
+
+  tool("flow").setAttribute("aria-pressed", String(flowing));
+  tool("expand").hidden = typeof frameBox.showPopover !== "function";
+  for (const button of stages)
+    listen(button, "click", () => setStageFromButton(Number(button.dataset.stage)));
+  for (const button of root.querySelectorAll("[data-open-stage]"))
+    listen(button, "click", () => setStageFromButton(Number(button.dataset.openStage), true));
+  for (const button of tools) listen(button, "click", () => control(button.dataset.control));
+  for (const button of detailButtons)
+    listen(button, "click", () => toggleDetail(button.dataset.detail));
+  for (const layer of layerButtons) {
+    const key = layer.dataset.layer;
+    listen(layer, "click", () => toggleLayer(key));
+    if (!LAYERS[key].pin) continue;
+    const pin = document.createElement("button");
+    pin.className = "pin";
+    pin.type = "button";
+    pin.dataset.pin = key;
+    pin.hidden = true;
+    // V-01 devine V1; centrala rămâne CTA sau AHU.
+    pin.textContent = copy.entries[key][0].replace(key === "ahu" ? /-.*/ : "-0", "");
+    pin.setAttribute("aria-label", copy.entries[key][1]);
+    pin.title = copy.entries[key][1];
+    listen(pin, "click", () => toggleLayer(key));
+    pins.append(pin);
+  }
+  listen(cutInput, "input", () =>
+    moveCamera({ cut: CUT_OFF - (Number(cutInput.value) / 100) * (CUT_OFF - CUT_MIN) }),
+  );
+
+  listen(canvas, "keydown", (event) => {
+    const action = {
+      ArrowLeft: "left",
+      ArrowRight: "right",
+      ArrowUp: "up",
+      ArrowDown: "down",
+      "+": "plus",
+      "=": "plus",
+      "-": "minus",
+      0: "reset",
+    }[event.key];
+    // În pagină, sus și jos rămân pentru derulare; cu Shift înclină modelul.
+    if ((action === "up" || action === "down") && !expanded && !event.shiftKey) return;
+    if (!action || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    control(action);
+  });
+  // Popover-ul manual nu blochează pagina de dedesubt pentru tastatură.
+  listen(document, "focusin", (event) => {
+    if (expanded && !frameBox.contains(event.target)) tool("expand").focus();
+  });
+  listen(document, "keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (expanded) setExpanded(false);
+    else if (active && root.contains(document.activeElement)) resetView();
+  });
+
+  const local = (event) => {
+    const bounds = canvas.getBoundingClientRect();
+    return [event.clientX - bounds.left, event.clientY - bounds.top];
+  };
+  const pinch = () => {
+    const [a, b] = [...pointers.values()];
+    return {
+      x: (a[0] + b[0]) / 2,
+      y: (a[1] + b[1]) / 2,
+      span: Math.hypot(a[0] - b[0], a[1] - b[1]),
+    };
+  };
+  listen(canvas, "pointerdown", (event) => {
+    if (pointers.size === 2 || (event.pointerType === "mouse" && event.button === 1)) return;
+    canvas.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, local(event));
+    tooltip.hidden = true;
+    gesture =
+      pointers.size === 2
+        ? { ...pinch(), moved: true }
+        : { moved: false, pan: event.button === 2 || event.shiftKey };
+  });
+  listen(canvas, "pointermove", (event) => {
+    const [x, y] = local(event);
+    const previous = pointers.get(event.pointerId);
+    if (!previous) {
+      const hit = event.pointerType === "mouse" ? lastView?.pick(x, y) : null;
+      tooltip.hidden = !hit;
+      canvas.style.cursor = hit ? "pointer" : "";
+      if (hit) {
+        tooltip.textContent = copy.groups[hit.group];
+        tooltip.style.transform = `translate(${Math.min(x + 14, canvas.clientWidth - 190)}px, ${y + 16}px)`;
+      }
+      return;
+    }
+    const dx = x - previous[0];
+    const dy = y - previous[1];
+    if (pointers.size === 2) {
+      pointers.set(event.pointerId, [x, y]);
+      const next = pinch();
+      zoomAt(next.span / Math.max(1, gesture.span), next.x, next.y);
+      drag(next.x - gesture.x, next.y - gesture.y);
+      gesture = { ...next, moved: true };
+      return;
+    }
+    if (!gesture.moved && Math.hypot(dx, dy) <= 6) return;
+    gesture.moved = true;
+    pointers.set(event.pointerId, [x, y]);
+    if (gesture.pan) drag(dx, dy);
+    else rotate(dx * 0.009, dy * 0.006);
+  });
+  listen(canvas, "pointerup", (event) => {
+    if (!pointers.has(event.pointerId) || gesture.moved || event.button !== 0) return;
+    const hit = lastView?.pick(...local(event));
+    const key = Object.keys(LAYERS).find((name) => LAYERS[name].group === hit?.group);
+    if (key && LAYERS[key].minimum <= currentStage) toggleLayer(key);
+  });
+  listen(canvas, "lostpointercapture", (event) => {
+    pointers.delete(event.pointerId);
+    // Degetul rămas după ciupire continuă cu rotire, fără să selecteze.
+    if (pointers.size === 1) gesture = { moved: true, pan: false };
+  });
+  listen(canvas, "pointerleave", () => {
+    tooltip.hidden = true;
+  });
+  listen(canvas, "contextmenu", (event) => event.preventDefault());
+  listen(canvas, "dblclick", (event) => {
+    const hit = lastView?.pick(...local(event));
+    if (!hit) {
+      resetView();
+      return;
+    }
+    moveCamera({
+      focus: limit(hit.point),
+      zoom: Math.min(MAX_ZOOM, Math.max(2.4, goal.zoom * 1.7)),
+    });
+  });
+  // În pagină, rotița derulează; Ctrl/⌘ sau ciupirea pe trackpad mărește.
+  listen(
+    canvas,
+    "wheel",
+    (event) => {
+      if (!event.ctrlKey && !event.metaKey && !expanded) return;
+      event.preventDefault();
+      const delta = clamp(event.deltaY * (event.deltaMode === 1 ? 16 : 1), -60, 60);
+      zoomAt(Math.exp(-delta * (event.ctrlKey ? 0.012 : 0.005)), ...local(event));
+    },
+    { passive: false },
+  );
+
+  listen(window, "scroll", scrollStage, { passive: true });
+  listen(window, "resize", () => {
     scrollStage();
     schedule();
-    return () => {
-      listeners.abort();
-      observer?.disconnect();
-      cancelAnimationFrame(frame);
-      pins.replaceChildren();
-    };
-  })();
+  });
+  listen(wide, "change", scrollStage);
+  listen(reduce, "change", () => {
+    if (reduce.matches) {
+      flowing = false;
+      tool("flow").setAttribute("aria-pressed", "false");
+      showStage(LAST);
+      resetView();
+    } else scrollStage();
+  });
+
+  function updateLayout() {
+    if (!expanded)
+      root.style.setProperty("--mobile-chapter-offset", viewer.offsetHeight + 8 + "px");
+    schedule();
+  }
+  const sizes = new ResizeObserver(updateLayout);
+  sizes.observe(viewer);
+  sizes.observe(canvas);
+  const visibility = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[entries.length - 1];
+      onScreen = entry.isIntersecting;
+      if (onScreen && waiting && entry.intersectionRatio > 0.4) startBuild();
+      else if (onScreen) schedule();
+    },
+    { threshold: [0, 0.45] },
+  );
+  visibility.observe(canvas);
+  if (waiting) progress = targetProgress = 0.03;
+  updateLayout();
+  scrollStage();
+  return () => {
+    setExpanded(false);
+    listeners.abort();
+    sizes.disconnect();
+    visibility.disconnect();
+    cancelAnimationFrame(frame);
+    flowCanvas.remove();
+    pins.replaceChildren();
+  };
 }

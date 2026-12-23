@@ -191,6 +191,17 @@
 .workflow-showcase__model:active {
   cursor: grabbing;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-showcase__model[data-building="true"] polygon {
+    animation: workflow-appear 0.7s ease-out both;
+  }
+}
+@keyframes workflow-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
 .workflow-showcase__axis {
   font:
     600 9px ui-monospace,

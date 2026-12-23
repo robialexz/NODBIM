@@ -37,7 +37,7 @@
               >
                 <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" /></svg
             ></span>
-            Cameră tehnică HVAC
+            Cameră tehnică · model MEP
           </div>
           <span class="viewer-subtitle" id="viewer-stage">Model complet</span>
         </div>
@@ -45,7 +45,7 @@
           <canvas
             id="bim-canvas"
             tabindex="0"
-            aria-label="Model 3D HVAC. Săgețile stânga și dreapta rotesc modelul. Tastele plus și minus controlează mărirea, iar 0 restabilește vederea."
+            aria-label="Model 3D al instalațiilor. Săgețile stânga și dreapta rotesc modelul, iar Shift cu sus sau jos îl înclină. Tastele plus și minus controlează mărirea, iar 0 restabilește vederea."
           ></canvas>
           <p class="canvas-message" id="canvas-unavailable" hidden>
             Vizualizarea 3D nu este disponibilă. <a href="#predare">Vezi planșa HVAC.</a>
@@ -57,6 +57,78 @@
           >
           <span class="axis-label" aria-hidden="true">Axonometrie</span>
           <div class="pins" id="canvas-pins"></div>
+          <span class="canvas-tooltip" id="canvas-tooltip" aria-hidden="true" hidden></span>
+          <div class="tools tools--top" role="group" aria-label="Animație și ecran">
+            <button
+              class="tool"
+              data-control="play"
+              type="button"
+              aria-label="Construiește din nou"
+              title="Construiește din nou"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m8 5 11 7-11 7V5Z" />
+              </svg></button
+            ><button
+              class="tool"
+              data-control="flow"
+              type="button"
+              aria-label="Arată circulația aerului, a apei și a curentului"
+              title="Arată circulația aerului, a apei și a curentului"
+              aria-pressed="false"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h6a2.5 2.5 0 1 1-2.5 2.5"
+                />
+              </svg></button
+            ><button
+              class="tool"
+              data-control="expand"
+              type="button"
+              aria-label="Deschide pe tot ecranul"
+              title="Deschide pe tot ecranul"
+              aria-pressed="false"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+              </svg>
+            </button>
+          </div>
+          <label class="cut-control"
+            ><span>Secțiune</span
+            ><input
+              id="canvas-cut"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Mută planul de secțiune prin model"
+          /></label>
           <div class="tools" role="group" aria-label="Comenzi pentru vedere">
             <button
               class="tool"
@@ -173,7 +245,29 @@
             <span class="swatch"></span>Tur–retur apă
           </button>
           <button class="layer" type="button" data-layer="ahu" aria-pressed="false">
-            <span class="swatch"></span>CTA
+            <span class="swatch"></span>CTA</button
+          ><button class="layer" type="button" data-layer="fire" aria-pressed="false">
+            <span class="swatch"></span>Sprinklere</button
+          ><button class="layer" type="button" data-layer="electric" aria-pressed="false">
+            <span class="swatch"></span>Electrice
+          </button>
+        </div>
+        <div class="detail-bar" role="group" aria-label="Privește de aproape">
+          <span class="detail-label" aria-hidden="true">Privește de aproape</span
+          ><button class="detail" type="button" data-detail="ahu-inside" aria-pressed="false">
+            Interior CTA</button
+          ><button class="detail" type="button" data-detail="valve" aria-pressed="false">
+            Vane</button
+          ><button class="detail" type="button" data-detail="diffuser" aria-pressed="false">
+            Difuzor</button
+          ><button class="detail" type="button" data-detail="flange" aria-pressed="false">
+            Îmbinare</button
+          ><button class="detail" type="button" data-detail="hanger" aria-pressed="false">
+            Suport</button
+          ><button class="detail" type="button" data-detail="sprinkler" aria-pressed="false">
+            Cap sprinkler</button
+          ><button class="detail" type="button" data-detail="panel" aria-pressed="false">
+            Tablou electric
           </button>
         </div>
         <div class="inspector" id="inspector" aria-live="polite">
@@ -193,12 +287,16 @@
         <button type="button" data-stage="0"><span>01</span> Arhitectură</button>
         <button type="button" data-stage="1"><span>02</span> Ventilație</button>
         <button type="button" data-stage="2"><span>03</span> Hidronică</button>
-        <button type="button" data-stage="3" aria-current="step">
-          <span>04</span> Model complet
+        <button type="button" data-stage="3"><span>04</span> Stingere, electrice</button>
+        <button type="button" data-stage="4" aria-current="step">
+          <span>05</span> Model complet
         </button>
       </nav>
       <figcaption class="model-description" id="model-description">
-        Model demonstrativ · Trage pentru rotire sau folosește comenzile de pe ecran.
+        Model demonstrativ<span>
+          · Trage pentru rotire. Dublu clic pe o piesă, ciupește sau folosește Ctrl și rotița pentru
+          zoom.</span
+        >
       </figcaption>
     </figure>
     <div class="construction" aria-label="De la arhitectură la modelul complet">
@@ -253,9 +351,26 @@
           </button>
         </div>
       </section>
-      <section class="beat" id="coordonare" data-beat="3">
+      <section class="beat" id="stingere-electrice" data-beat="3">
         <div class="beat-inner">
-          <span class="beat-index">04 / MODEL COMPLET</span>
+          <span class="beat-index">04 / STINGERE ȘI ELECTRICE</span>
+          <h2>Loc pentru toate.</h2>
+          <p>
+            Sprinklerele trec printre canale, sub grinzi, iar jgheabul de cabluri ajunge la tablou
+            pe sub tubulatură. Fiecare traseu își păstrează culoarea și sistemul în model.
+          </p>
+          <ul class="beat-details">
+            <li>Coloană, ramuri și capete de sprinkler</li>
+            <li>Tablou, jgheab de cabluri și iluminat</li>
+          </ul>
+          <button class="text-link beat-jump" type="button" data-open-stage="3">
+            Arată în model ↑
+          </button>
+        </div>
+      </section>
+      <section class="beat" id="coordonare" data-beat="4">
+        <div class="beat-inner">
+          <span class="beat-index">05 / MODEL COMPLET</span>
           <h2>Instalațiile în același model.</h2>
           <p>
             Cu traseele și echipamentele laolaltă se pot verifica în secțiune trecerile între
@@ -264,7 +379,7 @@
           <a class="text-link" href="#predare"
             >Vezi ce se predă <span aria-hidden="true">↓</span></a
           >
-          <button class="text-link beat-jump" type="button" data-open-stage="3">
+          <button class="text-link beat-jump" type="button" data-open-stage="4">
             Arată în model ↑
           </button>
         </div>
