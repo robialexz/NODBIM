@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Familii Revit pentru echipamente — 23 December 2026
+
+New service page `/familii-revit`, from 300 RON (RO) and 150 EUR (EN) per family. Next: check indexing and enquiries from the page, OLX and LinkedIn. See [the dated report](../reports/2026-12-23-familii-revit.md).
+
 ## Demonstrații și exemple noi — 23 December 2026
 
 One coordinated fictional floor now feeds the homepage 3D model, six A2 sheets, the IFC file and the beam-clearance demo. Awaiting owner approval; publish from `main`, then verify both homepages and both portfolio pages live, Safari and a real phone included. See [the dated report](../reports/2026-12-23-demonstratii-si-exemple.md).
