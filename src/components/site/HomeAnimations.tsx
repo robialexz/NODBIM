@@ -21,7 +21,7 @@ function PauseButton({
   return (
     <button
       type="button"
-      className={`sheet-tour__pause motion-reduce:hidden ${className}`}
+      className={`sheet-tour__pause ${className}`}
       onClick={onToggle}
       aria-label={playing ? pauseLabel : playLabel}
     >
@@ -302,7 +302,7 @@ const flowNodes = [
 
 export function DigitalFlow() {
   return (
-    <LiveBlock className="min-w-0" pausable>
+    <LiveBlock className="min-w-0 text-graphite-foreground" pausable>
       <svg
         className="digital-flow"
         viewBox="0 0 480 340"
