@@ -63,7 +63,7 @@ export const englishArticles: EnglishArticle[] = [
             href: "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-BB1F39AE-1736-4E18-8916-3ADCFB03EF83.htm",
           },
           {
-            label: "Inspect the NOD BIM HVAC sample PDF and sheet checklist",
+            label: "Inspect the demonstration sheets and sheet checklist",
             href: "/en/portfolio",
           },
           {
@@ -143,7 +143,7 @@ export const englishArticles: EnglishArticle[] = [
             href: "https://help.autodesk.com/cloudhelp/2023/ENU/Navisworks-Clash-Detective/files/GUID-B13377D4-8AFA-4E95-8435-C6DC4DF26AF4.htm",
           },
           {
-            label: "See the HVAC drawing sample and request a quote for one area",
+            label: "See the demonstration sheets and request a quote for one area",
             href: "/en/revit-mep-outsourcing",
           },
         ],
@@ -269,11 +269,11 @@ export const englishArticles: EnglishArticle[] = [
     date: "2026-11-17",
     updatedAt: "2026-11-23",
     image: {
-      src: "/resurse/nodbim-hvac-sample-preview.webp",
-      socialSrc: "/resurse/nodbim-hvac-sample-preview.png",
-      alt: "NOD BIM demo preview showing an HVAC plant-room plan, equipment table and legend",
+      src: "/resurse/plansa-hv-01-en-960.webp",
+      socialSrc: "/resurse/plansa-hv-01-en-960.webp",
+      alt: "Ventilation sheet from the NOD BIM demonstration set with sized ducts, flow rates and schedules",
       caption:
-        "Synthetic PDF sample used to show possible deliverable structure. It is not client work and is not for construction.",
+        "Demonstration sheet of a fictional building. It is not client work and is not for construction.",
       width: 960,
       height: 679,
     },
@@ -327,7 +327,10 @@ export const englishArticles: EnglishArticle[] = [
         ],
         links: [
           { label: "Request a Revit MEP estimate", href: "/en/revit-mep-outsourcing#estimate" },
-          { label: "View the HVAC sample PDF", href: "/resurse/nodbim-hvac-plant-room-sample.pdf" },
+          {
+            label: "View the demonstration sheet set (PDF)",
+            href: "/resurse/nodbim-set-demonstrativ-en.pdf",
+          },
           { label: "Files to send for a quote", href: "/en/blog/files-for-revit-mep-quotation" },
           { label: "Browse English guides", href: "/en/blog" },
         ],
@@ -344,11 +347,11 @@ export const englishArticles: EnglishArticle[] = [
     date: "2026-11-17",
     updatedAt: "2026-11-24",
     image: {
-      src: "/resurse/nodbim-hvac-sample-preview.webp",
-      socialSrc: "/resurse/nodbim-hvac-sample-preview.png",
-      alt: "NOD BIM demo preview showing an HVAC plant-room plan, equipment table and legend",
+      src: "/resurse/plansa-si-01-en-960.webp",
+      socialSrc: "/resurse/plansa-si-01-en-960.webp",
+      alt: "Sprinkler sheet from the NOD BIM demonstration set with riser, branches and head spacing",
       caption:
-        "Synthetic PDF sample used to show possible deliverable structure. It is not client work and is not for construction.",
+        "Demonstration sheet of a fictional building. It is not client work and is not for construction.",
       width: 960,
       height: 679,
     },
@@ -405,8 +408,8 @@ export const englishArticles: EnglishArticle[] = [
         ],
         links: [
           {
-            label: "View the synthetic HVAC sample PDF",
-            href: "/resurse/nodbim-hvac-plant-room-sample.pdf",
+            label: "View the demonstration sheet set (PDF)",
+            href: "/resurse/nodbim-set-demonstrativ-en.pdf",
           },
           {
             label: "Download the drawing issue checklist (CSV)",

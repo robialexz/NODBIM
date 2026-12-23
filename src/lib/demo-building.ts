@@ -8,7 +8,7 @@
 export type Point = readonly [x: number, y: number, z: number];
 type Text = { ro: string; en: string };
 
-export type System =
+type System =
   | "supply" // introducere aer
   | "return" // evacuare aer viciat spre CTA
   | "exhaust" // evacuare grup sanitar

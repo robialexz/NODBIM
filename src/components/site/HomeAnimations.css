@@ -3,36 +3,121 @@
   display: flex;
   height: 100%;
   flex-direction: column;
-  gap: 0.9rem;
-  border: 1px solid var(--border);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--sheet);
-  padding: 1rem;
-  font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
   transition: border-color 180ms ease;
 }
 .discipline-tile:hover {
   border-color: var(--primary);
+}
+.discipline-tile:hover strong {
   color: var(--primary);
 }
 .discipline-tile svg {
   width: 100%;
-  height: clamp(4.5rem, 9vw, 6.5rem);
-  stroke-linecap: round;
+  height: auto;
+  padding: 0.5rem;
   stroke-linejoin: round;
 }
-.art-line {
+.discipline-tile__text {
+  display: grid;
+  gap: 0.15rem;
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 1rem 1rem;
+}
+.discipline-tile__text strong {
+  font-weight: 600;
+}
+.discipline-tile__text span {
+  text-wrap: balance;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.discipline-tile text {
+  fill: #101d30;
+  font: 500 11px var(--font-sans);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.discipline-tile text.is-on-duct {
+  stroke: #e3ecfa;
+}
+.discipline-tile text.is-hot {
+  fill: #a8371f;
+}
+.discipline-tile text.is-cold {
+  fill: #1f6aa8;
+}
+.art-line,
+.art-break {
+  stroke: #5d7087;
+  stroke-width: 0.9;
+}
+.art-sheet {
+  fill: #fff;
+  stroke: #435468;
+  stroke-width: 1.2;
+}
+.art-page {
+  fill: #fff;
+}
+.art-poche {
+  fill: #c5d0dd;
+  stroke: #101d30;
+  stroke-width: 1.2;
+}
+.art-solid {
+  fill: #435468;
+}
+.art-ground {
+  stroke: #101d30;
+  stroke-width: 2;
+}
+.art-dim {
+  stroke: #5d7087;
+  stroke-width: 0.8;
+}
+.art-duct {
+  fill: #e3ecfa;
+  stroke: #1552bd;
+  stroke-width: 1.4;
+}
+.art-insulation {
+  stroke: #7d9fd6;
+  stroke-width: 0.8;
+  stroke-dasharray: 4 2.5;
+}
+.art-frame {
   stroke: #8193a8;
-  stroke-width: 1.3;
+  stroke-width: 1;
+  stroke-dasharray: 5 3;
+}
+.art-drain {
+  fill: #ece5dc;
+  stroke: #7b5a35;
+  stroke-width: 1.2;
+}
+.art-pipe {
+  stroke-width: 2.2;
+}
+.art-main {
+  stroke-width: 3;
 }
 .art-flow {
-  stroke-width: 2;
+  stroke-width: 1.4;
   stroke-dasharray: 5 7;
+}
+.art-flow--light {
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
 }
 .art-air {
   stroke: #1552bd;
-  stroke-width: 1.6;
 }
 .art-hot {
   stroke: #c2492f;
@@ -43,34 +128,42 @@
 .art-fire {
   stroke: #c2301f;
 }
+.art-solid-fire {
+  fill: #c2301f;
+}
+.art-spray {
+  stroke: #6fa6d6;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.art-wire {
+  stroke: #d9a441;
+  stroke-width: 1.2;
+}
 .art-current {
-  stroke: #d08a12;
+  stroke: #a86a00;
   stroke-dasharray: 4 14;
-  stroke-width: 2.6;
+  stroke-width: 2.4;
 }
-.art-heat {
-  stroke: #c2492f;
-  stroke-width: 1.8;
-}
-.art-glow {
-  fill: #f4c65a;
-  stroke: #8193a8;
-  stroke-width: 1.3;
+.art-lamp {
+  fill: #fdf3d7;
+  stroke: #435468;
+  stroke-width: 1;
 }
 .art-rough {
-  stroke: #b5bfca;
-  stroke-width: 2.4;
-  stroke-dasharray: 9 2 4 3;
+  stroke: #8d98a5;
+  stroke-width: 2;
+  stroke-dasharray: 11 1.5 5 2;
+  stroke-linecap: round;
 }
+/* Fără mișcare, dala arată jumătate scanare, jumătate desen. */
 .art-clean {
-  stroke: #1552bd;
-  stroke-width: 1.8;
-  stroke-dasharray: 1;
+  clip-path: inset(0 45% 0 0);
 }
 .art-scan {
   stroke: #1552bd;
-  stroke-width: 1;
-  opacity: 0;
+  stroke-width: 1.4;
+  transform: translateX(176px);
 }
 
 .sheet-tour__view {
@@ -91,7 +184,7 @@
 .sheet-tour__frames rect {
   fill: none;
   stroke: var(--primary);
-  stroke-width: 1.5;
+  stroke-width: 0.6;
   vector-effect: non-scaling-stroke;
   opacity: 0;
   transition: opacity 0.5s ease 0.4s;
@@ -237,23 +330,11 @@
   .live .art-current {
     animation: art-current 1.1s linear infinite paused;
   }
-  .live .art-heat path {
-    animation: art-heat 2.4s ease-in-out infinite paused;
-  }
-  .live .art-heat path:nth-child(2) {
-    animation-delay: -0.8s;
-  }
-  .live .art-heat path:nth-child(3) {
-    animation-delay: -1.6s;
-  }
-  .live .art-glow {
-    animation: art-glow 2.2s ease-in-out infinite paused;
-  }
   .live .art-clean {
-    animation: art-clean 5s ease-in-out infinite paused;
+    animation: art-clean 7s ease-in-out infinite paused;
   }
   .live .art-scan {
-    animation: art-scan 5s ease-in-out infinite paused;
+    animation: art-scan 7s ease-in-out infinite paused;
   }
   .live .digital-flow__pulse {
     animation: flow-pulse 8s linear infinite paused;
@@ -286,49 +367,31 @@
     stroke-dashoffset: -18;
   }
 }
-@keyframes art-heat {
-  0% {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-3px);
-  }
-}
-@keyframes art-glow {
-  50% {
-    fill-opacity: 0.25;
-  }
-}
+/* Linia de scanare și marginea desenului curat se mișcă împreună. */
 @keyframes art-clean {
   0%,
-  8% {
-    stroke-dashoffset: 1;
+  6% {
+    clip-path: inset(0 100% 0 0);
   }
-  60%,
+  50%,
+  92% {
+    clip-path: inset(0 0 0 0);
+  }
   100% {
-    stroke-dashoffset: 0;
+    clip-path: inset(0 100% 0 0);
   }
 }
 @keyframes art-scan {
-  0% {
-    opacity: 0;
+  0%,
+  6% {
     transform: none;
   }
-  8% {
-    opacity: 0.8;
+  50%,
+  92% {
+    transform: translateX(320px);
   }
-  55% {
-    opacity: 0.8;
-  }
-  60%,
   100% {
-    opacity: 0;
-    transform: translateX(92px);
+    transform: none;
   }
 }
 /* Traseul are 828 unități: 298 + 232 + 298; opririle coincid cu nodurile. */

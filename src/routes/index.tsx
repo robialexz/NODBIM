@@ -7,7 +7,7 @@ import { MobileCta } from "@/components/site/MobileCta";
 import { PhoneLink } from "@/components/site/PhoneLink";
 import { PriceEstimator } from "@/components/site/PriceEstimator";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
-import WorkflowShowcase from "@/components/site/WorkflowShowcase";
+import CoordinationDemo from "@/components/site/CoordinationDemo";
 import {
   DigitalFlow,
   DisciplineTiles,
@@ -26,6 +26,8 @@ import {
   phoneHref,
   phoneDisplay,
 } from "@/lib/site-config";
+import { SheetGallery } from "@/components/site/SheetGallery";
+import { demoSet } from "@/lib/demo-sheets";
 import { process, faq } from "@/lib/home-content";
 import { estimateLabel, offerSchema, rateLabel } from "@/lib/pricing";
 import { trackConversion } from "@/lib/analytics";
@@ -34,9 +36,6 @@ import { hreflangLinks } from "@/lib/i18n";
 import demoPlan from "@/assets/demo-plan.svg";
 import demoPlanScan from "@/assets/demo-plan-scan.webp";
 import demoPlanScan640 from "@/assets/demo-plan-scan-640.webp";
-import realHeating from "@/assets/real-anonymized-01.jpg";
-import realVentilation from "@/assets/real-anonymized-02.jpg";
-import syntheticCoordination from "@/assets/synthetic-mep-coordination.svg";
 
 const title = "Modelare 3D instalații în Revit — orice instalație · NOD BIM";
 const description = `Desenăm în 3D, în Revit, orice instalație: ventilare, termice, sanitare, electrice, sprinklere, gaze. Planșe din model, RVT/DWG/PDF. Planșe complete ${estimateLabel("instalatii", 1)}.`;
@@ -44,45 +43,6 @@ const url = canonicalUrl("/");
 
 /** Întrebările afișate pe pagină; aceleași intră în FAQPage. */
 const homeFaq = faq.slice(0, 6);
-
-const examples: {
-  src: string;
-  srcSet?: string;
-  alt: string;
-  width: number;
-  height: number;
-  caption: string;
-  provenance: string;
-  fit: string;
-}[] = [
-  {
-    src: realHeating,
-    alt: "Fragment anonimizat dintr-o planșă reală de instalații termice",
-    width: 1200,
-    height: 815,
-    caption: "Instalații termice",
-    provenance: "Fragment real anonimizat",
-    fit: "object-contain",
-  },
-  {
-    src: realVentilation,
-    alt: "Fragment anonimizat dintr-o planșă reală de ventilație",
-    width: 1200,
-    height: 815,
-    caption: "Ventilație",
-    provenance: "Fragment real anonimizat",
-    fit: "object-contain",
-  },
-  {
-    src: syntheticCoordination,
-    alt: "Schemă axonometrică sintetică de coordonare a traseelor MEP într-o clădire fictivă.",
-    width: 1448,
-    height: 1086,
-    caption: "Coordonare MEP · schemă explicativă",
-    provenance: "Diagramă sintetică · scenariu fictiv",
-    fit: "object-contain",
-  },
-];
 
 const projectGuides = [
   {
@@ -177,7 +137,7 @@ function Home() {
       <Header />
       <main id="continut">
         <BimHomeScene />
-        <WorkflowShowcase en={false} />
+        <CoordinationDemo locale="ro" />
 
         {/* DOVADĂ HVAC */}
         <section id="mostra-hvac" className="border-b border-border bg-sheet">
@@ -185,21 +145,15 @@ function Home() {
             className={`${wrap} ${sectionPad} grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}
           >
             <div className="min-w-0">
-              <p className="tech-label text-primary">Mostră PDF · HVAC · date sintetice</p>
-              <h2 className={`${h2} mt-4`}>Vezi cum arată o predare tehnică</h2>
+              <h2 className={h2}>Citește planșa ca pe un proiect real</h2>
               <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-                Mostra conține planul unei camere tehnice, o secțiune, tabelul echipamentelor,
-                legendă și note de proiect. Este realizată pentru prezentare, fără date de client,
-                și nu se folosește la execuție.
+                Planul de ventilare al etajului din modelul 3D, la scara 1:50: canale cu dimensiuni,
+                debite pe fiecare gură, tabele, legendă și indicator. Clădirea este fictivă, iar
+                planșa nu se folosește la execuție.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href="/resurse/nodbim-hvac-plant-room-sample.pdf"
-                  className="btn btn-primary"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Deschide mostra PDF
+                <a href={demoSet.ro} className="btn btn-primary" target="_blank" rel="noreferrer">
+                  Deschide setul de 6 planșe
                 </a>
                 <Link to="/revit-mep" hash="pilot" className="btn">
                   Vezi scope-ul pilotului
@@ -333,47 +287,23 @@ function Home() {
           </div>
         </section>
 
-        {/* VIZUALURI DEMONSTRATIVE */}
+        {/* PLANȘE DEMONSTRATIVE */}
         <section id="portofoliu" className="border-y border-border bg-sheet">
           <div className={`${wrap} ${sectionPad}`}>
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
               <div>
-                <p className="tech-label text-primary">Portofoliu HVAC / MEP</p>
-                <h2 className={`${h2} mt-3`}>Fragmente din lucrări reale și mostre</h2>
+                <h2 className={h2}>Același etaj, și pe celelalte discipline</h2>
               </div>
               <Link to="/portofoliu" className={`inline-flex min-h-11 items-center ${textLink}`}>
-                Vezi mostrele și PDF-ul
+                Vezi toate planșele
               </Link>
             </div>
             <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-              Primele două imagini provin din același set real de planșe și sunt anonimizate. Schema
-              de coordonare MEP este o demonstrație sintetică.
+              Încălzirea, sanitarele și sprinklerele din modelul de mai sus, desenate la scară.
+              Clădirea este fictivă; planșele se deschid întregi.
             </p>
-            <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-12 md:gap-6">
-              {examples.map((ex) => (
-                <figure key={ex.caption} className="min-w-0 md:col-span-4">
-                  <img
-                    src={ex.src}
-                    {...(ex.srcSet
-                      ? {
-                          srcSet: ex.srcSet,
-                          sizes: "(min-width:768px) 370px, calc(100vw - 32px)",
-                        }
-                      : {})}
-                    alt={ex.alt}
-                    width={ex.width}
-                    height={ex.height}
-                    loading="lazy"
-                    className={`w-full border border-border-strong bg-white ${ex.fit}`}
-                  />
-                  <figcaption className="mt-3 grid gap-1">
-                    <span className="font-display text-xl font-semibold [font-stretch:88%]">
-                      {ex.caption}
-                    </span>
-                    <span className="tech-label text-muted-foreground">{ex.provenance}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="mt-8 md:mt-12">
+              <SheetGallery locale="ro" codes={["it-01", "is-01", "si-01"]} />
             </div>
           </div>
         </section>

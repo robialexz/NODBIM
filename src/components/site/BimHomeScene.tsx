@@ -3,12 +3,7 @@ import english from "./BimHomeScene.en.html?raw";
 import romanian from "./BimHomeScene.html?raw";
 import "./BimHomeScene.css";
 
-const preview = "/resurse/nodbim-hvac-sample-preview.webp";
-
-const scenes = {
-  ro: { __html: romanian.replace("__BIM_SAMPLE__", preview) },
-  en: { __html: english.replace("__BIM_SAMPLE__", preview) },
-};
+const scenes = { ro: { __html: romanian }, en: { __html: english } };
 
 export function BimHomeScene({ locale = "ro" }: { locale?: keyof typeof scenes }) {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -19,7 +14,7 @@ export function BimHomeScene({ locale = "ro" }: { locale?: keyof typeof scenes }
 
     let active = true;
     let dispose: (() => void) | undefined;
-    import("./bim-home-viewer.mjs")
+    import("./bim-home-viewer")
       .then(({ mountBimViewer }) => {
         if (active) dispose = mountBimViewer(root, locale);
       })

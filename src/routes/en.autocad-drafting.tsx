@@ -10,7 +10,7 @@ import { enFaqSchema, enMailHref } from "@/lib/en-page";
 import { brandSchema, organizationId, canonicalUrl } from "@/lib/site-config";
 import { offerSchema, rateLabelEn } from "@/lib/pricing";
 import { hreflangLinks } from "@/lib/i18n";
-import projDwg from "@/assets/proj-dwg.webp";
+import { sheetDetail } from "@/lib/demo-sheets";
 
 const path = "/en/autocad-drafting";
 const url = canonicalUrl(path);
@@ -183,12 +183,10 @@ function AutocadDrafting() {
                   <span className="tech-label text-muted-foreground">Demonstration project</span>
                 </div>
                 <img
-                  src={projDwg}
-                  alt="DWG drawing reorganised on layers with a paper space layout ready for plotting"
-                  width={1200}
-                  height={860}
+                  {...sheetDetail("ar-01", "en")}
+                  alt="Architectural plan drafted on layers, with walls, doors, dimensions and a layer table"
                   loading="lazy"
-                  className="mt-2 w-full object-cover"
+                  className="mt-2 h-auto w-full"
                 />
               </figure>
               <div className="mt-10 border border-border-strong bg-graphite p-6 text-graphite-foreground md:p-8">

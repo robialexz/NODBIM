@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import { serviceImages } from "@/lib/demo-sheets";
 import { canonicalUrl } from "@/lib/site-config";
-import projHvac from "@/assets/proj-hvac.webp";
-import projSectiune from "@/assets/proj-sectiune.webp";
 
 const title = "Modelare 3D ventilare și climatizare în Revit · NOD BIM";
 const description =
@@ -69,20 +68,7 @@ export const Route = createFileRoute("/hvac")({
           body: "Traseele de aer ocupă cel mai mult spațiu în plafon, așa că le modelez în relație cu instalațiile termice și electrice, pentru a semnala din timp zonele unde apar suprapuneri.",
         },
       ]}
-      images={[
-        {
-          src: projHvac,
-          alt: "Plan de nivel instalații HVAC cu trasee de tubulatură, grile și legendă, realizat în Revit",
-          caption: "HVAC · Plan nivel",
-          meta: "Revit MEP",
-        },
-        {
-          src: projSectiune,
-          alt: "Secțiune 3D prin tubulaturile de ventilare dintr-un model Revit MEP",
-          caption: "Secțiune ventilare",
-          meta: "SEC-HVAC",
-        },
-      ]}
+      images={serviceImages("hv-01", "co-01")}
       deliverables={[
         "planuri de ventilare pe niveluri",
         "secțiuni prin traseele principale",

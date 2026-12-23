@@ -20,7 +20,7 @@ import {
 import { hreflangLinks } from "@/lib/i18n";
 import { trackConversion } from "@/lib/analytics";
 import { offerSchema, rateLabelEn } from "@/lib/pricing";
-import projSheet from "@/assets/proj-sheet.webp";
+import { sheetDetail } from "@/lib/demo-sheets";
 
 const path = "/en/revit-mep-outsourcing";
 const url = canonicalUrl(path);
@@ -251,9 +251,9 @@ function RevitMepOutsourcing() {
               <div className="grid gap-4">
                 {[
                   {
-                    src: projSheet,
-                    alt: "Revit sheet with plans, sections, legend and title block",
-                    caption: "Drawing sheet",
+                    ...sheetDetail("hv-01", "en"),
+                    alt: "Part of the demonstration ventilation sheet with sized ducts, diffusers and flow rates",
+                    caption: "Ventilation sheet",
                   },
                 ].map((img, i) => (
                   <figure key={img.caption} className="sheet-frame p-2 md:p-3">
@@ -266,10 +266,10 @@ function RevitMepOutsourcing() {
                     <img
                       src={img.src}
                       alt={img.alt}
+                      width={img.width}
+                      height={img.height}
                       loading={i === 0 ? "eager" : "lazy"}
-                      width={1200}
-                      height={860}
-                      className="mt-2 w-full object-cover"
+                      className="mt-2 h-auto w-full"
                     />
                   </figure>
                 ))}

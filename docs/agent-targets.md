@@ -1,5 +1,9 @@
 # NOD BIM — current agent objectives
 
+## Demonstrații și exemple noi — 23 December 2026
+
+One coordinated fictional floor now feeds the homepage 3D model, six A2 sheets, the IFC file and the beam-clearance demo. Awaiting owner approval; publish from `main`, then verify both homepages and both portfolio pages live, Safari and a real phone included. See [the dated report](../reports/2026-12-23-demonstratii-si-exemple.md).
+
 ## Repoziționare 3D pentru orice instalație — 9 December 2026
 
 Owner decision: the site now sells 3D Revit modelling for every installation type. Shop, affiliate recommendations, courses and the duplicate /modelare-revit page were removed with 301 redirects; plumbing and fire-protection pages were added. Search Console baseline: 2 indexed pages, 29 clicks in four months, mostly branded. Next: publish, resubmit the sitemap, request indexing for the hub and the new pages, and run direct outreach to design offices in parallel. See [the dated report](../reports/2026-12-09-repozitionare-3d-toate-instalatiile.md).

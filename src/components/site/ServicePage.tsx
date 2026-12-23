@@ -119,6 +119,8 @@ export type ServiceImage = {
   src: string;
   srcSet?: string;
   alt: string;
+  width: number;
+  height: number;
   caption: string;
   meta: string;
 };
@@ -272,14 +274,14 @@ export function ServicePage({
                   srcSet={heroImage.srcSet}
                   sizes="(min-width: 1200px) 446px, (min-width: 1024px) calc(42vw - 60px), calc(100vw - 40px)"
                   alt={heroImage.alt}
-                  width={1200}
-                  height={860}
+                  width={heroImage.width}
+                  height={heroImage.height}
                   loading="eager"
                   fetchPriority="high"
                 />
                 <figcaption>
                   <span className="tech-label text-primary">{heroImage.caption}</span>
-                  <span className="text-sm">{heroImage.meta} · exemplu vizual</span>
+                  <span className="text-sm">{heroImage.meta} · mostră demonstrativă</span>
                 </figcaption>
               </figure>
             )}
@@ -347,12 +349,12 @@ export function ServicePage({
                       sizes="(min-width: 1200px) 446px, (min-width: 1024px) calc(42vw - 60px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
                       alt={img.alt}
                       loading="lazy"
-                      width={1200}
-                      height={860}
-                      className="mt-2 w-full object-cover"
+                      width={img.width}
+                      height={img.height}
+                      className="mt-2 h-auto w-full"
                     />
                     <figcaption className="tech-label px-2 pt-2 text-muted-foreground">
-                      Ilustrație de prezentare
+                      Mostră demonstrativă · clădire fictivă
                     </figcaption>
                   </figure>
                 ))}
