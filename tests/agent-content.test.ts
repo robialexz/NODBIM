@@ -214,6 +214,7 @@ describe("agent-content — negotiere markdown", () => {
       "/instalatii-stingere-incendiu",
       "/autocad-dwg",
       "/pdf-in-dwg",
+      "/familii-revit",
       "/en/revit-mep-outsourcing",
       "/en/autocad-drafting",
       "/en/about/",

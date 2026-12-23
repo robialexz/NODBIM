@@ -145,6 +145,13 @@ const installationPaths = [
 /** Același serviciu în formular și în primul mesaj, inclusiv pe paginile EN. */
 export function quoteContextForPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "");
+  if (path === "/familii-revit") {
+    return {
+      projectType: "Familii Revit pentru echipamente",
+      whatsappMessage:
+        "Salut! Am găsit NOD BIM pe site și am nevoie de o familie Revit pentru un echipament. Pot să îți trimit fișa tehnică pentru o ofertă?",
+    };
+  }
   const pdf = path === "/pdf-in-dwg";
   const autocad = pdf || path === "/autocad-dwg" || path === "/en/autocad-drafting";
   const installations = installationPaths.includes(path);

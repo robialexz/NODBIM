@@ -147,6 +147,7 @@ export const Route = createFileRoute("/revit-mep")({
         "/instalatii-sanitare",
         "/instalatii-electrice",
         "/instalatii-stingere-incendiu",
+        "/familii-revit",
       ]}
       note="Modelarea și desenarea se realizează pe baza temei și a informațiilor tehnice furnizate. Documentațiile care necesită verificare, autorizare sau semnătură de specialitate trebuie validate de profesioniști autorizați."
     >

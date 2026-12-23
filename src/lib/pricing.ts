@@ -1,5 +1,5 @@
 /** Rate cards by customer market; English pages use the approved international EUR rates. */
-export type JobType = "redesenare" | "corectare" | "instalatii";
+export type JobType = "redesenare" | "corectare" | "instalatii" | "familie";
 export type PricingLocale = "ro" | "en";
 
 type MarketRate = {
@@ -60,6 +60,19 @@ const jobDetails: Record<JobType, JobDetails> = {
       "Modelling and documentation follow the approved technical design. Model scope and included revisions are confirmed in the quote.",
     enWaName: "to prepare",
   },
+  familie: {
+    label: "Familie Revit pentru un echipament",
+    waName: "de modelat după fișa tehnică",
+    unit: "familie",
+    enLabel: "Revit family for one piece of equipment",
+    enUnit: "family",
+    quantityLabel: "Câte echipamente modelezi?",
+    enQuantityLabel: "How many pieces of equipment?",
+    note: "Preț de pornire pentru un echipament simplu, într-o singură mărime. Contează forma, numărul de racorduri și câte mărimi intră în familie.",
+    enNote:
+      "Starting price for one simple item in a single size. Shape, number of connectors and number of sizes set the final cost.",
+    enWaName: "to model from the data sheet",
+  },
 };
 
 /** One approved rate source per market. A null max means a starting rate without a published cap. */
@@ -68,11 +81,13 @@ const marketRates: Record<PricingLocale, Record<JobType, MarketRate>> = {
     redesenare: { min: 350, max: 800, currency: "RON" },
     corectare: { min: 250, max: null, currency: "RON" },
     instalatii: { min: 400, max: null, currency: "RON" },
+    familie: { min: 300, max: null, currency: "RON" },
   },
   en: {
     redesenare: { min: 200, max: null, currency: "EUR" },
     corectare: { min: 200, max: null, currency: "EUR" },
     instalatii: { min: 200, max: null, currency: "EUR" },
+    familie: { min: 150, max: null, currency: "EUR" },
   },
 };
 
@@ -83,6 +98,7 @@ export const jobRates: Record<JobType, JobRate> = {
   redesenare: { ...jobDetails.redesenare, ...marketRates.ro.redesenare },
   corectare: { ...jobDetails.corectare, ...marketRates.ro.corectare },
   instalatii: { ...jobDetails.instalatii, ...marketRates.ro.instalatii },
+  familie: { ...jobDetails.familie, ...marketRates.ro.familie },
 };
 
 export const packagePrice = {
@@ -159,6 +175,7 @@ export function quantityValueLabel(
       redesenare: n === 1 ? "redrawn drawing sheet" : "redrawn drawing sheets",
       corectare: n === 1 ? "corrected sheet" : "corrected sheets",
       instalatii: n === 1 ? "complete MEP drawing sheet" : "complete MEP drawing sheets",
+      familie: n === 1 ? "Revit family" : "Revit families",
     }[type];
     return `${n} ${unit}`;
   }
@@ -167,6 +184,7 @@ export function quantityValueLabel(
     redesenare: n === 1 ? "plan redesenat" : "planuri redesenate",
     corectare: n === 1 ? "planșă corectată" : "planșe corectate",
     instalatii: n === 1 ? "planșă completă" : "planșe complete",
+    familie: n === 1 ? "familie Revit" : "familii Revit",
   }[type];
   return `${n}${n === 20 ? " de" : ""} ${unit}`;
 }
@@ -183,6 +201,7 @@ export function estimateWhatsappMessage(
       redesenare: `${n} ${n === 1 ? "drawing sheet" : "drawing sheets"}`,
       corectare: `${n} ${n === 1 ? "existing drawing sheet" : "existing drawing sheets"}`,
       instalatii: `${n} ${n === 1 ? "complete MEP drawing sheet" : "complete MEP drawing sheets"}`,
+      familie: quantityValueLabel(type, n, "en"),
     }[type];
     return `Hello, I found NOD BIM online. I need ${quantity} ${jobDetails[type].enWaName}. Indicative estimate: ${indicativeEstimate}. Could I send the files for a written quote before work starts?`;
   }
@@ -190,7 +209,9 @@ export function estimateWhatsappMessage(
   const quantity =
     type === "redesenare"
       ? `${n}${n === 20 ? " de" : ""} ${n === 1 ? "plan" : "planuri"}`
-      : sheetsLabel(n);
+      : type === "familie"
+        ? quantityValueLabel(type, n)
+        : sheetsLabel(n);
   return `Salut! Am găsit NOD BIM pe site. Am ${quantity} ${jobRates[type].waName}. Preț orientativ: ${indicativeEstimate}. Pot trimite fișierele pentru o ofertă?`;
 }
 

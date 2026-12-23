@@ -53,6 +53,11 @@ const copy = {
             description: "Sprinklere, hidranți, stații de pompare",
             href: "/instalatii-stingere-incendiu",
           },
+          {
+            label: "Familii Revit",
+            description: "Echipamente din fișa tehnică, modelate 3D",
+            href: "/familii-revit",
+          },
         ],
       },
       {

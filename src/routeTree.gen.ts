@@ -17,6 +17,7 @@ import { Route as AutocadDwgRouteImport } from './routes/autocad-dwg'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as DigitalizareFirmeInstalatiiRouteImport } from './routes/digitalizare-firme-instalatii'
+import { Route as FamiliiRevitRouteImport } from './routes/familii-revit'
 import { Route as HvacRouteImport } from './routes/hvac'
 import { Route as InformatiiLegaleRouteImport } from './routes/informatii-legale'
 import { Route as InstalatiiElectriceRouteImport } from './routes/instalatii-electrice'
@@ -89,6 +90,11 @@ const DigitalizareFirmeInstalatiiRoute =
     path: '/digitalizare-firme-instalatii',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FamiliiRevitRoute = FamiliiRevitRouteImport.update({
+  id: '/familii-revit',
+  path: '/familii-revit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HvacRoute = HvacRouteImport.update({
   id: '/hvac',
   path: '/hvac',
@@ -247,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
+  '/familii-revit': typeof FamiliiRevitRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
+  '/familii-revit': typeof FamiliiRevitRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/digitalizare-firme-instalatii': typeof DigitalizareFirmeInstalatiiRoute
+  '/familii-revit': typeof FamiliiRevitRoute
   '/hvac': typeof HvacRoute
   '/informatii-legale': typeof InformatiiLegaleRoute
   '/instalatii-electrice': typeof InstalatiiElectriceRoute
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/despre'
     | '/digitalizare-firme-instalatii'
+    | '/familii-revit'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/despre'
     | '/digitalizare-firme-instalatii'
+    | '/familii-revit'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -445,6 +456,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/despre'
     | '/digitalizare-firme-instalatii'
+    | '/familii-revit'
     | '/hvac'
     | '/informatii-legale'
     | '/instalatii-electrice'
@@ -485,6 +497,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DespreRoute: typeof DespreRoute
   DigitalizareFirmeInstalatiiRoute: typeof DigitalizareFirmeInstalatiiRoute
+  FamiliiRevitRoute: typeof FamiliiRevitRoute
   HvacRoute: typeof HvacRoute
   InformatiiLegaleRoute: typeof InformatiiLegaleRoute
   InstalatiiElectriceRoute: typeof InstalatiiElectriceRoute
@@ -572,6 +585,13 @@ declare module '@tanstack/react-router' {
       path: '/digitalizare-firme-instalatii'
       fullPath: '/digitalizare-firme-instalatii'
       preLoaderRoute: typeof DigitalizareFirmeInstalatiiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/familii-revit': {
+      id: '/familii-revit'
+      path: '/familii-revit'
+      fullPath: '/familii-revit'
+      preLoaderRoute: typeof FamiliiRevitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hvac': {
@@ -790,6 +810,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DespreRoute: DespreRoute,
   DigitalizareFirmeInstalatiiRoute: DigitalizareFirmeInstalatiiRoute,
+  FamiliiRevitRoute: FamiliiRevitRoute,
   HvacRoute: HvacRoute,
   InformatiiLegaleRoute: InformatiiLegaleRoute,
   InstalatiiElectriceRoute: InstalatiiElectriceRoute,

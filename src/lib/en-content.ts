@@ -99,6 +99,10 @@ export const enOutsourcing = {
       "Yes. Send the template, families and any BIM execution plan or modelling guide at the start, and the model and sheets are produced to them.",
     ],
     [
+      "Can you build a Revit family for a specific piece of equipment?",
+      "Yes. Send the manufacturer's data sheet, a DWG or a dimensioned drawing. You receive an RFA with 3D geometry, connectors, parameters and the sizes agreed in the quote. Performance data comes from the data sheet; I do not calculate it.",
+    ],
+    [
       "Which Revit version do you use?",
       "The version is confirmed in the estimate so the model matches your project. Revit files cannot be saved back to an older version, so this is agreed before work starts.",
     ],
