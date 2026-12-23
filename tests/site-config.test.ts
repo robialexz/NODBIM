@@ -16,6 +16,11 @@ describe("site-config", () => {
     for (const [path, projectType, subject] of [
       ["/autocad-dwg", "Redesenare / PDF în DWG", "am un plan de desenat în AutoCAD"],
       ["/pdf-in-dwg", "Redesenare / PDF în DWG", "am un plan PDF de redesenat în DWG"],
+      [
+        "/familii-revit",
+        "Familii Revit pentru echipamente",
+        "o familie Revit pentru un echipament",
+      ],
       ["/en/autocad-drafting", "AutoCAD / PDF to DWG", "AutoCAD drafting / PDF to DWG"],
       ["/revit-mep", "Modelare 3D instalații în Revit", "modelare 3D în Revit pentru instalații"],
       ["/", "Modelare 3D instalații în Revit", "modelare 3D în Revit pentru instalații"],

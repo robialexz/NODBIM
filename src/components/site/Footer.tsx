@@ -33,6 +33,7 @@ const copy = {
       { label: "Instalații sanitare", href: "/instalatii-sanitare" },
       { label: "Instalații electrice", href: "/instalatii-electrice" },
       { label: "Stingere incendiu", href: "/instalatii-stingere-incendiu" },
+      { label: "Familii Revit", href: "/familii-revit" },
       { label: "Desenare AutoCAD", href: "/autocad-dwg" },
       { label: "PDF în DWG", href: "/pdf-in-dwg" },
       { label: "Digitalizare firme de instalații", href: "/digitalizare-firme-instalatii" },

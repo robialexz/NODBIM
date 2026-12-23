@@ -100,6 +100,7 @@ export const Route = createFileRoute("/")({
                 offerSchema("redesenare"),
                 offerSchema("corectare"),
                 offerSchema("instalatii"),
+                offerSchema("familie"),
               ],
             },
             {
@@ -278,11 +279,14 @@ function Home() {
             <p className="tech-label text-primary">Tarif transparent</p>
             <h2 className={`${h2} mt-3`}>Află cam cât costă înainte să suni</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              Alege numărul de planșe complete de instalații pentru un total orientativ. Tarifele
-              pentru redesenare și corecturi CAD în România sunt afișate în RON.
+              Alege planșe complete de instalații sau{" "}
+              <Link to="/familii-revit" className={textLink}>
+                familii Revit pentru echipamente
+              </Link>{" "}
+              și vezi un total orientativ, în RON.
             </p>
             <div className="mt-8 md:mt-12">
-              <PriceEstimator defaultType="instalatii" jobTypes={["instalatii"]} />
+              <PriceEstimator defaultType="instalatii" jobTypes={["instalatii", "familie"]} />
             </div>
           </div>
         </section>

@@ -216,3 +216,15 @@ test("English AutoCAD structured rates use the international EUR market", () => 
   });
   expect(offerSchema("corectare", "en")).not.toHaveProperty("priceSpecification.maxPrice");
 });
+
+test("familiile Revit: preț de pornire, cantitate și mesaj în RO și EN", () => {
+  expect(rateLabel("familie")).toBe("de la 300 RON / familie");
+  expect(rateLabelEn("familie")).toBe("From 150 EUR per family");
+  expect(quantityValueLabel("familie", 20)).toBe("20 de familii Revit");
+  expect(estimateWhatsappMessage("familie", 1)).toContain(
+    "Am 1 familie Revit de modelat după fișa tehnică",
+  );
+  expect(estimateWhatsappMessage("familie", 2, "en")).toContain(
+    "2 Revit families to model from the data sheet",
+  );
+});

@@ -118,6 +118,18 @@ export const services: ServiceItem[] = [
     ],
   },
   {
+    title: "Familii Revit pentru echipamente",
+    lead: "Echipamentul din fișa tehnică sau din desenul 2D, modelat 3D ca familie Revit, cu racorduri, parametri și mărimi.",
+    items: [
+      "geometrie 3D după cotele producătorului",
+      "racorduri de aer, apă, canalizare și electrice",
+      "parametri și tipuri pentru fiecare mărime",
+      "simbol 2D pentru planuri",
+      "spațiu de service, dacă apare în fișă",
+      "fișier RFA, în versiunea Revit stabilită în ofertă",
+    ],
+  },
+  {
     title: "Corectare & completare",
     lead: "Preluarea unui proiect început și ducerea documentației la formă finală.",
     items: [
@@ -218,4 +230,5 @@ export const serviceHref: Record<string, ServicePath | undefined> = {
   "Stingere incendiu": "/instalatii-stingere-incendiu",
   "AutoCAD / DWG": "/autocad-dwg",
   "PDF în DWG": "/pdf-in-dwg",
+  "Familii Revit pentru echipamente": "/familii-revit",
 };

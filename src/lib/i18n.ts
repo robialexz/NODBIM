@@ -33,6 +33,7 @@ const closestEnglishPages = new Map<string, string>([
   ["/instalatii-sanitare", enHomePath],
   ["/instalatii-stingere-incendiu", enHomePath],
   ["/contact", enHomePath],
+  ["/familii-revit", enHomePath],
   ["/pdf-in-dwg", "/en/autocad-drafting"],
   ["/informatii-legale", "/en/privacy"],
   ["/termeni-si-conditii", "/en/privacy"],

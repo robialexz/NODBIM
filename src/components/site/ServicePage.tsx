@@ -32,7 +32,8 @@ export type ServicePath =
   | "/instalatii-electrice"
   | "/instalatii-stingere-incendiu"
   | "/autocad-dwg"
-  | "/pdf-in-dwg";
+  | "/pdf-in-dwg"
+  | "/familii-revit";
 
 const serviceLinks: { to: ServicePath; label: string; blurb: string }[] = [
   {
@@ -74,6 +75,11 @@ const serviceLinks: { to: ServicePath; label: string; blurb: string }[] = [
     to: "/pdf-in-dwg",
     label: "PDF în DWG — redesenare manuală",
     blurb: "Plan în PDF sau scanat, redesenat linie cu linie în DWG editabil.",
+  },
+  {
+    to: "/familii-revit",
+    label: "Familii Revit pentru echipamente",
+    blurb: "Echipamentul din fișa tehnică, modelat 3D ca familie, cu racorduri și mărimi.",
   },
 ];
 

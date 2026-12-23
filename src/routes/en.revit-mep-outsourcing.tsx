@@ -61,7 +61,7 @@ export const Route = createFileRoute("/en/revit-mep-outsourcing")({
             "BIM production support",
             "MEP drawings and documentation",
           ],
-          offers: [offerSchema("instalatii", "en")],
+          offers: [offerSchema("instalatii", "en"), offerSchema("familie", "en")],
         }),
       },
       { type: "application/ld+json", children: JSON.stringify(enFaqSchema(faq)) },
@@ -160,16 +160,17 @@ function RevitMepOutsourcing() {
           <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-20">
             <p className="tech-label text-primary">Indicative estimate · EUR</p>
             <h2 className="mt-4 max-w-3xl text-3xl md:text-4xl">
-              Estimate a complete MEP drawing package
+              Estimate drawing sheets or Revit families
             </h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-              Set the number of complete drawing sheets. The model scope, deliverables and included
-              revisions are confirmed in a written quote before work starts.
+              Choose complete drawing sheets, or Revit families built from equipment data sheets and
+              2D drawings. The model scope, deliverables and included revisions are confirmed in a
+              written quote before work starts.
             </p>
             <div className="mt-8">
               <PriceEstimator
                 defaultType="instalatii"
-                jobTypes={["instalatii"]}
+                jobTypes={["instalatii", "familie"]}
                 locale="en"
                 quoteHref="#estimate"
               />

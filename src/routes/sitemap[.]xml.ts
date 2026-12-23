@@ -19,7 +19,7 @@ interface SitemapEntry {
 const entries: SitemapEntry[] = [
   { path: "/magazin", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.8" },
   { path: "/en/shop", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.8" },
-  { path: "/", lastmod: "2026-12-13", changefreq: "weekly", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-23", changefreq: "weekly", priority: "1.0" },
   { path: "/en", lastmod: "2026-12-12", changefreq: "weekly", priority: "1.0" },
   {
     path: "/proiectare-3d-instalatiilor",
@@ -46,9 +46,10 @@ const entries: SitemapEntry[] = [
   },
   { path: "/autocad-dwg", lastmod: "2026-12-23", changefreq: "monthly", priority: "0.7" },
   { path: "/pdf-in-dwg", lastmod: "2026-11-21", changefreq: "monthly", priority: "0.7" },
+  { path: "/familii-revit", lastmod: "2026-12-23", changefreq: "monthly", priority: "0.8" },
   {
     path: "/en/revit-mep-outsourcing",
-    lastmod: "2026-11-22",
+    lastmod: "2026-12-23",
     changefreq: "monthly",
     priority: "0.9",
   },
