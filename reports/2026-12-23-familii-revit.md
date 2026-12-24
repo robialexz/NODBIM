@@ -28,3 +28,8 @@ Exemplul este desenat în pagină, nu exportat din Revit. Nu există încă o fa
 - CAD Crowd: serviciul și „from 150 EUR” adăugate în descrierea profilului. Oferta separată a rămas ciornă: cere preț ferm în USD și termen în zile, nestabilite de proprietar.
 - OLX: anunțul 313216702 este creat, dar inactiv. Categoria cere plată: 3,73 € (Basic), 6,29 € (Standard) sau 7,64 € (Ultra) pentru un anunț, 30 de zile. Nu s-a plătit nimic.
 - Facebook: nepublicat; contul din Chrome nu administrează pagina.
+
+## CAD Crowd, 24 decembrie 2026
+
+- Proprietarul a stabilit termenul (4–5 zile afișate) și a aprobat publicarea și confirmarea drepturilor asupra imaginilor.
+- Oferta `https://www.cadcrowd.com/service/4710-mep-revit-family-modeling` a fost trimisă: 165 USD, 5 zile, o mărime, fără revizii. Starea pe site: „Pending”, în așteptarea aprobării lor.
